@@ -38,6 +38,10 @@ export type TranslationOptions = {
   validation?: boolean;
 };
 
+function toPosix(p: string) {
+  return p.split(path.sep).join("/");
+}
+
 function makeUniqName(type: string) {
   const baseName = type.split(".").pop()!.toLowerCase();
   return `${baseName}_${stringHash(type)}`;
@@ -99,7 +103,8 @@ function generateImports(
     }
     importsMap.get(filePath)!.push(id);
 
-    let relPath = path.relative(path.dirname(currentPath), filePath);
+    // require() paths always use forward slashes; backslashes would be read as escapes on Windows.
+    let relPath = toPosix(path.relative(path.dirname(currentPath), filePath));
     if (!relPath.startsWith(".")) {
       relPath = `./${relPath}`;
     }
@@ -413,7 +418,7 @@ export function translateFile(
   const { code, definition } = translateGraph(
     blockId,
     executionGraph,
-    validation || input.includes("/Validation/")
+    validation || toPosix(input).includes("/Validation/")
   );
 
   const outputName = makeFilePath(blockId);
@@ -549,7 +554,7 @@ export function translateDirectory(
     fs.copyFileSync(filePath, copyPath);
     standardFiles.push(copyPath);
 
-    const importPath = path.relative(output, copyPath).replace(".js", "");
+    const importPath = toPosix(path.relative(output, copyPath)).replace(".js", "");
     filesRegistry.set(importPath.replace(/\//g, "."), importPath);
   }
 
@@ -562,9 +567,10 @@ export function translateDirectory(
     }
     try {
       // do not translate CDL files
+      const posixPath = toPosix(filePath);
       if (
-        filePath.includes("Buildings/Controls/OBC/CDL") &&
-        !filePath.includes("/Validation/")
+        posixPath.includes("Buildings/Controls/OBC/CDL") &&
+        !posixPath.includes("/Validation/")
       ) {
         continue;
       }

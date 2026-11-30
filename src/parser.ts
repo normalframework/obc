@@ -594,7 +594,7 @@ export function normalizeBlockId(blockId: string) {
 }
 
 export function makeFilePath(blockId: string) {
-  return path.normalize(path.join(...normalizeBlockId(blockId).split(".")));
+  return path.posix.join(...normalizeBlockId(blockId).split("."));
 }
 
 export function parseIdentifier(id: string) {
