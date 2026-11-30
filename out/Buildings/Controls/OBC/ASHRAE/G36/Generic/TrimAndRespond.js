@@ -110,6 +110,7 @@ module.exports = (
   return (
     { numOfReq, uDevSta }
   ) => {
+    const uniDelHeld = uniDelFn.peek();
     const iniSetCon = iniSetConFn({});
     const not1 = not1Fn({ u: uDevSta });
     const triAmoCon = triAmoConFn({});
@@ -133,7 +134,7 @@ module.exports = (
     const zerTri = zerTriFn({});
     const swi1 = swi1Fn({ u1: triAmoCon.y, u2: tim.y, u3: zerTri.y });
     const netRes = netResFn({ u1: add2.y, u2: and2.y, u3: swi1.y });
-    const add1 = add1Fn({ u2: netRes.y });
+    const add1 = add1Fn({ u2: netRes.y, u1: uniDelHeld.y });
     const maxSetCon = maxSetConFn({});
     const min1 = min1Fn({ u1: add1.y, u2: maxSetCon.y });
     const minSetCon = minSetConFn({});

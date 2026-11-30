@@ -119,6 +119,20 @@ function ensureStartEnd(graph: graphlib.Graph) {
   return { start, end };
 }
 
+// Blocks whose output at a step depends only on earlier inputs. Their elementary implementations expose `peek()`.
+const HELD_OUTPUT_BLOCKS = [
+  "Buildings.Controls.OBC.CDL.Discrete.UnitDelay",
+  "Buildings.Controls.OBC.CDL.Logical.Pre",
+];
+
+export function isHeldOutputBlock(type: string | undefined) {
+  if (!type) {
+    return false;
+  }
+  const id = normalizeBlockId(type);
+  return HELD_OUTPUT_BLOCKS.some((b) => id === b);
+}
+
 function findLoops(graph: graphlib.Graph) {
   const loops: graphlib.Edge[] = [];
   const visited = new Set();
@@ -208,21 +222,85 @@ export function translateGraph(
     return name;
   };
 
-  // Remove loops
+  // Break feedback loops. CDL allows a loop when it passes through a block whose output does not depend on its
+  // current input (UnitDelay, Pre). Edges leaving such a block inside a loop are read from the block's held output
+  // (`Fn.peek()`) at the start of the step, and the block itself is still called later in the step with its input.
+  // Any loop left without such a block is broken with a one-step delay instead of dropping the connection.
+  const heldInputs = new Map<string, [string, string][]>();
+  const heldBlocks = new Set<string>();
+  const delayedInputs = new Map<string, [string, string][]>();
+  const delayedBlocks = new Set<string>();
+  const addInput = (
+    map: Map<string, [string, string][]>,
+    node: string,
+    entry: [string, string]
+  ) => {
+    if (!map.has(node)) {
+      map.set(node, []);
+    }
+    map.get(node)!.push(entry);
+  };
+  const portOf = (edge: ExecutionEdge) =>
+    edge.from.name.slice(edge.from.block.name.length + 1);
+
+  graphlib.alg
+    .tarjan(graph)
+    .filter((component) => component.length > 1)
+    .forEach((component) => {
+      const members = new Set(component);
+      graph.edges().forEach((e) => {
+        if (!members.has(e.v) || !members.has(e.w)) {
+          return;
+        }
+        const source = graph.node(e.v) as ExecutionNode;
+        if (!source || !isHeldOutputBlock(source.type)) {
+          return;
+        }
+        const edge = graph.edge(e) as ExecutionEdge;
+        addInput(heldInputs, e.w, [
+          edge.to.name,
+          `${source.name}Held.${portOf(edge)}`,
+        ]);
+        heldBlocks.add(e.v);
+        graph.removeEdge(e);
+      });
+    });
+
   const loops = findLoops(graph);
   const edges = graph.edges();
   loops.forEach((e) => {
     console.log(
       clc.yellow("[WARNING]"),
-      clc.bold("Loop detected"),
+      clc.bold("Loop without a held-output block, using a one-step delay"),
       `${normalizeBlockId(e.v)} -> ${normalizeBlockId(e.w)}`
     );
     const edgesToRemove = edges.filter(
       (edge) => edge.v === e.v && edge.w === e.w
     );
-    edgesToRemove.forEach((edge) => {
-      graph.removeEdge(edge);
+    edgesToRemove.forEach((e2) => {
+      const edge = graph.edge(e2) as ExecutionEdge;
+      const source = graph.node(e2.v) as ExecutionNode;
+      if (edge && source) {
+        addInput(delayedInputs, e2.w, [
+          edge.to.name,
+          `${source.name}Last.${portOf(edge)}`,
+        ]);
+        delayedBlocks.add(e2.v);
+      }
+      graph.removeEdge(e2);
     });
+  });
+  if (graphlib.alg.findCycles(graph).length > 0) {
+    throw new Error(`Unresolved loop in ${parseIdentifier(id)}`);
+  }
+
+  heldBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    fnCalls.push(`const ${name}Held = ${name}Fn.peek();`);
+  });
+  delayedBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    declarations.push(`let ${name}Last = {};`);
   });
 
   const topological = graphlib.alg.topsort(graph);
@@ -244,11 +322,13 @@ export function translateGraph(
 
     const inputs = inEdges<ExecutionEdge>(graph, node);
 
-    const inputsObject = generateJsObject(
-      inputs
+    const inputsObject = generateJsObject([
+      ...inputs
         .filter((e) => processed.has(e.from.block.id))
-        .map((input) => [input.to.name, input.from.name])
-    );
+        .map((input): [string, string] => [input.to.name, input.from.name]),
+      ...(heldInputs.get(node) ?? []),
+      ...(delayedInputs.get(node) ?? []),
+    ]);
     const skippedInputs = inputs.filter((e) => !processed.has(e.from.block.id));
     if (skippedInputs.length > 0) {
       console.warn(
@@ -261,6 +341,10 @@ export function translateGraph(
       `const ${nodeValue.name} = ${nodeValue.name}Fn(${inputsObject});`
     );
     callResults.push(nodeValue.name);
+  });
+  delayedBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    fnCalls.push(`${name}Last = ${name};`);
   });
 
   const inputEdges = outEdges<ExecutionEdge>(graph, EXECUTION_START_NODE);

@@ -17,6 +17,7 @@ const sin_9696c4d3 = require("../../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
+  let truFalHolLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Validation.Controller.dpBui
   const dpBuiFn = ramp_3c414377({ duration: 1800, height: 40, offset: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Validation.Controller.ducStaPre
@@ -94,8 +95,9 @@ module.exports = (
     const vavBoxFlo2 = vavBoxFlo2Fn({});
     const vavBoxFlo1 = vavBoxFlo1Fn({});
     const add2 = add2Fn({ u1: vavBoxFlo2.y, u2: vavBoxFlo1.y });
-    const conAHU = conAHUFn({ dpBui: dpBui.y, dpDuc: ducStaPre.y, TAirMix: TMixMea.y, TAirSup: TSup.y, TOut: TOut.y, u1SofSwiRes: not1.y, uAhuOpeMod: opeMod.y, uOutAirFra_max: uOutAirFra_max.y, uZonPreResReq: ducPreResReq.y, uZonTemResReq: maxSupResReq.y, VAirOut_flow: VOut_flow.y, VSumAdjAreBreZon_flow: sumDesAreBreZon.y, VSumAdjPopBreZon_flow: sumDesPopBreZon.y, VSumZonPri_flow: add2.y });
+    const conAHU = conAHUFn({ dpBui: dpBui.y, dpDuc: ducStaPre.y, TAirMix: TMixMea.y, TAirSup: TSup.y, TOut: TOut.y, u1SofSwiRes: not1.y, uAhuOpeMod: opeMod.y, uOutAirFra_max: uOutAirFra_max.y, uZonPreResReq: ducPreResReq.y, uZonTemResReq: maxSupResReq.y, VAirOut_flow: VOut_flow.y, VSumAdjAreBreZon_flow: sumDesAreBreZon.y, VSumAdjPopBreZon_flow: sumDesPopBreZon.y, VSumZonPri_flow: add2.y, u1SupFan: truFalHolLast.y });
     const truFalHol = truFalHolFn({ u: conAHU.y1SupFan });
+    truFalHolLast = truFalHol;
 
     return { dpBui: dpBui, ducStaPre: ducStaPre, TMixMea: TMixMea, TSup: TSup, TOut: TOut, freRes: freRes, not1: not1, opeMod: opeMod, uOutAirFra_max: uOutAirFra_max, sine2: sine2, abs3: abs3, round4: round4, ducPreResReq: ducPreResReq, sine3: sine3, abs2: abs2, round3: round3, maxSupResReq: maxSupResReq, VOut_flow: VOut_flow, sumDesAreBreZon: sumDesAreBreZon, sumDesPopBreZon: sumDesPopBreZon, vavBoxFlo2: vavBoxFlo2, vavBoxFlo1: vavBoxFlo1, add2: add2, conAHU: conAHU, truFalHol: truFalHol };
   }
