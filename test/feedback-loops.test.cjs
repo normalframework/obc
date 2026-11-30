@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { compare } = require("./reference.cjs");
+const { compare, parseReference } = require("./reference.cjs");
 
 const OUT = path.join(__dirname, "..", "out");
 const G36 = "Buildings/Controls/OBC/ASHRAE/G36";
@@ -111,4 +111,49 @@ test("LBNL reference: G36 reheat and series fan-powered terminal unit controller
     reference: "TerminalUnits_SeriesFanVVF_Validation_Controller.txt",
     signals: ["serFanCon.yVal", "serFanCon.yZonTemResReq"],
   }));
+});
+
+test("LBNL reference: G36 multiple-zone AHU supply air temperature set point", () => {
+  assertAllMatch(compare({
+    model: `${G36}/AHUs/MultiZone/VAV/SetPoints/Validation/SupplyTemperature`,
+    reference: "AHUs_MultiZone_VAV_SetPoints_Validation_SupplyTemperature.txt",
+    signals: ["conTSupSet.TAirSupSet"],
+  }));
+});
+
+test("LBNL reference: G36 multiple-zone AHU duct static pressure set point (trim and respond inside SupplyFan)", () => {
+  const TimeManager = fresh();
+  // Record the output of each TrimAndRespond instance; the validation model only returns the fan speed.
+  const trPath = require.resolve(path.join(OUT, G36, "Generic/TrimAndRespond.js"));
+  const trimAndRespond = require(trPath);
+  const records = [];
+  require.cache[trPath].exports = (params) => {
+    const fn = trimAndRespond(params);
+    const rec = { y: NaN };
+    records.push(rec);
+    return (inputs) => { const res = fn(inputs); rec.y = res.y; return res; };
+  };
+  const model = require(path.join(OUT, G36, "AHUs/MultiZone/VAV/SetPoints/Validation/SupplyFan.js"))();
+  const ref = parseReference(path.join(__dirname, "reference", "AHUs_MultiZone_VAV_SetPoints_Validation_SupplyFan.txt"));
+  // conSupFan1 sets have_perZonRehBox = true, which switches a conditional component; obc does not translate
+  // conditional components yet, so only the two instances with the default are compared.
+  const checks = [[0, "conSupFan.staPreSetRes.y"], [2, "conSupFan2.staPreSetRes.y"]];
+  const [t0, t1] = ref.time;
+  const n = ref[checks[0][1]].length;
+  let g = 0;
+  let prev = null;
+  for (let t = t0; t <= t1 + 1e-9; t = TimeManager.time) {
+    model({});
+    const now = records.map((r) => r.y);
+    for (; g < n && t0 + ((t1 - t0) * g) / (n - 1) <= t + 1e-9; g += 1) {
+      for (const [i, name] of checks) {
+        const r = ref[name][g];
+        const ok = Math.abs(now[i] - r) < 1e-3 || (prev !== null && Math.abs(prev[i] - r) < 1e-3);
+        assert.ok(ok, `${name} at t=${t}: reference ${r}, model ${now[i]}`);
+      }
+    }
+    prev = now;
+    TimeManager.advance(1);
+  }
+  assert.equal(g, n);
 });
