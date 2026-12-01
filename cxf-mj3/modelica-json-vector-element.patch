@@ -1,0 +1,35 @@
+diff --git a/lib/cxfExtractor.js b/lib/cxfExtractor.js
+index e9e13fc..626466c 100644
+--- a/lib/cxfExtractor.js
++++ b/lib/cxfExtractor.js
+@@ -587,10 +587,16 @@ function getInstanceNode (graph, element, newInstances, s231Ns, cxfPrefix) {
+   //   element = element.slice(0, startIdx) + '_' + arraySubscript + element.slice(endIdx+1)
+   // }
+ 
++  // Element of a vector of instances, "b[i].y": the same signal as element i of the vector output "b.y[i]".
++  let subscript = ''
++  const vecInst = element.match(/^([A-Za-z_]\w*)\[([^\]]+)\]\.(\w+)$/)
++  if (vecInst && vecInst[1] in newInstances) {
++    element = `${vecInst[1]}.${vecInst[3]}`
++    subscript = `[${vecInst[2]}]`
++  }
+   if (element.includes('.')) {
+     let instance = element
+     let subInstance
+-    // TODO: handle vector connections
+ 
+     while (!(instance in newInstances) && instance.includes('.')) {
+       subInstance = instance.split('.').slice(-1)[0]
+@@ -602,10 +608,10 @@ function getInstanceNode (graph, element, newInstances, s231Ns, cxfPrefix) {
+       const instanceName = instanceNode.value.split('.').slice(-1)[0]
+       const prefix = instanceNode.prefix
+       if (prefix === 's231') {
+-        node = s231Ns(`${instancePackage}.${instanceName}.${subInstance}`)
++        node = s231Ns(`${instancePackage}.${instanceName}.${subInstance}${subscript}`)
+         // node = s231Ns(`${instanceName}.${subInstance}`)
+       } else {
+-        node = cxfPrefix(`${instancePackage}.${instanceName}.${subInstance}`)
++        node = cxfPrefix(`${instancePackage}.${instanceName}.${subInstance}${subscript}`)
+         // node = cxfPrefix(`${instanceName}.${subInstance}`)
+       }
+       graph.add(instanceNode, s231Ns('hasInstance'), node)

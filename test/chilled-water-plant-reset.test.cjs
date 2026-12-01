@@ -14,7 +14,7 @@ const BLOCK = "Buildings/Controls/OBC/ASHRAE/G36/Plants/Chillers/SetPoints/Chill
 function readRef(name) {
   const o = {};
   for (const l of fs.readFileSync(path.join(REF, name), "utf8").split("\n")) {
-    const m = l.match(/^([A-Za-z][\w.]*)=\[(.*)\]$/);
+    const m = l.match(/^([A-Za-z][\w.[\]]*)=\[(.*)\]$/);
     if (m) o[m[1]] = m[2].split(",").map(Number);
   }
   return o;
@@ -66,4 +66,25 @@ test("ChilledWaterPlantReset matches the LBNL reference (plaRes, devRes)", () =>
   assert.equal(pla, N, `plaRes ${pla}/${N}`);
   assert.equal(dev, N, `devRes ${dev}/${N}`);
   assert.ok(rows.some(([, , d]) => d === 0), "devRes resets to 0 while the plant is off");
+});
+
+test("ChilledWaterSupply matches the LBNL reference (dpChiWatSet[1], TChiWatSupSet)", () => {
+  for (const k of Object.keys(require.cache)) if (k.startsWith(OUT)) delete require.cache[k];
+  const TM = require(path.join(OUT, "TimeManager.js"));
+  TM.reset(0);
+  // Checks the vector element connection connect(halRes[1].y, chiWatTem.x1) and the vector Line/Constant instances.
+  const set = require(path.join(OUT, "Buildings/Controls/OBC/ASHRAE/G36/Plants/Chillers/SetPoints/ChilledWaterSupply.js"))({
+    dpChiWatMin: [60], dpChiWatMax: [150], TChiWatSupMin: 280.15, TPlaChiWatSupMax: 291.15,
+  });
+  const ref = readRef("Buildings_Controls_OBC_ASHRAE_G36_Plants_Chillers_SetPoints_Validation_ChilledWaterSupply.txt");
+  const N = ref["chiWatSupSet.TChiWatSupSet"].length;
+  let dp = 0, tem = 0;
+  for (let i = 0; i < N; i += 1) {
+    const r = set({ uChiWatPlaRes: (3600 * i) / (N - 1) / 3600 });
+    if (Math.abs(r.dpChiWatSet[0] - ref["chiWatSupSet.dpChiWatSet[1]"][i]) < 1e-3) dp += 1;
+    if (Math.abs(r.TChiWatSupSet - ref["chiWatSupSet.TChiWatSupSet"][i]) < 1e-3) tem += 1;
+  }
+  console.log(`dpChiWatSet ${dp}/${N}, TChiWatSupSet ${tem}/${N}`);
+  assert.equal(dp, N);
+  assert.equal(tem, N);
 });

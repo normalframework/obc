@@ -202,7 +202,8 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
           id: instanceId,
         });
       }
-      const identifier = parseIdentifier(instanceId);
+      // "b.y[1]": one element of a vector port (modelica-json writes connect(b[1].y, ...) this way).
+      const identifier = parseIdentifier(instanceId).replace(/\[[^\]]*\]$/, "");
       if (inputs.includes(identifier)) {
         connectionTypes.set(instanceId, "input");
         graph.setEdge(instanceId, linkId, {
@@ -297,7 +298,9 @@ function buildEdge(
   to: ExecutionEdgeBlock,
   condition?: string
 ): ExecutionEdge {
-  let fromLabel = `${from.name}.${from.parameter}`;
+  // Modelica subscripts are 1-based.
+  const parameter = from.parameter.replace(/\[([^\]]+)\]$/, (_, i) => `[${/^\d+$/.test(i) ? Number(i) - 1 : `(${i}) - 1`}]`);
+  let fromLabel = `${from.name}.${parameter}`;
   if (from.name === EXECUTION_START_NODE) {
     fromLabel = from.parameter;
   }
@@ -657,8 +660,9 @@ export function normalizeCxf(json: any): any {
   const ctx = json && json["@context"];
   if (!ctx || typeof ctx !== "object" || !("S231" in ctx)) return json;
   const ex = typeof ctx.ex === "string" ? ctx.ex : "http://example.org#";
+  const iri = (s: string) => (s.includes("%5B") ? s.replace(/%5B/g, "[").replace(/%5D/g, "]") : s);
   const str = (s: string) =>
-    s.startsWith("S231:") ? "S231P:" + s.slice(5) : s.startsWith("ex:") ? ex + s.slice(3) : s;
+    iri(s.startsWith("S231:") ? "S231P:" + s.slice(5) : s.startsWith("ex:") ? ex + s.slice(3) : s);
   const walk = (v: any): any => {
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === "object") {
