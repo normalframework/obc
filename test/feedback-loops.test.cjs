@@ -138,6 +138,14 @@ test("LBNL reference: G36 multiple-zone AHU supply air temperature set point", (
   }));
 });
 
+test("LBNL reference: G36 multiple-zone AHU supply fan speed (PID), have_perZonRehBox false and true", () => {
+  assertAllMatch(compare({
+    model: `${G36}/AHUs/MultiZone/VAV/SetPoints/Validation/SupplyFan`,
+    reference: "AHUs_MultiZone_VAV_SetPoints_Validation_SupplyFan.txt",
+    signals: ["conSupFan.ySupFan", "conSupFan1.ySupFan", "conSupFan2.ySupFan"],
+  }));
+});
+
 test("LBNL reference: G36 multiple-zone AHU duct static pressure set point (trim and respond inside SupplyFan)", () => {
   const TimeManager = fresh();
   // Record the output of each TrimAndRespond instance; the validation model only returns the fan speed.
