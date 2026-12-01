@@ -16,7 +16,9 @@ const TimeManager = require("../../../../../../TimeManager");
     throw new Error("duration must be greater than Constants.small");
   }
 
-  const start = TimeManager.time + startTime;
+  // CDL startTime is a simulation time, like Sin's: not relative to when the block was created (a model that starts
+  // at a negative time would otherwise shift every ramp by its start time).
+  const start = startTime;
 
   return () => {
     const currentTime = TimeManager.time;
