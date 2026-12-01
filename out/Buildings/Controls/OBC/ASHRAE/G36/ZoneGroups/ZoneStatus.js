@@ -12,7 +12,7 @@ const subtract_029d2d63 = require("../../../CDL/Reals/Subtract");
 module.exports = (
   {
 		bouLim = 1,
-		have_winSen,
+		have_winSen = false,
 		uHigh = 0.1,
 		uLow = -0.1,
     } = {}

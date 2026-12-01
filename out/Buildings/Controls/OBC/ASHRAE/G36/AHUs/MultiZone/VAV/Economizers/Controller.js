@@ -20,7 +20,7 @@ module.exports = (
 		dpDesMinOutDam = 20,
 		ecoHigLimCon,
 		eneStd,
-		have_CO2Sen,
+		have_CO2Sen = false,
 		kDp = 1,
 		kMinOA = 1,
 		minOAConTyp = 1,

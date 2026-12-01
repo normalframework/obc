@@ -12,8 +12,8 @@ const optimalstartcalculation_4786305a = require("./BaseClasses/OptimalStartCalc
 
 module.exports = (
   {
-		computeCooling,
-		computeHeating,
+		computeCooling = false,
+		computeHeating = false,
 		nDay = 3,
 		thrOptOn = 60,
 		tOptMax = 10800,

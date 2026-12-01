@@ -16,12 +16,12 @@ const switch_91d77162 = require("../../../../CDL/Reals/Switch");
 
 module.exports = (
   {
-		have_CO2Sen,
-		have_occSen,
-		have_parFanPowUni,
-		have_SZVAV,
-		have_typTerUni,
-		have_winSen,
+		have_CO2Sen = false,
+		have_occSen = false,
+		have_parFanPowUni = false,
+		have_SZVAV = false,
+		have_typTerUni = false,
+		have_winSen = false,
 		VAreMin_flow,
 		VCooMax_flow = 0.025,
 		VMin_flow,

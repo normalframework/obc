@@ -21,7 +21,7 @@ module.exports = (
 		dpAbsMinOutDam = 5,
 		dpCon = 1,
 		dpDesMinOutDam = 20,
-		have_CO2Sen,
+		have_CO2Sen = false,
 		kDp = 1,
 		minSpe,
 		outDamPhy_max = 1,

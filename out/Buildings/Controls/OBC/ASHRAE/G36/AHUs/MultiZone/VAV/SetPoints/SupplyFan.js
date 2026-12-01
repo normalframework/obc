@@ -15,7 +15,7 @@ module.exports = (
   {
 		controllerType = 1,
 		delTim = 600,
-		have_perZonRehBox,
+		have_perZonRehBox = false,
 		iniSet = 120,
 		iniSpe = 0.1,
 		k = 0.1,

@@ -113,7 +113,21 @@ function parseNode(graph: Graph, node: Node) {
     type: node["@type"] ?? "",
     // Modelica conditional component ("Block b if expr"); the translator picks between alternative sources with it.
     condition: (node as any)["S231P:conditionalExpression"],
+    // Vector of component instances ("Block b[n]"); the translator calls one instance per element.
+    arraySize: vectorSize(node),
   });
+}
+
+function vectorSize(node: Node): string | undefined {
+  const n = node as any;
+  if (!n["S231P:isArray"] || !n["@type"] || String(n["@type"]).startsWith("S231P:")) {
+    return undefined;
+  }
+  const dims = Number(n["S231P:numberDimensions"] ?? 1);
+  if (dims !== 1) {
+    throw new Error(`${n["@id"]}: ${dims}-dimensional component arrays are not supported`);
+  }
+  return String(n["S231P:sizeOfDimensions"] ?? "").replace(/^\s*\(\s*|\s*\)\s*$/g, "");
 }
 
 export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
@@ -520,6 +534,9 @@ export function buildExecutionGraph(graph: Graph) {
         parametersIdentifiers
       ),
       name: blockId,
+      arraySize: value?.arraySize
+        ? buildParameterExpression(value.arraySize, parametersIdentifiers)
+        : undefined,
     };
 
     executionGraph.setNode(block, node);

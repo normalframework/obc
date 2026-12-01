@@ -21,12 +21,12 @@ const not_8d654a56 = require("../../../../CDL/Logical/Not");
 module.exports = (
   {
 		dTHys = 0.25,
-		have_CO2Sen,
-		have_occSen,
-		have_parFanPowUni,
-		have_SZVAV,
-		have_typTerUni,
-		have_winSen,
+		have_CO2Sen = false,
+		have_occSen = false,
+		have_parFanPowUni = false,
+		have_SZVAV = false,
+		have_typTerUni = false,
+		have_winSen = false,
 		permit_occStandby = true,
 		VAreBreZon_flow,
 		VCooMax_flow = 0.025,

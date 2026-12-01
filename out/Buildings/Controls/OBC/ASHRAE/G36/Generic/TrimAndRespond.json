@@ -1,7 +1,8 @@
 {
   "inputs": [
     "numOfReq",
-    "uDevSta"
+    "uDevSta",
+    "uHol"
   ],
   "outputs": [
     "y"

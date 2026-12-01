@@ -105,12 +105,13 @@ export function generateJsObjectParameter(keys: string[]) {
   return `{ ${keys.join(", ")} }`;
 }
 
-function generateParameterObject(values: [string, string | undefined][]) {
+function generateParameterObject(values: [string, string | boolean | number | undefined][]) {
   if (!values.length) {
     return "";
   }
   const params = values
-    .map(([key, value]) => (value ? `\t\t${key} = ${value}` : `\t\t${key}`))
+    // A default of false or 0 is a default: test for presence, not truthiness (have_hol=false, have_perZonRehBox=false).
+    .map(([key, value]) => (value !== undefined && value !== null && String(value) !== "" ? `\t\t${key} = ${value}` : `\t\t${key}`))
     .join(",\n");
   return `{
 ${params},
@@ -219,6 +220,12 @@ function jsValue(value: string | any[] | undefined) {
 
   if (Array.isArray(value)) {
     return `[${value.map((v) => jsValue(v)).join(",")}]`;
+  }
+
+  // Modelica fill(x, n): an array of n copies of x.
+  const fill = value.replace(/^\s*"|"\s*$/g, "").match(/^\s*fill\((.+),\s*([A-Za-z_]\w*|\d+)\s*\)\s*$/);
+  if (fill) {
+    return `Array.from({ length: ${fill[2]} }, () => ${jsValue(fill[1])})`;
   }
 
   const valueKey = value.replace(/"/g, "");
@@ -340,6 +347,7 @@ export function translateGraph(
     declarations.push(`let ${name}Last = {};`);
   });
 
+  let usesVectorBlock = false;
   const topological = graphlib.alg.topsort(graph);
   const callResults: string[] = [];
   topological.forEach((node) => {
@@ -355,7 +363,20 @@ export function translateGraph(
     );
     const fn = resolveImport(nodeValue.type);
     declarations.push(`// ${node}`);
-    declarations.push(`const ${nodeValue.name}Fn = ${fn}(${paramsObject});`);
+    if (nodeValue.arraySize) {
+      // "Block b[n](p=...)": n instances; array-valued modifiers of length n are applied per element.
+      usesVectorBlock = true;
+      const elementParams = generateJsObject(
+        params
+          .filter((p) => !!p.value)
+          .map((p) => [p.name, `vectorElement(${jsValue(p.value)}, i, ${nodeValue.arraySize})`])
+      );
+      declarations.push(
+        `const ${nodeValue.name}Fn = vectorBlock(${nodeValue.arraySize}, (i) => ${fn}(${elementParams}));`
+      );
+    } else {
+      declarations.push(`const ${nodeValue.name}Fn = ${fn}(${paramsObject});`);
+    }
 
     const inputs = inEdges<ExecutionEdge>(graph, node);
 
@@ -411,7 +432,7 @@ ${generateImports(id, imports, importNames).join("\n")}
 module.exports = (
   ${paramsObject}
 ) => {
-${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};\n`).join("")}${declarations.map((s) => `  ${s}`).join("\n")}
+${usesVectorBlock ? VECTOR_BLOCK_HELPERS : ""}${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};\n`).join("")}${declarations.map((s) => `  ${s}`).join("\n")}
 
   return (
     ${inputsObject}
@@ -428,6 +449,27 @@ ${fnCalls.map((s) => `    ${s}`).join("\n")}
   };
   return { code, definition };
 }
+
+// Runtime helpers emitted into blocks that contain vectors of component instances.
+// Each element instance keeps its own state; array inputs of length n are split per element,
+// scalars are broadcast, and every output becomes an array of the element outputs.
+const VECTOR_BLOCK_HELPERS = `  const vectorElement = (v, i, n) => (Array.isArray(v) && v.length === n ? v[i] : v);
+  const vectorBlock = (n, make) => {
+    const fns = Array.from({ length: n }, (_, i) => make(i));
+    const merge = (outs) => {
+      const r = {};
+      outs.forEach((o, i) => { for (const k in o) { (r[k] = r[k] || [])[i] = o[k]; } });
+      return r;
+    };
+    const call = (inputs) => merge(fns.map((f, i) => {
+      const x = {};
+      for (const k in inputs) { x[k] = vectorElement(inputs[k], i, n); }
+      return f(x);
+    }));
+    call.peek = () => merge(fns.map((f) => (f.peek ? f.peek() : {})));
+    return call;
+  };
+`;
 
 export function translateFile(
   input: string,
