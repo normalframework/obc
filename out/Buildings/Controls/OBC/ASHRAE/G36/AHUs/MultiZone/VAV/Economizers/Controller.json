@@ -19,10 +19,16 @@
   "outputs": [
     "y1MinOutDam",
     "yEnaMinOut",
+    "yEnaMinOut",
+    "yEnaMinOut",
     "yMinOutDam",
     "yOutDam",
+    "yOutDam",
+    "yOutDam_min",
+    "yOutDam_min",
     "yOutDam_min",
     "yRelDam",
+    "yRetDam",
     "yRetDam"
   ]
 }

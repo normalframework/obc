@@ -27,6 +27,18 @@ export function dependencies(graph: Graph, node: string) {
   return { inputs, outputs, parameters };
 }
 
+/** Every source connected to an input; an input has several when its sources are conditional alternatives. */
+export function allConnections(graph: Graph, input: string) {
+  return predecessors(graph, input)
+    .filter((n) => graph.edge(n, input)?.label === "connection")
+    .map((connectionOutput) => ({
+      block: predecessors(graph, connectionOutput).filter(
+        (n) => graph.edge(n, connectionOutput)?.label === "output"
+      )[0],
+      connection: connectionOutput,
+    }));
+}
+
 export function connections(graph: Graph, input: string) {
   const p = predecessors(graph, input);
   const connections = p.filter(

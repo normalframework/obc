@@ -18,7 +18,7 @@ module.exports = (
   {
 		CO2Set = 894,
 		dTHys = 0.25,
-		have_CO2Sen,
+		have_CO2Sen = false,
 		modChe = 7200,
 		ppmHys = 25,
 		timChe = 600,

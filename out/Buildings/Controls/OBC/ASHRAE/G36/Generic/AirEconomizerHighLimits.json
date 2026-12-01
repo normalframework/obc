@@ -1,7 +1,12 @@
 {
-  "inputs": [],
+  "inputs": [
+    "TRet",
+    "hRet"
+  ],
   "outputs": [
     "hCut",
+    "hCut",
+    "TCut",
     "TCut"
   ]
 }

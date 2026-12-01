@@ -8,7 +8,9 @@
     "TZon",
     "TAirMix",
     "u1FreSta",
+    "u1RelFan",
     "u1SofSwiRes",
+    "uRelFan",
     "ppmCO2",
     "ppmCO2Set",
     "u1OccSen",
@@ -29,7 +31,8 @@
     "uCooCoi_actual",
     "uHeaCoi_actual",
     "uOutDam",
-    "dpBui"
+    "dpBui",
+    "TOut"
   ],
   "outputs": [
     "TSupCooSet",
@@ -49,6 +52,7 @@
     "yHotWatPlaReq",
     "yHotWatResReq",
     "yOutDam",
+    "yRelDam",
     "yRelDam",
     "yRelFan",
     "yRetDam",

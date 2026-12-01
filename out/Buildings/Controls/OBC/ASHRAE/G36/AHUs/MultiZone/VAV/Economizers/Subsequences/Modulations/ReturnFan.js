@@ -1,7 +1,7 @@
 
 // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan
-const line_196841c3 = require("../../../../../../../../CDL/Reals/Line");
-const constant_baefa089 = require("../../../../../../../../CDL/Reals/Sources/Constant");
+const line_15731da2 = require("../../../../../../../../CDL/Reals/Line");
+const constant_d2aca5e8 = require("../../../../../../../../CDL/Reals/Sources/Constant");
 
 module.exports = (
   {
@@ -11,17 +11,17 @@ module.exports = (
     } = {}
 ) => {
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.one
-  const oneFn = constant_baefa089({ k: 1 });
+  const oneFn = constant_d2aca5e8({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.zer
-  const zerFn = constant_baefa089({ k: 0 });
+  const zerFn = constant_d2aca5e8({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.damMinLimSig
-  const damMinLimSigFn = constant_baefa089({ k: uMin });
+  const damMinLimSigFn = constant_d2aca5e8({ k: uMin });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.damMaxLimSig
-  const damMaxLimSigFn = constant_baefa089({ k: uMax });
+  const damMaxLimSigFn = constant_d2aca5e8({ k: uMax });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.relDamPos
-  const relDamPosFn = line_196841c3({ limitAbove: true, limitBelow: true });
+  const relDamPosFn = line_15731da2({ limitAbove: true, limitBelow: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.ReturnFan.retDamPos
-  const retDamPosFn = line_196841c3({ limitAbove: true, limitBelow: true });
+  const retDamPosFn = line_15731da2({ limitAbove: true, limitBelow: true });
 
   return (
     { uTSup, uRetDam_max, uRetDam_min }

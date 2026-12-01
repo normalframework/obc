@@ -42,7 +42,7 @@ module.exports = (
     const uHea = uHeaFn({});
     const opeMod = opeModFn({});
     const setPoiVAV = setPoiVAVFn({ TCooSet: TZonCooSet.y, THeaSet: TZonHeaSet.y, TOut: TOut.y, TZon: TZon.y, uCoo: uCoo.y, uHea: uHea.y, uOpeMod: opeMod.y });
-    const setPoiVAV1 = setPoiVAV1Fn({ TCooSet: TZonCooSet.y, THeaSet: TZonHeaSet.y, TZon: TOut.y, uCoo: uCoo.y, uHea: uHea.y, uOpeMod: opeMod.y });
+    const setPoiVAV1 = setPoiVAV1Fn({ TCooSet: TZonCooSet.y, THeaSet: TZonHeaSet.y, TOut: TOut.y, TZon: TOut.y, uCoo: uCoo.y, uHea: uHea.y, uOpeMod: opeMod.y });
     const TZon1 = TZon1Fn({});
     const setPoiVAV2 = setPoiVAV2Fn({ TCooSet: TZonCooSet.y, THeaSet: TZonHeaSet.y, TOut: TOut.y, TZon: TZon1.y, uCoo: uCoo.y, uHea: uHea.y, uOpeMod: opeMod.y });
 

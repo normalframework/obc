@@ -79,6 +79,7 @@ module.exports = (
   return (
     { TSet, TZon }
   ) => {
+    const pre1Held = pre1Fn.peek();
     const samSet = samSetFn({ u: TSet });
     const uniDel = uniDelFn({ u: samSet.y });
     const sub1 = sub1Fn({ u1: samSet.y, u2: uniDel.y });
@@ -88,7 +89,7 @@ module.exports = (
     const swi = swiFn({ u1: sub1.y, u2: truDel.y, u3: conZer.y });
     const abs1 = abs1Fn({ u: swi.y });
     const greThr = greThrFn({ u: abs1.y });
-    const lat = latFn({ u: greThr.y });
+    const lat = latFn({ u: greThr.y, clr: pre1Held.y });
     const edg = edgFn({ u: lat.y });
     const tim = timFn({ u: lat.y });
     const triSam = triSamFn({ trigger: edg.y, u: TSet });

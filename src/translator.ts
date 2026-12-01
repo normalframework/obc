@@ -36,7 +36,15 @@ export type TranslationOptions = {
   visualize: boolean | string;
   rebuildModelica?: boolean;
   validation?: boolean;
+  /** Translate CDL validation models from CXF instead of using the hand-written copies in standard/. */
+  translateValidation?: boolean;
+  /** Replace an existing out/ block when the same block id was already translated (cxf-mj3 overlay). */
+  replaceExisting?: boolean;
 };
+
+function toPosix(p: string) {
+  return p.split(path.sep).join("/");
+}
 
 function makeUniqName(type: string) {
   const baseName = type.split(".").pop()!.toLowerCase();
@@ -62,19 +70,81 @@ export function generateJsObject(
   if (values.length === 0) {
     return "{}";
   }
-  return `{ ${values.map(([key, value]) => `${key}: ${value}`).join(sep)} }`;
+  return `{ ${groupVectorElements(values).map(([key, value]) => `${key}: ${value}`).join(sep)} }`;
+}
+
+/**
+ * Connections to single elements of a vector port ("u[1]: a.y", "u[2]: b.y", Modelica 1-based) become one array
+ * ("u: [a.y, b.y]"). An element nothing connects to is left undefined.
+ */
+export function groupVectorElements(values: [string, string | undefined][]): [string, string | undefined][] {
+  const groups = new Map<string, (string | undefined)[]>();
+  const out: [string, string | undefined][] = [];
+  for (const [key, value] of values) {
+    const m = /^([A-Za-z_]\w*)\[(\d+)\]$/.exec(key);
+    if (!m) { out.push([key, value]); continue; }
+    let g = groups.get(m[1]);
+    if (!g) { g = []; groups.set(m[1], g); out.push([m[1], undefined]); }
+    g[Number(m[2]) - 1] = value;
+  }
+  return out.map(([key, value]) => {
+    const g = groups.get(key);
+    return g && value === undefined ? [key, `[${Array.from(g, (v) => v ?? "undefined").join(", ")}]`] : [key, value];
+  });
+}
+
+/** A Modelica boolean condition as JavaScript. */
+export function conditionJs(expr: string) {
+  const s = expr
+    .replace(/[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+/g, (name) =>
+      modelicaConstants.has(name) ? String(modelicaConstants.get(name)) : name
+    )
+    .replace(/\bnot\b/g, "!")
+    .replace(/\band\b/g, "&&")
+    .replace(/\bor\b/g, "||");
+  // Modelica `not a == b` is `not (a == b)`, not `(!a) == b` after `not` → `!`.
+  return s.replace(/!\s+([^&|]+?)\s*==\s*([^&|]+)/g, "!($1 == $2)");
+}
+
+/**
+ * Pairs of [input, source]. An input fed by several conditional components (Modelica "Block b if expr" with one
+ * connect per alternative) becomes a ternary on the conditions; an unconditional source is the fallback.
+ */
+export function mergeConditionalSources(edges: ExecutionEdge[], name: (e: ExecutionEdge) => [string, string]) {
+  const groups = new Map<string, ExecutionEdge[]>();
+  for (const e of edges) {
+    const key = name(e)[0];
+    groups.set(key, [...(groups.get(key) ?? []), e]);
+  }
+  return [...groups.entries()].map(([key, list]): [string, string] => {
+    if (list.length === 1) return [key, name(list[0])[1]];
+    const conditional = list.filter((e) => e.condition);
+    const fallbacks = list.filter((e) => !e.condition);
+    const fallback = fallbacks[0];
+    if (fallbacks.length > 1) {
+      console.log(
+        clc.yellow("[WARNING]"),
+        `Several sources without a condition for ${key}, using ${name(fallback)[1]}:`,
+        fallbacks.map((e) => name(e)[1]).join(", ")
+      );
+    }
+    let expr = fallback ? name(fallback)[1] : "undefined";
+    for (const e of [...conditional].reverse()) expr = `(${conditionJs(e.condition!)}) ? ${name(e)[1]} : ${expr}`;
+    return [key, expr];
+  });
 }
 
 export function generateJsObjectParameter(keys: string[]) {
   return `{ ${keys.join(", ")} }`;
 }
 
-function generateParameterObject(values: [string, string | undefined][]) {
+function generateParameterObject(values: [string, string | boolean | number | undefined][]) {
   if (!values.length) {
     return "";
   }
   const params = values
-    .map(([key, value]) => (value ? `\t\t${key} = ${value}` : `\t\t${key}`))
+    // A default of false or 0 is a default: test for presence, not truthiness (have_hol=false, have_perZonRehBox=false).
+    .map(([key, value]) => (value !== undefined && value !== null && String(value) !== "" ? `\t\t${key} = ${value}` : `\t\t${key}`))
     .join(",\n");
   return `{
 ${params},
@@ -99,7 +169,8 @@ function generateImports(
     }
     importsMap.get(filePath)!.push(id);
 
-    let relPath = path.relative(path.dirname(currentPath), filePath);
+    // require() paths always use forward slashes; backslashes would be read as escapes on Windows.
+    let relPath = toPosix(path.relative(path.dirname(currentPath), filePath));
     if (!relPath.startsWith(".")) {
       relPath = `./${relPath}`;
     }
@@ -117,6 +188,20 @@ function ensureStartEnd(graph: graphlib.Graph) {
     throw new Error("Execution end node not found");
   }
   return { start, end };
+}
+
+// Blocks whose output at a step depends only on earlier inputs. Their elementary implementations expose `peek()`.
+const HELD_OUTPUT_BLOCKS = [
+  "Buildings.Controls.OBC.CDL.Discrete.UnitDelay",
+  "Buildings.Controls.OBC.CDL.Logical.Pre",
+];
+
+export function isHeldOutputBlock(type: string | undefined) {
+  if (!type) {
+    return false;
+  }
+  const id = normalizeBlockId(type);
+  return HELD_OUTPUT_BLOCKS.some((b) => id === b);
 }
 
 function findLoops(graph: graphlib.Graph) {
@@ -170,6 +255,12 @@ function jsValue(value: string | any[] | undefined) {
     return `[${value.map((v) => jsValue(v)).join(",")}]`;
   }
 
+  // Modelica fill(x, n): an array of n copies of x.
+  const fill = value.replace(/^\s*"|"\s*$/g, "").match(/^\s*fill\((.+),\s*([A-Za-z_]\w*|\d+)\s*\)\s*$/);
+  if (fill) {
+    return `Array.from({ length: ${fill[2]} }, () => ${jsValue(fill[1])})`;
+  }
+
   const valueKey = value.replace(/"/g, "");
   if (modelicaConstants.has(valueKey)) {
     return modelicaConstants.get(valueKey)?.toString();
@@ -208,23 +299,83 @@ export function translateGraph(
     return name;
   };
 
-  // Remove loops
+  // Break feedback loops. CDL allows a loop when it passes through a block whose output does not depend on its
+  // current input (UnitDelay, Pre). Edges leaving such a block inside a loop are read from the block's held output
+  // (`Fn.peek()`) at the start of the step, and the block itself is still called later in the step with its input.
+  // Any loop left without such a block is broken with a one-step delay instead of dropping the connection.
+  // Held and delayed reads keep their edge (and its condition) so they merge with conditional alternatives.
+  const heldInputs = new Map<string, ExecutionEdge[]>();
+  const heldBlocks = new Set<string>();
+  const delayedInputs = new Map<string, ExecutionEdge[]>();
+  const delayedBlocks = new Set<string>();
+  const addInput = (
+    map: Map<string, ExecutionEdge[]>,
+    node: string,
+    entry: ExecutionEdge
+  ) => {
+    if (!map.has(node)) {
+      map.set(node, []);
+    }
+    map.get(node)!.push(entry);
+  };
+  const portOf = (edge: ExecutionEdge) =>
+    edge.from.name.slice(edge.from.block.name.length + 1);
+
+  graphlib.alg
+    .tarjan(graph)
+    .filter((component) => component.length > 1)
+    .forEach((component) => {
+      const members = new Set(component);
+      graph.edges().forEach((e) => {
+        if (!members.has(e.v) || !members.has(e.w)) {
+          return;
+        }
+        const source = graph.node(e.v) as ExecutionNode;
+        if (!source || !isHeldOutputBlock(source.type)) {
+          return;
+        }
+        const edge = graph.edge(e) as ExecutionEdge;
+        addInput(heldInputs, e.w, { ...edge, from: { ...edge.from, name: `${source.name}Held.${portOf(edge)}` } });
+        heldBlocks.add(e.v);
+        graph.removeEdge(e);
+      });
+    });
+
   const loops = findLoops(graph);
   const edges = graph.edges();
   loops.forEach((e) => {
     console.log(
       clc.yellow("[WARNING]"),
-      clc.bold("Loop detected"),
+      clc.bold("Loop without a held-output block, using a one-step delay"),
       `${normalizeBlockId(e.v)} -> ${normalizeBlockId(e.w)}`
     );
     const edgesToRemove = edges.filter(
       (edge) => edge.v === e.v && edge.w === e.w
     );
-    edgesToRemove.forEach((edge) => {
-      graph.removeEdge(edge);
+    edgesToRemove.forEach((e2) => {
+      const edge = graph.edge(e2) as ExecutionEdge;
+      const source = graph.node(e2.v) as ExecutionNode;
+      if (edge && source) {
+        addInput(delayedInputs, e2.w, { ...edge, from: { ...edge.from, name: `${source.name}Last.${portOf(edge)}` } });
+        delayedBlocks.add(e2.v);
+      }
+      graph.removeEdge(e2);
     });
   });
+  if (graphlib.alg.findCycles(graph).length > 0) {
+    throw new Error(`Unresolved loop in ${parseIdentifier(id)}`);
+  }
 
+  heldBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    fnCalls.push(`const ${name}Held = ${name}Fn.peek();`);
+  });
+  delayedBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    declarations.push(`let ${name}Last = {};`);
+  });
+
+  let usesVectorBlock = false;
   const topological = graphlib.alg.topsort(graph);
   const callResults: string[] = [];
   topological.forEach((node) => {
@@ -240,15 +391,33 @@ export function translateGraph(
     );
     const fn = resolveImport(nodeValue.type);
     declarations.push(`// ${node}`);
-    declarations.push(`const ${nodeValue.name}Fn = ${fn}(${paramsObject});`);
+    if (nodeValue.arraySize) {
+      // "Block b[n](p=...)": n instances; array-valued modifiers of length n are applied per element.
+      usesVectorBlock = true;
+      const elementParams = generateJsObject(
+        params
+          .filter((p) => !!p.value)
+          .map((p) => [p.name, `vectorElement(${jsValue(p.value)}, i, ${nodeValue.arraySize})`])
+      );
+      declarations.push(
+        `const ${nodeValue.name}Fn = vectorBlock(${nodeValue.arraySize}, (i) => ${fn}(${elementParams}));`
+      );
+    } else {
+      declarations.push(`const ${nodeValue.name}Fn = ${fn}(${paramsObject});`);
+    }
 
     const inputs = inEdges<ExecutionEdge>(graph, node);
 
-    const inputsObject = generateJsObject(
-      inputs
-        .filter((e) => processed.has(e.from.block.id))
-        .map((input) => [input.to.name, input.from.name])
-    );
+    const inputsObject = generateJsObject([
+      ...mergeConditionalSources(
+        [
+          ...inputs.filter((e) => processed.has(e.from.block.id)),
+          ...(heldInputs.get(node) ?? []),
+          ...(delayedInputs.get(node) ?? []),
+        ],
+        (input) => [input.to.name, input.from.name]
+      ),
+    ]);
     const skippedInputs = inputs.filter((e) => !processed.has(e.from.block.id));
     if (skippedInputs.length > 0) {
       console.warn(
@@ -262,6 +431,10 @@ export function translateGraph(
     );
     callResults.push(nodeValue.name);
   });
+  delayedBlocks.forEach((node) => {
+    const name = (graph.node(node) as ExecutionNode).name;
+    fnCalls.push(`${name}Last = ${name};`);
+  });
 
   const inputEdges = outEdges<ExecutionEdge>(graph, EXECUTION_START_NODE);
   const inputs = new Set<string>(inputEdges.map((o) => o.from.name));
@@ -271,7 +444,7 @@ export function translateGraph(
     outputObject = generateJsObject(callResults.map((c) => [c, c]));
   } else {
     outputObject = generateJsObject(
-      outputEdges.map((o) => [o.to.name, o.from.name])
+      mergeConditionalSources(outputEdges, (o) => [o.to.name, o.from.name])
     );
   }
 
@@ -289,7 +462,7 @@ ${generateImports(id, imports, importNames).join("\n")}
 module.exports = (
   ${paramsObject}
 ) => {
-${declarations.map((s) => `  ${s}`).join("\n")}
+${usesVectorBlock ? VECTOR_BLOCK_HELPERS : ""}${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};\n`).join("")}${declarations.map((s) => `  ${s}`).join("\n")}
 
   return (
     ${inputsObject}
@@ -307,10 +480,31 @@ ${fnCalls.map((s) => `    ${s}`).join("\n")}
   return { code, definition };
 }
 
+// Runtime helpers emitted into blocks that contain vectors of component instances.
+// Each element instance keeps its own state; array inputs of length n are split per element,
+// scalars are broadcast, and every output becomes an array of the element outputs.
+const VECTOR_BLOCK_HELPERS = `  const vectorElement = (v, i, n) => (Array.isArray(v) && v.length === n ? v[i] : v);
+  const vectorBlock = (n, make) => {
+    const fns = Array.from({ length: n }, (_, i) => make(i));
+    const merge = (outs) => {
+      const r = {};
+      outs.forEach((o, i) => { for (const k in o) { (r[k] = r[k] || [])[i] = o[k]; } });
+      return r;
+    };
+    const call = (inputs) => merge(fns.map((f, i) => {
+      const x = {};
+      for (const k in inputs) { x[k] = vectorElement(inputs[k], i, n); }
+      return f(x);
+    }));
+    call.peek = () => merge(fns.map((f) => (f.peek ? f.peek() : {})));
+    return call;
+  };
+`;
+
 export function translateFile(
   input: string,
   output: string,
-  { visualize, rebuildModelica, validation }: TranslationOptions
+  { visualize, rebuildModelica, validation, replaceExisting }: TranslationOptions
 ) {
   if (!input.endsWith(".jsonld")) {
     // console.log(clc.yellow("[WARNING]"), "Skipping non jsonld file", input);
@@ -318,7 +512,7 @@ export function translateFile(
   }
 
   loadModelicaFiles(rebuildModelica);
-  const filePath = path.join(process.cwd(), input);
+  const filePath = path.isAbsolute(input) ? input : path.join(process.cwd(), input);
   const json = readGraphFile(filePath);
   if (!json) {
     return;
@@ -329,7 +523,7 @@ export function translateFile(
   const { code, definition } = translateGraph(
     blockId,
     executionGraph,
-    validation || input.includes("/Validation/")
+    validation || toPosix(input).includes("/Validation/")
   );
 
   const outputName = makeFilePath(blockId);
@@ -346,8 +540,11 @@ export function translateFile(
   const normalizedId = normalizeBlockId(blockId);
 
   if (filesRegistry.has(normalizedId)) {
-    console.error(clc.yellow("[WARNING]"), "Duplicate block id", blockId);
-    return;
+    if (!replaceExisting) {
+      console.error(clc.yellow("[WARNING]"), "Duplicate block id", blockId);
+      return;
+    }
+    console.log(clc.cyan("[OVERLAY]"), "Replacing", blockId, "from", input);
   }
   filesRegistry.set(normalizedId, outputName);
 
@@ -448,11 +645,36 @@ function loadModelicaFiles(force?: boolean) {
   modelicaLoaded = true;
 }
 
+function walkMj3Inputs(root: string, handler: (filePath: string) => void) {
+  if (!fs.existsSync(root)) {
+    return;
+  }
+  for (const filePath of walkDirectoryRecursive(root)) {
+    if (
+      filePath.endsWith("package.json") ||
+      filePath.endsWith("package.jsonld")
+    ) {
+      continue;
+    }
+    const posixPath = toPosix(filePath);
+    if (
+      posixPath.includes("Buildings/Controls/OBC/CDL") &&
+      !posixPath.includes("/Validation/")
+    ) {
+      continue;
+    }
+    handler(filePath);
+  }
+}
+
 export function translateDirectory(
   input: string,
   output: string,
   options: TranslationOptions
 ) {
+  filesRegistry.clear();
+  importedFiles.clear();
+  importsMap.clear();
   fs.mkdirSync(path.dirname(output), { recursive: true });
   loadModelicaFiles(options.rebuildModelica);
   const standard = path.join(__dirname, "..", "standard");
@@ -460,12 +682,15 @@ export function translateDirectory(
   const standardFiles: string[] = [];
 
   for (const filePath of walkDirectoryRecursive(standard)) {
+    if (options.translateValidation && toPosix(filePath).includes("/Validation/")) {
+      continue;
+    }
     const copyPath = path.join(output, path.relative(standard, filePath));
     fs.mkdirSync(path.dirname(copyPath), { recursive: true });
     fs.copyFileSync(filePath, copyPath);
     standardFiles.push(copyPath);
 
-    const importPath = path.relative(output, copyPath).replace(".js", "");
+    const importPath = toPosix(path.relative(output, copyPath)).replace(".js", "");
     filesRegistry.set(importPath.replace(/\//g, "."), importPath);
   }
 
@@ -478,9 +703,10 @@ export function translateDirectory(
     }
     try {
       // do not translate CDL files
+      const posixPath = toPosix(filePath);
       if (
-        filePath.includes("Buildings/Controls/OBC/CDL") &&
-        !filePath.includes("/Validation/")
+        posixPath.includes("Buildings/Controls/OBC/CDL") &&
+        !posixPath.includes("/Validation/")
       ) {
         continue;
       }
@@ -490,6 +716,15 @@ export function translateDirectory(
       console.error(clc.red("[ERROR]"), "Error translating file", filePath, e);
     }
   }
+
+  const mj3 = path.join(__dirname, "..", "cxf-mj3", "modelica-buildings");
+  walkMj3Inputs(mj3, (filePath) => {
+    try {
+      translateFile(filePath, output, { ...options, replaceExisting: true });
+    } catch (e) {
+      console.error(clc.red("[ERROR]"), "Error translating cxf-mj3 file", filePath, e);
+    }
+  });
 
   const availableFiles = [...filesRegistry.values()];
 

@@ -49,6 +49,6 @@ module.exports = (
     const booToRea = booToReaFn({ u: intEqu.y });
     const actMin = actMinFn({ u1: booToRea.y, u2: VOccMin_flow });
 
-    return { VActCooMax_flow: actCooMax.y, VActMin_flow: actMin.y };
+    return { VActCooMax_flow: actCooMax.y, VActHeaMax_flow: actMin.y, VActMin_flow: actMin.y };
   }
 }

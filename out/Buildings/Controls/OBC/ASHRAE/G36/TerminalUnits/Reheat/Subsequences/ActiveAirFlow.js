@@ -111,6 +111,6 @@ module.exports = (
     const add2 = add2Fn({ u1: heaMinFlo.y, u2: heaMaxFlo.y });
     const add1 = add1Fn({ u1: pro1.y, u2: add2.y });
 
-    return { VActCooMax_flow: actCooMax.y, VActMin_flow: pro.y, VActHeaMax_flow: add4.y, VActHeaMin_flow: add1.y };
+    return { VActCooMax_flow: actCooMax.y, VActCooMin_flow: pro.y, VActHeaMax_flow: add4.y, VActHeaMin_flow: add1.y, VActMin_flow: pro.y };
   }
 }

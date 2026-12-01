@@ -18,7 +18,9 @@
   ],
   "outputs": [
     "yColDucPreResReq",
+    "yColDucPreResReq",
     "yHeaFanReq",
+    "yHotDucPreResReq",
     "yHotDucPreResReq",
     "yZonCooTemResReq",
     "yZonHeaTemResReq"

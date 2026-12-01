@@ -1,16 +1,16 @@
 
 // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable
-const equal_2ac2bdd1 = require("../../../../../../../CDL/Integers/Equal");
-const constant_8c5ba27d = require("../../../../../../../CDL/Integers/Sources/Constant");
-const and_6d642f1c = require("../../../../../../../CDL/Logical/And");
-const not_6d646018 = require("../../../../../../../CDL/Logical/Not");
-const or_e27f1bfe = require("../../../../../../../CDL/Logical/Or");
-const constant_48cc1015 = require("../../../../../../../CDL/Logical/Sources/Constant");
-const truedelay_b49d8a1a = require("../../../../../../../CDL/Logical/TrueDelay");
-const truefalsehold_5efae599 = require("../../../../../../../CDL/Logical/TrueFalseHold");
-const hysteresis_72a6bcc6 = require("../../../../../../../CDL/Reals/Hysteresis");
-const subtract_029d2d63 = require("../../../../../../../CDL/Reals/Subtract");
-const switch_6d141143 = require("../../../../../../../CDL/Reals/Switch");
+const equal_2c2e9230 = require("../../../../../../../CDL/Integers/Equal");
+const constant_01efacbe = require("../../../../../../../CDL/Integers/Sources/Constant");
+const and_f2b4cf1d = require("../../../../../../../CDL/Logical/And");
+const not_f2b50019 = require("../../../../../../../CDL/Logical/Not");
+const or_de89f7dd = require("../../../../../../../CDL/Logical/Or");
+const constant_655d39b4 = require("../../../../../../../CDL/Logical/Sources/Constant");
+const truedelay_17dc655b = require("../../../../../../../CDL/Logical/TrueDelay");
+const truefalsehold_04e8385a = require("../../../../../../../CDL/Logical/TrueFalseHold");
+const hysteresis_c86ef565 = require("../../../../../../../CDL/Reals/Hysteresis");
+const subtract_040901c2 = require("../../../../../../../CDL/Reals/Subtract");
+const switch_91d77162 = require("../../../../../../../CDL/Reals/Switch");
 
 module.exports = (
   {
@@ -26,47 +26,47 @@ module.exports = (
     } = {}
 ) => {
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.sub1
-  const sub1Fn = subtract_029d2d63({});
+  const sub1Fn = subtract_040901c2({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.hysOutTem
-  const hysOutTemFn = hysteresis_72a6bcc6({ uHigh: TOutHigLimCutHig, uLow: TOutHigLimCutLow });
+  const hysOutTemFn = hysteresis_c86ef565({ uHigh: TOutHigLimCutHig, uLow: TOutHigLimCutLow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.entSubst1
-  const entSubst1Fn = constant_48cc1015({ k: false });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.or2
-  const or2Fn = or_e27f1bfe({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.truFalHol
-  const truFalHolFn = truefalsehold_5efae599({ trueHoldDuration: 600 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and1
-  const and1Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.conInt
-  const conIntFn = constant_8c5ba27d({ k: 0 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.intEqu
-  const intEquFn = equal_2ac2bdd1({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.andEnaDis
-  const andEnaDisFn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.not2
-  const not2Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.delOutDamOsc
-  const delOutDamOscFn = truedelay_b49d8a1a({ delayTime: disDel });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and3
-  const and3Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.outDamSwitch
-  const outDamSwitchFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.delRetDam
-  const delRetDamFn = truedelay_b49d8a1a({ delayTime: retDamFulOpeTim });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.not1
-  const not1Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and2
-  const and2Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.maxRetDamSwitch
-  const maxRetDamSwitchFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.retDamSwitch
-  const retDamSwitchFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.minRetDamSwitch
-  const minRetDamSwitchFn = switch_6d141143({});
+  const entSubst1Fn = constant_655d39b4({ k: false });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.sub2
-  const sub2Fn = subtract_029d2d63({});
+  const sub2Fn = subtract_040901c2({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.hysOutEnt
-  const hysOutEntFn = hysteresis_72a6bcc6({ uHigh: hOutHigLimCutHig, uLow: hOutHigLimCutLow });
+  const hysOutEntFn = hysteresis_c86ef565({ uHigh: hOutHigLimCutHig, uLow: hOutHigLimCutLow });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.or2
+  const or2Fn = or_de89f7dd({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.truFalHol
+  const truFalHolFn = truefalsehold_04e8385a({ trueHoldDuration: 600 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and1
+  const and1Fn = and_f2b4cf1d({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.conInt
+  const conIntFn = constant_01efacbe({ k: 0 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.intEqu
+  const intEquFn = equal_2c2e9230({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.andEnaDis
+  const andEnaDisFn = and_f2b4cf1d({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.not2
+  const not2Fn = not_f2b50019({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.delOutDamOsc
+  const delOutDamOscFn = truedelay_17dc655b({ delayTime: disDel });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and3
+  const and3Fn = and_f2b4cf1d({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.outDamSwitch
+  const outDamSwitchFn = switch_91d77162({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.delRetDam
+  const delRetDamFn = truedelay_17dc655b({ delayTime: retDamFulOpeTim });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.not1
+  const not1Fn = not_f2b50019({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.and2
+  const and2Fn = and_f2b4cf1d({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.maxRetDamSwitch
+  const maxRetDamSwitchFn = switch_91d77162({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.retDamSwitch
+  const retDamSwitchFn = switch_91d77162({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.minRetDamSwitch
+  const minRetDamSwitchFn = switch_91d77162({});
 
   return (
     { u1SupFan, uFreProSta, uRetDamPhy_max, uRetDam_max, uOutDam_min, uOutDam_max, uRetDam_min, TOut, TOutCut, hOut, hOutCut }
@@ -74,7 +74,9 @@ module.exports = (
     const sub1 = sub1Fn({ u1: TOut, u2: TOutCut });
     const hysOutTem = hysOutTemFn({ u: sub1.y });
     const entSubst1 = entSubst1Fn({});
-    const or2 = or2Fn({ u1: hysOutTem.y, u2: entSubst1.y });
+    const sub2 = sub2Fn({ u1: hOut, u2: hOutCut });
+    const hysOutEnt = hysOutEntFn({ u: sub2.y });
+    const or2 = or2Fn({ u1: hysOutTem.y, u2: (! use_enthalpy) ? entSubst1.y : (use_enthalpy) ? hysOutEnt.y : undefined });
     const truFalHol = truFalHolFn({ u: or2.y });
     const and1 = and1Fn({ u1: truFalHol.y, u2: u1SupFan });
     const conInt = conIntFn({});
@@ -90,8 +92,6 @@ module.exports = (
     const maxRetDamSwitch = maxRetDamSwitchFn({ u1: uRetDamPhy_max, u2: and2.y, u3: uRetDam_max });
     const retDamSwitch = retDamSwitchFn({ u1: uRetDam_max, u2: not2.y, u3: uRetDam_min });
     const minRetDamSwitch = minRetDamSwitchFn({ u1: uRetDamPhy_max, u2: and2.y, u3: retDamSwitch.y });
-    const sub2 = sub2Fn({ u1: hOut, u2: hOutCut });
-    const hysOutEnt = hysOutEntFn({ u: sub2.y });
 
     return { yOutDam_max: outDamSwitch.y, yRetDam_max: maxRetDamSwitch.y, yRetDam_min: minRetDamSwitch.y };
   }
