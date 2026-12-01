@@ -1,0 +1,2419 @@
+{
+  "@context": {
+    "S231": "http://data.ashrae.org/S231#",
+    "base": "http://example.org#"
+  },
+  "@graph": [
+    {
+      "@id": "http://example.org#chilled_water_plant_reset",
+      "@type": "http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.SetPoints.ChilledWaterPlantReset",
+      "S231:diagram": "coordinateSystem(extent={{-120,-100},{120,100}},preserveAspectRatio=false),graphics={Rectangle(extent={{-118,98},{78,-18}},fillColor={210,210,210},pattern=LinePattern.None,fillPattern=FillPattern.Solid),Text(textString=\"Calculate the plant reset, hold its last value when there is chiller stage change\",textColor={0,0,255},horizontalAlignment=TextAlignment.Left,extent={{-108,96},{44,80}})}",
+      "S231:icon": "coordinateSystem(extent={{-100,-100},{100,100}}),graphics={Text(textString=\"%name\",textColor={0,0,255},extent={{-100,150},{100,110}}),Rectangle(extent={{-100,-100},{100,100}},lineColor={0,0,127},fillColor={255,255,255},fillPattern=FillPattern.Solid),Text(textString=\"uChiWatPum\",textColor={255,0,255},extent={{-94,68},{-36,56}}),Text(textString=\"TChiWatSupResReq\",textColor={255,127,0},extent={{-94,12},{-10,-10}}),Text(textString=\"chaPro\",textColor={255,0,255},extent={{-94,-52},{-56,-66}}),Text(textString=\"yChiWatPlaRes\",textColor={0,0,127},extent={{38,12},{96,-12}})}",
+      "S231:label": "ChilledWaterPlantReset",
+      "S231:containsBlock": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.con1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.mulAnd"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.not1_1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.not1_2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.not2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.swi1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.abs"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.and2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.gai"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.lat"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.min1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.not1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.tim"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.zer"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri"
+        }
+      ],
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.chaPro"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.TChiWatSupResReq"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.uChiWatPum_1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.uChiWatPum_2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.yChiWatPlaRes"
+      },
+      "S231:hasParameter": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.delTim"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.holTim"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.iniSet"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.maxRes"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.maxSet"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.minSet"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.nPum"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.numIgnReq"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.resAmo"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.samplePeriod"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triAmo"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.dtHol"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.have_hol"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.TChiWatSupResReq",
+      "@type": "S231:IntegerInput",
+      "S231:description": "Chilled water supply temperature setpoint reset request",
+      "S231:label": "TChiWatSupResReq",
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea.u"
+      },
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.chaPro",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Plant staging status that indicates if the plant is in the staging process",
+      "S231:label": "chaPro",
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.u"
+      },
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.con1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Zero request when device is OFF",
+      "S231:label": "con1",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.con1.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.con1.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.con1.k",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.con1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.swi1.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.delTim",
+      "@type": "S231:Parameter",
+      "S231:description": "Delay time after which trim and respond is activated",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "delTim",
+      "S231:value": {
+        "@value": "900.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.dtHol",
+      "@type": "S231:Parameter",
+      "S231:label": "dtHol",
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      },
+      "S231:value": {
+        "@value": "900",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.have_hol",
+      "@type": "S231:Parameter",
+      "S231:label": "have_hol",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:value": true
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.holTim",
+      "@type": "S231:Parameter",
+      "S231:description": "Time to fix plant reset value",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "holTim",
+      "S231:value": {
+        "@value": "900.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.iniSet",
+      "@type": "S231:Parameter",
+      "S231:description": "Initial setpoint",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "iniSet",
+      "S231:value": {
+        "@value": "1.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.maxRes",
+      "@type": "S231:Parameter",
+      "S231:description": "Maximum response per time interval (same sign as resAmo)",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "maxRes",
+      "S231:value": {
+        "@value": "0.07",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.maxSet",
+      "@type": "S231:Parameter",
+      "S231:description": "Maximum setpoint",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "maxSet",
+      "S231:value": {
+        "@value": "1.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.minSet",
+      "@type": "S231:Parameter",
+      "S231:description": "Minimum setpoint",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "minSet",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.mulAnd",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.MultiAnd",
+      "S231:description": "Logical and",
+      "S231:label": "mulAnd",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.mulAnd.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.mulAnd.nin"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.mulAnd.nin",
+      "S231:value": {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u1",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.mulAnd.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.not2.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.nPum",
+      "@type": "S231:Parameter",
+      "S231:description": "Total number of chilled water pumps",
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      },
+      "S231:label": "nPum",
+      "S231:value": {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Not",
+      "S231:description": "Logical not",
+      "S231:label": "not1[nPum]",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_1.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_1.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_1.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Not",
+      "S231:description": "Logical not",
+      "S231:label": "not1[nPum]",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_2.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_2.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not1_2.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.mulAnd.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Not",
+      "S231:description": "Check if these is any CHW pump is proven on",
+      "S231:label": "not2",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not2.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.not2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not2.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.not2.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.swi1.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.not1.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.u"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.numIgnReq",
+      "@type": "S231:Parameter",
+      "S231:description": "Number of ignored requests",
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      },
+      "S231:label": "numIgnReq",
+      "S231:value": {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.resAmo",
+      "@type": "S231:Parameter",
+      "S231:description": "Respond amount (must be opposite in to triAmo)",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "resAmo",
+      "S231:value": {
+        "@value": "0.03",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.samplePeriod",
+      "@type": "S231:Parameter",
+      "S231:description": "Sample period time",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "samplePeriod",
+      "S231:value": {
+        "@value": "300.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.swi1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Set reset value to zero when device is disabled",
+      "S231:label": "swi1",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.swi1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.swi1.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.swi1.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.swi1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.swi1.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.swi1.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.swi1.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.swi1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.yChiWatPlaRes"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triAmo",
+      "@type": "S231:Parameter",
+      "S231:description": "Trim amount",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:label": "triAmo",
+      "S231:value": {
+        "@value": "-0.02",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Abs",
+      "S231:description": "Absolute value of real input",
+      "S231:label": "abs",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.abs.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.abs.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Abs",
+      "S231:description": "Absolute value of real input",
+      "S231:label": "abs1",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Add",
+      "S231:description": "Increase setpoint by amount of value defined from reset logic",
+      "S231:label": "add1",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Add",
+      "S231:description": "Net reset value",
+      "S231:label": "add2",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.and2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.And",
+      "S231:description": "After (device ON + delTim + timSta), when request number becomes more than ignored requests number",
+      "S231:label": "and2",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u1",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Utilities.Assert",
+      "S231:description": "Generate alarm message",
+      "S231:label": "assMes",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes.u"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes.message"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes.message",
+      "S231:value": "\"Trim amount triAmo and respond amount resAmo must have opposite signs.\"",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:String"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Utilities.Assert",
+      "S231:description": "Generate alarm message",
+      "S231:label": "assMes2",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2.u"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2.message"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2.message",
+      "S231:value": "\"Respond amount resAmo and maximum respond amount maxRes must have same sign.\"",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:String"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Subtract",
+      "S231:description": "Difference between ignored request number and the real request number",
+      "S231:label": "difReqIgnReq",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.gai",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter",
+      "S231:description": "Convert results back to negative",
+      "S231:label": "gai",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.k",
+      "S231:value": {
+        "@value": "-1.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+      "S231:description": "Check if the real requests is more than ignored requests setting",
+      "S231:label": "greThr",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+      "S231:description": "Check if response amount have positive sign",
+      "S231:label": "greThr1",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.GreaterThreshold",
+      "S231:description": "Check if trim and response amount have opposite sign",
+      "S231:label": "greThr2",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes2.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Initial setpoint",
+      "S231:label": "iniSetCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon.k",
+      "S231:value": "iniSet",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.iniSetCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u3"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Conversions.IntegerToReal",
+      "S231:description": "Convert integer input to real output",
+      "S231:label": "intToRea",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea.u",
+      "@type": "S231:IntegerInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Integer"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.intToRea.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lat",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Latch",
+      "S231:description": "True when hold is active and sampler clock ticks: enables applying the last calculated reset before freezing output",
+      "S231:label": "lat",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.clr"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.u"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.clr",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.LessThreshold",
+      "S231:description": "Check if trim and response amount have same sign",
+      "S231:label": "lesThr1",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.assMes.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Max",
+      "S231:description": "Reset setpoint should not be lower than the minimum setpoint",
+      "S231:label": "maxInp",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Maximum response per time interval",
+      "S231:label": "maxResCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon.k",
+      "S231:value": "maxRes",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxResCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.abs1.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u2"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Maximum setpoint constant",
+      "S231:label": "maxSetCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon.k",
+      "S231:value": "maxSet",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.maxSetCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.min1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Min",
+      "S231:description": "Reset setpoint should not be higher than the maximum setpoint",
+      "S231:label": "min1",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.min1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Min",
+      "S231:description": "Total response should not be more than maximum response",
+      "S231:label": "minInp",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.gai.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Minimum setpoint constant",
+      "S231:label": "minSetCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon.k",
+      "S231:value": "minSet",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.minSetCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.maxInp.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Net setpoint reset value",
+      "S231:label": "netRes",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.not1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Not",
+      "S231:description": "Logical Not",
+      "S231:label": "not1",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.not1.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.not1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.not1.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.not1.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Not",
+      "S231:description": "Return true if hold is released",
+      "S231:label": "notHol",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.And",
+      "S231:description": "Return true if hold is released and sampler clock ticks",
+      "S231:label": "notHolAndTic",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u1",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.clr"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Number of ignored requests",
+      "S231:label": "numIgnReqCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon.k",
+      "S231:value": "numIgnReq",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.numIgnReqCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Multiply",
+      "S231:description": "Products of net requests and respond amount value",
+      "S231:label": "pro",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.minInp.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Multiply",
+      "S231:description": "Product of trim and respond amount",
+      "S231:label": "pro1",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.lesThr1.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Multiply",
+      "S231:description": "Product of respond and maximum amount",
+      "S231:label": "pro2",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u2"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u2",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr2.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Respond amount constant",
+      "S231:label": "resAmoCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon.k",
+      "S231:value": "resAmo",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.resAmoCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.abs.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.greThr1.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro2.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger",
+      "S231:description": "Generate signal matching the request sampling frequency",
+      "S231:label": "samTri",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.y"
+      },
+      "S231:hasParameter": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.period"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.shift"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.period",
+      "S231:value": "samplePeriod",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.shift",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.samTri.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.lat.u"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.notHolAndTic.u2"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Discrete.Sampler",
+      "S231:description": "Sample number of requests",
+      "S231:label": "sampler",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.samplePeriod"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.samplePeriod",
+      "S231:value": "samplePeriod",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.sampler.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.difReqIgnReq.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Switch between initial setpoint and reset setpoint",
+      "S231:label": "swi",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.swi1.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Before instant (device ON + delTim + samplePeriod), the setpoint should not be trimmed",
+      "S231:label": "swi1",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.netRes.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Reinitialize setpoint to initial setting when device become OFF",
+      "S231:label": "swi2",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi2.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.u"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Logical switch",
+      "S231:label": "swi3",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swi3.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Switch",
+      "S231:description": "Switch to zero reset until hold is released and sampler clock ticks",
+      "S231:label": "swiHol",
+      "S231:hasInput": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u3"
+        }
+      ],
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.y"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u1",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u2",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u3",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u2"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.tim",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.TrueDelay",
+      "S231:description": "Send an on signal after some delay time",
+      "S231:label": "tim",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.y"
+      },
+      "S231:hasParameter": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.delayOnInit"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.delayTime"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.delayOnInit",
+      "S231:value": true,
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.delayTime",
+      "S231:value": "delTim +samplePeriod",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.tim.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u2"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.and2.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Trim amount constant",
+      "S231:label": "triAmoCon",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon.k",
+      "S231:value": "triAmo",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.triAmoCon.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.add2.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.pro1.u1"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u1"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Logical.TrueFalseHold",
+      "S231:conditionalExpression": "have_hol",
+      "S231:description": "Hold true for the longer of dtHol and the time uHol remains true",
+      "S231:isConditionalComponent": true,
+      "S231:label": "truHol",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.y"
+      },
+      "S231:hasParameter": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.falseHoldDuration"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.trueHoldDuration"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.falseHoldDuration",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.trueHoldDuration",
+      "S231:value": "dtHol",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.u",
+      "@type": "S231:BooleanInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.truHol.y",
+      "@type": "S231:BooleanOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.notHol.u"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Discrete.UnitDelay",
+      "S231:description": "Output the input signal with a unit delay",
+      "S231:label": "uniDel",
+      "S231:hasInput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.u"
+      },
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.y"
+      },
+      "S231:hasParameter": [
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.samplePeriod"
+        },
+        {
+          "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.y_start"
+        }
+      ]
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.samplePeriod",
+      "S231:value": "samplePeriod",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.u",
+      "@type": "S231:RealInput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.add1.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.uniDel.y_start",
+      "S231:value": "iniSet",
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zer",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Constant",
+      "S231:label": "zer",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.zer.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.zer.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zer.k",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zer.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swiHol.u1"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri",
+      "@type": "http://example.org#Buildings.Controls.OBC.CDL.Reals.Sources.Constant",
+      "S231:description": "Zero reset amount during time range from (device ON) to (device ON + delTim + timSet)",
+      "S231:label": "zerTri",
+      "S231:hasOutput": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri.y"
+      },
+      "S231:hasParameter": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri.k"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri.k",
+      "S231:value": {
+        "@value": "0.0",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      },
+      "@type": "S231:Parameter",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.triRes.zerTri.y",
+      "@type": "S231:RealOutput",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      },
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.triRes.swi1.u3"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.uChiWatPum_1",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Chilled water pump status",
+      "S231:label": "uChiWatPum_1",
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_1.u"
+      },
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.uChiWatPum_2",
+      "@type": "S231:BooleanInput",
+      "S231:description": "Chilled water pump status",
+      "S231:label": "uChiWatPum_2",
+      "S231:isConnectedTo": {
+        "@id": "http://example.org#chilled_water_plant_reset.not1_2.u"
+      },
+      "S231:isOfDataType": {
+        "@id": "S231:Boolean"
+      }
+    },
+    {
+      "@id": "http://example.org#chilled_water_plant_reset.yChiWatPlaRes",
+      "@type": "S231:RealOutput",
+      "S231:description": "Chilled water plant reset",
+      "S231:label": "yChiWatPlaRes",
+      "S231:isOfDataType": {
+        "@id": "S231:Real"
+      }
+    }
+  ]
+}

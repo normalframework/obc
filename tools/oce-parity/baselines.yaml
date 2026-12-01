@@ -1,0 +1,44 @@
+# Regression floors: CI fails if matched counts drop below these values.
+floors:
+  chilled_water_plant_reset_devRes.yChiWatPlaRes:
+    obc_vs_ref: 98
+    oce_vs_ref: 98
+    obc_vs_oce: 101
+  chilled_water_plant_reset_plaRes.yChiWatPlaRes:
+    obc_vs_ref: 97
+    oce_vs_ref: 97
+    obc_vs_oce: 101
+  optimal_start_cooling_negative.optOn:
+    obc_vs_ref: 101
+    oce_vs_ref: 98
+    obc_vs_oce: 98
+  optimal_start_cooling_negative.tOpt:
+    obc_vs_ref: 101
+    oce_vs_ref: 37
+    obc_vs_oce: 37
+  optimal_start_cooling_positive.optOn:
+    obc_vs_ref: 101
+    oce_vs_ref: 101
+    obc_vs_oce: 101
+  optimal_start_cooling_positive.tOpt:
+    obc_vs_ref: 101
+    oce_vs_ref: 101
+    obc_vs_oce: 101
+  optimal_start_heating.optOn:
+    obc_vs_ref: 101
+    oce_vs_ref: 99
+    obc_vs_oce: 99
+  optimal_start_heating.tOpt:
+    obc_vs_ref: 101
+    oce_vs_ref: 67
+    obc_vs_oce: 23
+  supply_fan_lbnl.ySupFan:
+    obc_vs_ref: 101
+  time_suppression_positive_lbnl.yAftSup_ala:
+    obc_vs_ref: 101
+  time_suppression_positive_lbnl.yAftSup_coo:
+    obc_vs_ref: 101
+  trim_and_respond_omc_trace.setpoint:
+    obc_vs_ref: 62
+    oce_vs_ref: 83
+    obc_vs_oce: 62

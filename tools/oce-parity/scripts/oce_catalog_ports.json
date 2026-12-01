@@ -1,0 +1,2858 @@
+{
+  "CDL.Reals.Sources.Constant": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Sources.CivilTime": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Sources.Pulse": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "amplitude",
+        "kind": "Real"
+      },
+      {
+        "name": "width",
+        "kind": "Real"
+      },
+      {
+        "name": "period",
+        "kind": "Real"
+      },
+      {
+        "name": "shift",
+        "kind": "Real"
+      },
+      {
+        "name": "offset",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Sources.Ramp": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "height",
+        "kind": "Real"
+      },
+      {
+        "name": "duration",
+        "kind": "Real"
+      },
+      {
+        "name": "offset",
+        "kind": "Real"
+      },
+      {
+        "name": "startTime",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Sources.Sin": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "amplitude",
+        "kind": "Real"
+      },
+      {
+        "name": "freqHz",
+        "kind": "Real"
+      },
+      {
+        "name": "phase",
+        "kind": "Real"
+      },
+      {
+        "name": "offset",
+        "kind": "Real"
+      },
+      {
+        "name": "startTime",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Sources.CalendarTime": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": []
+  },
+  "CDL.Reals.Sources.TimeTable": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": []
+  },
+  "CDL.Reals.Add": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Subtract": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Multiply": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Divide": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Sqrt": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Sin": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Cos": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Tan": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Asin": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Acos": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Atan": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Atan2": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Exp": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Log": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Log10": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Average": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Modulo": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Round": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Reals.AddParameter": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "p",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.MultiplyByParameter": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Abs": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Min": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.Max": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.MultiMax": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Reals.MultiMin": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Reals.MultiSum": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "k_<i>",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.MatrixGain": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      },
+      {
+        "name": "y2",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "K_<row>_<col>",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.MatrixMax": {
+    "inputs": [
+      {
+        "name": "u1_1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nRow",
+        "kind": "Integer"
+      },
+      {
+        "name": "nCol",
+        "kind": "Integer"
+      },
+      {
+        "name": "rowMax",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.MatrixMin": {
+    "inputs": [
+      {
+        "name": "u1_1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nRow",
+        "kind": "Integer"
+      },
+      {
+        "name": "nCol",
+        "kind": "Integer"
+      },
+      {
+        "name": "rowMin",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Sort": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "ascending",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Limiter": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "uMin",
+        "kind": "Real"
+      },
+      {
+        "name": "uMax",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Line": {
+    "inputs": [
+      {
+        "name": "x1",
+        "kind": "Real"
+      },
+      {
+        "name": "f1",
+        "kind": "Real"
+      },
+      {
+        "name": "x2",
+        "kind": "Real"
+      },
+      {
+        "name": "f2",
+        "kind": "Real"
+      },
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "limitBelow",
+        "kind": "Boolean"
+      },
+      {
+        "name": "limitAbove",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Greater": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "h",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.GreaterThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Real"
+      },
+      {
+        "name": "h",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Hysteresis": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "uLow",
+        "kind": "Real"
+      },
+      {
+        "name": "uHigh",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Less": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "h",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.LessThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Real"
+      },
+      {
+        "name": "h",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.Switch": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u3",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Reals.IntegratorWithReset": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      },
+      {
+        "name": "y_reset_in",
+        "kind": "Real"
+      },
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "kind": "Real"
+      },
+      {
+        "name": "y_start",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Derivative": {
+    "inputs": [
+      {
+        "name": "k",
+        "kind": "Real"
+      },
+      {
+        "name": "T",
+        "kind": "Real"
+      },
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "y_start",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.LimitSlewRate": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "raisingSlewRate",
+        "kind": "Real"
+      },
+      {
+        "name": "fallingSlewRate",
+        "kind": "Real"
+      },
+      {
+        "name": "Td",
+        "kind": "Real"
+      },
+      {
+        "name": "enable",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.MovingAverage": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "delta",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.Ramp": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "raisingSlewRate",
+        "kind": "Real"
+      },
+      {
+        "name": "fallingSlewRate",
+        "kind": "Real"
+      },
+      {
+        "name": "Td",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Reals.PID": {
+    "inputs": [
+      {
+        "name": "u_s",
+        "kind": "Real"
+      },
+      {
+        "name": "u_m",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "controllerType",
+        "kind": "Enum"
+      },
+      {
+        "name": "k",
+        "kind": "Real"
+      },
+      {
+        "name": "Ti",
+        "kind": "Real"
+      },
+      {
+        "name": "Td",
+        "kind": "Real"
+      },
+      {
+        "name": "r",
+        "kind": "Real"
+      },
+      {
+        "name": "yMax",
+        "kind": "Real"
+      },
+      {
+        "name": "yMin",
+        "kind": "Real"
+      },
+      {
+        "name": "Ni",
+        "kind": "Real"
+      },
+      {
+        "name": "Nd",
+        "kind": "Real"
+      },
+      {
+        "name": "xi_start",
+        "kind": "Real"
+      },
+      {
+        "name": "yd_start",
+        "kind": "Real"
+      },
+      {
+        "name": "reverseActing",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Reals.PIDWithReset": {
+    "inputs": [
+      {
+        "name": "u_s",
+        "kind": "Real"
+      },
+      {
+        "name": "u_m",
+        "kind": "Real"
+      },
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "controllerType",
+        "kind": "Enum"
+      },
+      {
+        "name": "k",
+        "kind": "Real"
+      },
+      {
+        "name": "Ti",
+        "kind": "Real"
+      },
+      {
+        "name": "Td",
+        "kind": "Real"
+      },
+      {
+        "name": "r",
+        "kind": "Real"
+      },
+      {
+        "name": "yMax",
+        "kind": "Real"
+      },
+      {
+        "name": "yMin",
+        "kind": "Real"
+      },
+      {
+        "name": "Ni",
+        "kind": "Real"
+      },
+      {
+        "name": "Nd",
+        "kind": "Real"
+      },
+      {
+        "name": "xi_start",
+        "kind": "Real"
+      },
+      {
+        "name": "yd_start",
+        "kind": "Real"
+      },
+      {
+        "name": "reverseActing",
+        "kind": "Boolean"
+      },
+      {
+        "name": "y_reset",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Psychrometrics.DewPoint_TDryBulPhi": {
+    "inputs": [
+      {
+        "name": "TDryBul",
+        "kind": "Real"
+      },
+      {
+        "name": "phi",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "TDewPoi",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Psychrometrics.SpecificEnthalpy_TDryBulPhi": {
+    "inputs": [
+      {
+        "name": "TDryBul",
+        "kind": "Real"
+      },
+      {
+        "name": "phi",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "h",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pAtm",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Psychrometrics.WetBulb_TDryBulPhi": {
+    "inputs": [
+      {
+        "name": "TDryBul",
+        "kind": "Real"
+      },
+      {
+        "name": "phi",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "TWetBul",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Sources.Constant": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.Sources.Pulse": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "width",
+        "kind": "Real"
+      },
+      {
+        "name": "period",
+        "kind": "Real"
+      },
+      {
+        "name": "shift",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.Sources.TimeTable": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": []
+  },
+  "CDL.Logical.And": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Or": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.MultiAnd": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Logical.MultiOr": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Logical.Not": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Nand": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Nor": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Xor": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Switch": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u3",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Pre": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pre_u_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.Edge": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pre_u_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.Sources.SampleTrigger": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "period",
+        "kind": "Real"
+      },
+      {
+        "name": "shift",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.Proof": {
+    "inputs": [
+      {
+        "name": "u_s",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u_m",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "yLocFal",
+        "kind": "Boolean"
+      },
+      {
+        "name": "yLocTru",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "debounce",
+        "kind": "Real"
+      },
+      {
+        "name": "feedbackDelay",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.VariablePulse": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "period",
+        "kind": "Real"
+      },
+      {
+        "name": "deltaU",
+        "kind": "Real"
+      },
+      {
+        "name": "minTruFalHol",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.FallingEdge": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pre_u_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.Change": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pre_u_start",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.Latch": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      },
+      {
+        "name": "clr",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Toggle": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      },
+      {
+        "name": "clr",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Logical.Timer": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      },
+      {
+        "name": "passed",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.TimerAccumulating": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      },
+      {
+        "name": "reset",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      },
+      {
+        "name": "passed",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.TrueDelay": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "delayTime",
+        "kind": "Real"
+      },
+      {
+        "name": "delayOnInit",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Logical.TrueFalseHold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "trueHoldDuration",
+        "kind": "Real"
+      },
+      {
+        "name": "falseHoldDuration",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Logical.TrueHoldWithReset": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      },
+      {
+        "name": "clr",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "duration",
+        "kind": "Real"
+      }
+    ]
+  },
+  "urn:oce:lowering#PassThrough.Real": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "urn:oce:lowering#PassThrough.Integer": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "urn:oce:lowering#PassThrough.Boolean": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Conversions.BooleanToInteger": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "integerTrue",
+        "kind": "Integer"
+      },
+      {
+        "name": "integerFalse",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Conversions.BooleanToReal": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "realTrue",
+        "kind": "Real"
+      },
+      {
+        "name": "realFalse",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Conversions.IntegerToReal": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Conversions.RealToInteger": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Sources.Constant": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "k",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Sources.Pulse": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "amplitude",
+        "kind": "Integer"
+      },
+      {
+        "name": "width",
+        "kind": "Real"
+      },
+      {
+        "name": "period",
+        "kind": "Real"
+      },
+      {
+        "name": "shift",
+        "kind": "Real"
+      },
+      {
+        "name": "offset",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Sources.TimeTable": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": []
+  },
+  "CDL.Integers.Abs": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Add": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Subtract": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Multiply": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.AddParameter": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "p",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Max": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Min": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.MultiSum": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "k_<i>",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Switch": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Boolean"
+      },
+      {
+        "name": "u3",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Equal": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.Greater": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.GreaterThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.GreaterEqual": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.GreaterEqualThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Less": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.LessThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.LessEqual": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      },
+      {
+        "name": "u2",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Integers.LessEqualThreshold": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "t",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.OnCounter": {
+    "inputs": [
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      },
+      {
+        "name": "reset",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "y_start",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Change": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      },
+      {
+        "name": "up",
+        "kind": "Boolean"
+      },
+      {
+        "name": "down",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "pre_u_start",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Integers.Stage": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "kind": "Integer"
+      },
+      {
+        "name": "holdDuration",
+        "kind": "Real"
+      },
+      {
+        "name": "h",
+        "kind": "Real"
+      },
+      {
+        "name": "pre_y_start",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.BooleanExtractSignal": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "extract_<i>",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.BooleanExtractor": {
+    "inputs": [
+      {
+        "name": "index",
+        "kind": "Integer"
+      },
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.BooleanScalarReplicator": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.BooleanVectorFilter": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "msk_<i>",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Routing.BooleanVectorReplicator": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1_1",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.IntegerExtractSignal": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "extract_<i>",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.IntegerExtractor": {
+    "inputs": [
+      {
+        "name": "index",
+        "kind": "Integer"
+      },
+      {
+        "name": "u1",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.IntegerScalarReplicator": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.IntegerVectorFilter": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "msk_<i>",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Routing.IntegerVectorReplicator": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Integer"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1_1",
+        "kind": "Integer"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.RealExtractSignal": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "extract_<i>",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.RealExtractor": {
+    "inputs": [
+      {
+        "name": "index",
+        "kind": "Integer"
+      },
+      {
+        "name": "u1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.RealScalarReplicator": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Routing.RealVectorFilter": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      },
+      {
+        "name": "msk_<i>",
+        "kind": "Boolean"
+      }
+    ]
+  },
+  "CDL.Routing.RealVectorReplicator": {
+    "inputs": [
+      {
+        "name": "u1",
+        "kind": "Real"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y1_1",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "nin",
+        "kind": "Integer"
+      },
+      {
+        "name": "nout",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Discrete.FirstOrderHold": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "samplePeriod",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Discrete.Sampler": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "samplePeriod",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Discrete.TriggeredMax": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      },
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": []
+  },
+  "CDL.Discrete.TriggeredMovingMean": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      },
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "n",
+        "kind": "Integer"
+      }
+    ]
+  },
+  "CDL.Discrete.TriggeredSampler": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Real"
+      },
+      {
+        "name": "trigger",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "y",
+        "kind": "Real"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "y_start",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Discrete.UnitDelay": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "samplePeriod",
+        "kind": "Real"
+      },
+      {
+        "name": "y_start",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Discrete.ZeroOrderHold": {
+    "inputs": [],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "samplePeriod",
+        "kind": "Real"
+      }
+    ]
+  },
+  "CDL.Utilities.Assert": {
+    "inputs": [
+      {
+        "name": "u",
+        "kind": "Boolean"
+      }
+    ],
+    "outputs": [],
+    "parameters": [
+      {
+        "name": "message",
+        "kind": "String"
+      }
+    ]
+  },
+  "CDL.Utilities.SunRiseSet": {
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "nextSunRise",
+        "kind": "Real"
+      },
+      {
+        "name": "nextSunSet",
+        "kind": "Real"
+      },
+      {
+        "name": "sunUp",
+        "kind": "Boolean"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "lat",
+        "kind": "Real"
+      },
+      {
+        "name": "lon",
+        "kind": "Real"
+      },
+      {
+        "name": "timZon",
+        "kind": "Real"
+      }
+    ]
+  }
+}

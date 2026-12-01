@@ -1,0 +1,64 @@
+name: oce-parity
+
+on:
+  pull_request:
+    paths:
+      - "tools/oce-parity/**"
+      - ".github/workflows/oce-parity.yml"
+      - "test/reference/**"
+      - "test/fixtures/oce-xcheck/**"
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin Open Control Engine
+        run: |
+          OCE_SHA=$(tr -d ' \n' < tools/oce-parity/OCE_COMMIT)
+          git clone --depth 1 https://github.com/jscott3201/open-control-engine.git ../open-control-engine
+          cd ../open-control-engine
+          git fetch --depth 1 origin "$OCE_SHA"
+          git checkout "$OCE_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install root deps (translator)
+        run: npm ci
+        continue-on-error: true
+
+      - name: Install parity deps
+        working-directory: tools/oce-parity
+        run: npm install
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.1"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/oce-parity/oce-tick -> target
+
+      - name: Build oce-tick
+        working-directory: tools/oce-parity/oce-tick
+        env:
+          OCE_ROOT: ${{ github.workspace }}/../open-control-engine
+        run: cargo build --release
+
+      - name: Run parity harness
+        env:
+          OCE_ROOT: ${{ github.workspace }}/../open-control-engine
+          OCE_TICK: ${{ github.workspace }}/tools/oce-parity/oce-tick/target/release/oce-tick
+          PARITY_SKIP_TRANSLATE: ${{ hashFiles('node_modules/@dagrejs/graphlib/package.json') == '' && '1' || '' }}
+        run: node tools/oce-parity/scripts/run_parity.mjs
+
+      - name: Upload parity table
+        uses: actions/upload-artifact@v4
+        with:
+          name: oce-parity-table
+          path: |
+            tools/oce-parity/parity-table.md
+            tools/oce-parity/parity-table.json
+            tools/oce-parity/GAPS.md

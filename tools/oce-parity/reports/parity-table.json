@@ -1,0 +1,697 @@
+{
+  "generatedAt": "2026-12-01T14:40:04.134Z",
+  "oceCommit": "21ef42ebe9298ed3d4feece13cdea99c3d934054",
+  "rows": [
+    {
+      "case": "optimal_start_heating",
+      "signal": "tOpt",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 67,
+        "first": {
+          "t": -71712,
+          "got": 10800,
+          "exp": 7345.90771484375
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 23,
+        "maxAbs": 3452.0285042172163,
+        "first": {
+          "i": 13,
+          "t": -71712,
+          "got": 7347.971495782784,
+          "exp": 10800,
+          "abs": 3452.0285042172163
+        }
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "optimal_start_heating",
+      "signal": "optOn",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 99,
+        "first": {
+          "t": -71712,
+          "got": 1,
+          "exp": 0
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 99,
+        "maxAbs": 1,
+        "first": {
+          "i": 13,
+          "t": -71712,
+          "got": 0,
+          "exp": 1,
+          "abs": 1
+        }
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "optimal_start_cooling_positive",
+      "signal": "tOpt",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 101,
+        "maxAbs": 0,
+        "first": null
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "optimal_start_cooling_positive",
+      "signal": "optOn",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 101,
+        "maxAbs": 0,
+        "first": null
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "optimal_start_cooling_negative",
+      "signal": "tOpt",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 37,
+        "first": {
+          "t": -415800,
+          "got": 10800,
+          "exp": 8693.2373046875
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 37,
+        "maxAbs": 5145.552255779085,
+        "first": {
+          "i": 37,
+          "t": -415800,
+          "got": 8694.456221305785,
+          "exp": 10800,
+          "abs": 2105.543778694215
+        }
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "optimal_start_cooling_negative",
+      "signal": "optOn",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "first": null
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 98,
+        "first": {
+          "t": -415800,
+          "got": 1,
+          "exp": 0
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 98,
+        "maxAbs": 1,
+        "first": {
+          "i": 37,
+          "t": -415800,
+          "got": 0,
+          "exp": 1,
+          "abs": 1
+        }
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "chilled_water_plant_reset_plaRes",
+      "signal": "yChiWatPlaRes",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 97,
+        "first": {
+          "t": 1800,
+          "got": 0.98,
+          "exp": 1
+        }
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 97,
+        "first": {
+          "t": 1800,
+          "got": 0.98,
+          "exp": 1
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 101,
+        "maxAbs": 0,
+        "first": null
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "chilled_water_plant_reset_devRes",
+      "signal": "yChiWatPlaRes",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 98,
+        "first": {
+          "t": 3600,
+          "got": 0.96,
+          "exp": 0.9800000190734863
+        }
+      },
+      "oce_vs_ref": {
+        "points": 101,
+        "matched": 98,
+        "first": {
+          "t": 3600,
+          "got": 0.96,
+          "exp": 0.9800000190734863
+        }
+      },
+      "obc_vs_oce": {
+        "points": 101,
+        "matched": 101,
+        "maxAbs": 0,
+        "first": null
+      },
+      "ref": "LBNL Dymola v11"
+    },
+    {
+      "case": "trim_and_respond_omc_trace",
+      "signal": "setpoint",
+      "obc_vs_ref": {
+        "points": 83,
+        "matched": 62,
+        "first": {
+          "t": "2160",
+          "got": 9.6,
+          "exp": 9.5
+        }
+      },
+      "oce_vs_ref": {
+        "points": 83,
+        "matched": 83,
+        "first": null
+      },
+      "obc_vs_oce": {
+        "points": 83,
+        "matched": 62,
+        "first": {
+          "t": "2160",
+          "got": 9.6,
+          "exp": 9.5
+        }
+      },
+      "ref": "OpenModelica",
+      "gap_obc": "UnitDelay reseed; trim_and_respond_reseed.md"
+    },
+    {
+      "case": "time_suppression_positive_lbnl",
+      "signal": "yAftSup_coo",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "firstMismatch": null
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only."
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "No OCE trace"
+      },
+      "ref": "LBNL Dymola v11",
+      "gap_oce": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only."
+    },
+    {
+      "case": "time_suppression_positive_lbnl",
+      "signal": "yAftSup_ala",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "firstMismatch": null
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only."
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "No OCE trace"
+      },
+      "ref": "LBNL Dymola v11",
+      "gap_oce": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only."
+    },
+    {
+      "case": "supply_fan_lbnl",
+      "signal": "ySupFan",
+      "obc_vs_ref": {
+        "points": 101,
+        "matched": 101,
+        "firstMismatch": null
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "OCE oracle trace is not the LBNL Validation.SupplyFan harness."
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "No OCE trace"
+      },
+      "ref": "LBNL Dymola v11",
+      "gap_oce": "OCE oracle trace is not the LBNL Validation.SupplyFan harness."
+    },
+    {
+      "case": "zone_states_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "generic_time_suppression_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "trim_and_respond_have_hol_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "economizer_enable_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "cooling_only_active_air_flow_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "cooling_only_dampers_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    },
+    {
+      "case": "multizone_vav_supply_fan_golden",
+      "signal": "(skipped)",
+      "obc_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "oce_vs_ref": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "obc_vs_oce": {
+        "skip": true,
+        "reason": "PARITY_SKIP_TRANSLATE"
+      },
+      "ref": "none"
+    }
+  ],
+  "gaps": [
+    {
+      "engine": "oce",
+      "case": "optimal_start_heating",
+      "signal": "tOpt",
+      "vs": "LBNL/OMC",
+      "matched": 67,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "oce",
+      "case": "optimal_start_heating",
+      "signal": "optOn",
+      "vs": "LBNL/OMC",
+      "matched": 99,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "oce",
+      "case": "optimal_start_cooling_negative",
+      "signal": "tOpt",
+      "vs": "LBNL/OMC",
+      "matched": 37,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "oce",
+      "case": "optimal_start_cooling_negative",
+      "signal": "optOn",
+      "vs": "LBNL/OMC",
+      "matched": 98,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "obc",
+      "case": "chilled_water_plant_reset_plaRes",
+      "signal": "yChiWatPlaRes",
+      "vs": "LBNL/OMC",
+      "matched": 97,
+      "points": 101,
+      "reason": "See reports.",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "chilled_water_plant_reset_plaRes",
+      "signal": "yChiWatPlaRes",
+      "vs": "LBNL/OMC",
+      "matched": 97,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "obc",
+      "case": "chilled_water_plant_reset_devRes",
+      "signal": "yChiWatPlaRes",
+      "vs": "LBNL/OMC",
+      "matched": 98,
+      "points": 101,
+      "reason": "See reports.",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "chilled_water_plant_reset_devRes",
+      "signal": "yChiWatPlaRes",
+      "vs": "LBNL/OMC",
+      "matched": 98,
+      "points": 101,
+      "reason": "Host tick vs Modelica event iteration.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "obc",
+      "case": "trim_and_respond_omc_trace",
+      "signal": "setpoint",
+      "vs": "LBNL/OMC",
+      "matched": 62,
+      "points": 83,
+      "reason": "UnitDelay reseed; trim_and_respond_reseed.md",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "time_suppression_positive_lbnl",
+      "signal": "yAftSup_coo",
+      "vs": "LBNL",
+      "matched": 0,
+      "points": 101,
+      "reason": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "oce",
+      "case": "time_suppression_positive_lbnl",
+      "signal": "yAftSup_ala",
+      "vs": "LBNL",
+      "matched": 0,
+      "points": 101,
+      "reason": "No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "oce",
+      "case": "supply_fan_lbnl",
+      "signal": "ySupFan",
+      "vs": "LBNL",
+      "matched": 0,
+      "points": 101,
+      "reason": "OCE oracle trace is not the LBNL Validation.SupplyFan harness.",
+      "owner": "open-control-engine"
+    },
+    {
+      "engine": "obc",
+      "case": "zone_states_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "generic_time_suppression_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "trim_and_respond_have_hol_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "economizer_enable_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "cooling_only_active_air_flow_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "cooling_only_dampers_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "multizone_vav_supply_fan_golden",
+      "signal": "(harness)",
+      "vs": "translate",
+      "matched": 0,
+      "points": 1,
+      "reason": "Requires npm install at repo root (translator deps).",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/ThermalZones/ZoneStates.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "/agent/repos/obc/tools/oce-parity/oce-tick/target/release/oce-tick io /agent/repos/obc/tools/oce-parity/work/flat/ZoneStates.jsonld: \nthread 'main' (4286) panicked at src/main.rs:562:51:\nload: Validate(ValidationError { diagnostics: [Diagnostic { severity: Error, code: ParameterKindMismatch, message: \"parameter `integerFalse` on block `CDL.Conversions.BooleanToInteger` must have kind Integer; got Real\", subject: Some(\"http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates.booToIntCoo\") }, Diagnostic { severity: Error, code: ParameterKindMismatch, message: \"parameter `integerFalse` on block `CDL.Conversions.BooleanToInteger` must have kind Integer; got Real\", subject: Some(\"http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates.booToIntDea\") }, Diagnostic { severity: Error, code: ParameterKindMismatch, message: \"parameter `integerFalse` on block `CDL.Conversions.BooleanToInteger` must have kind Integer; got Real\", subject: Some(\"http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates.booToIntHea\") }] })\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/Generic/TimeSuppression.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "node --experimental-strip-types /agent/repos/obc/tools/oce-parity/scripts/translate_adapted.mjs: node:internal/modules/package_json_reader:314\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package '@dagrejs/graphlib' imported from /agent/repos/obc/src/translator.ts\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)\n    at packageResolve (node:internal/modules/esm/resolve:772:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:989:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v22.23.4\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "obc",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/ThermalZones/ControlLoops.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "node --experimental-strip-types /agent/repos/obc/tools/oce-parity/scripts/translate_adapted.mjs: node:internal/modules/package_json_reader:314\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package '@dagrejs/graphlib' imported from /agent/repos/obc/src/translator.ts\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)\n    at packageResolve (node:internal/modules/esm/resolve:772:81)\n    at moduleResolve (node:internal/modules/esm/resolve:859:18)\n    at defaultResolve (node:internal/modules/esm/resolve:989:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v22.23.4\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/ReliefDamper.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "/agent/repos/obc/tools/oce-parity/oce-tick/target/release/oce-tick io /agent/repos/obc/tools/oce-parity/work/flat/ReliefDamper.jsonld: \nthread 'main' (4308) panicked at src/main.rs:562:51:\nload: Cxf(Validation([Diagnostic { severity: Error, code: MalformedDocument, message: \"composite/root-count: expected exactly one top composite root after nested classification, found zero candidate roots\", subject: None }]))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/ReliefFan.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "/agent/repos/obc/tools/oce-parity/oce-tick/target/release/oce-tick io /agent/repos/obc/tools/oce-parity/work/flat/ReliefFan.jsonld: \nthread 'main' (4310) panicked at src/main.rs:562:51:\nload: Cxf(Validation([Diagnostic { severity: Error, code: MalformedDocument, message: \"composite/root-count: expected exactly one top composite root after nested classification, found zero candidate roots\", subject: None }]))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplySignals.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "/agent/repos/obc/tools/oce-parity/oce-tick/target/release/oce-tick io /agent/repos/obc/tools/oce-parity/work/flat/SupplySignals.jsonld: \nthread 'main' (4312) panicked at src/main.rs:562:51:\nload: Cxf(Validation([Diagnostic { severity: Error, code: MalformedDocument, message: \"composite/root-count: expected exactly one top composite root after nested classification, found zero candidate roots\", subject: None }]))\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "owner": "obc"
+    },
+    {
+      "engine": "oce",
+      "case": "cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/TerminalUnits/Reheat/Subsequences/Overrides.jsonld",
+      "signal": "load",
+      "vs": "flatten",
+      "matched": 0,
+      "points": 1,
+      "reason": "/agent/repos/obc/tools/oce-parity/oce-tick/target/release/oce-tick io /agent/repos/obc/tools/oce-parity/work/flat/Overrides.jsonld: \nthread 'main' (4314) panicked at src/main.rs:562:51:\nload: Validate(ValidationError { diagnostics: [Diagnostic { severity: Error, code: ParameterKindMismatch, message: \"parameter `k` on block `CDL.Integers.Sources.Constant` must have kind Integer; got Real\", subject: Some(\"http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.Reheat.Subsequences.Overrides.conInt3\") }, Diagnostic { severity: Error, code: ParameterKindMismatch, message: \"parameter `k` on block `CDL.Integers.Sources.Constant` must have kind Integer; got Real\", subject: Some(\"http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.Reheat.Subsequences.Overrides.conInt4\") }] })\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "owner": "obc"
+    }
+  ]
+}

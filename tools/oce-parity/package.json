@@ -1,0 +1,8 @@
+{
+  "name": "oce-parity",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "yaml": "^2.6.1"
+  }
+}

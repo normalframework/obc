@@ -1,0 +1,179 @@
+# Parity fixture catalog: shared inputs; neutral references are LBNL Dymola v11 .txt or OpenModelica CSV only.
+oce_root_env: OCE_ROOT
+
+lbnl_closed_loop:
+  optimal_start_heating:
+    file: Utilities_Validation_OptimalStartHeating.txt
+    signals:
+      tOpt: { ref: optStaHea.tOpt, tOptTol: true }
+      optOn: { ref: optStaHea.optOn, exact: true }
+  optimal_start_cooling_positive:
+    file: Utilities_Validation_OptimalStartCoolingPositiveStartTime.txt
+    signals:
+      tOpt: { ref: optStaCoo.tOpt, tOptTol: true }
+      optOn: { ref: optStaCoo.optOn, exact: true }
+  optimal_start_cooling_negative:
+    file: Utilities_Validation_OptimalStartCoolingNegativeStartTime.txt
+    signals:
+      tOpt: { ref: optStaCoo.tOpt, tOptTol: true }
+      optOn: { ref: optStaCoo.optOn, exact: true }
+  chilled_water_plant_reset_plaRes:
+    file: Buildings_Controls_OBC_ASHRAE_G36_Plants_Chillers_SetPoints_Validation_ChilledWaterPlantReset.txt
+    signals:
+      yChiWatPlaRes: { ref: plaRes.yChiWatPlaRes, tolRel: 1e-3, stepSlack: 1 }
+  chilled_water_plant_reset_devRes:
+    file: Buildings_Controls_OBC_ASHRAE_G36_Plants_Chillers_SetPoints_Validation_ChilledWaterPlantReset.txt
+    signals:
+      yChiWatPlaRes: { ref: devRes.yChiWatPlaRes, tolRel: 1e-3, stepSlack: 1 }
+
+cases:
+  - id: optimal_start_heating
+    kind: closed_loop_lbnl
+    cxf: fixtures/optimal_start_heating.jsonld
+    oce_tick: os-heat-trace
+    obc_tick: os-heat
+
+  - id: optimal_start_cooling_positive
+    kind: closed_loop_lbnl
+    cxf: fixtures/optimal_start_cooling.jsonld
+    oce_tick: os-cool-pos-trace
+    obc_tick: os-cool-pos
+
+  - id: optimal_start_cooling_negative
+    kind: closed_loop_lbnl
+    cxf: fixtures/optimal_start_cooling.jsonld
+    oce_tick: os-cool-neg-trace
+    obc_tick: os-cool-neg
+
+  - id: chilled_water_plant_reset_plaRes
+    kind: closed_loop_lbnl
+    cxf: fixtures/chilled_water_plant_reset.jsonld
+    oce_tick: chw-plaRes-trace
+    obc_tick: chw-plaRes
+
+  - id: chilled_water_plant_reset_devRes
+    kind: closed_loop_lbnl
+    cxf: fixtures/chilled_water_plant_reset.jsonld
+    oce_tick: chw-devRes-trace
+    obc_tick: chw-devRes
+
+  - id: trim_and_respond_omc_trace
+    kind: omc_prefilled
+    csv: test/fixtures/oce-xcheck/trim_and_respond_omc_compare.csv
+    refColumn: openmodelica_setpoint
+    obcColumn: obc_setpoint_fd280445
+    oceColumn: oce_setpoint
+    signal: setpoint
+
+  - id: time_suppression_positive_lbnl
+    kind: lbnl_validation_obc
+    obc_model: Buildings/Controls/OBC/ASHRAE/G36/Generic/Validation/TimeSuppressionPositiveStartTime
+    lbnl_ref:
+      file: Generic_Validation_TimeSuppressionPositiveStartTime.txt
+      signals:
+        yAftSup_coo: { ref: timSupCooReq.yAftSup, tolRel: 1e-3, stepSlack: 1 }
+        yAftSup_ala: { ref: timSupAla.yAftSup, tolRel: 1e-3, stepSlack: 1 }
+    dt: 1
+    gap:
+      engine: open-control-engine
+      reason: No OCE replay of the LBNL validation wrapper; OCE oracle is sequence-only.
+
+  - id: supply_fan_lbnl
+    kind: lbnl_validation_obc
+    obc_model: Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/Validation/SupplyFan
+    lbnl_ref:
+      file: AHUs_MultiZone_VAV_SetPoints_Validation_SupplyFan.txt
+      signals:
+        ySupFan: { ref: conSupFan.ySupFan, tolRel: 1e-3, stepSlack: 1 }
+    dt: 1
+    gap:
+      engine: open-control-engine
+      reason: OCE oracle trace is not the LBNL Validation.SupplyFan harness.
+
+  - id: zone_states_golden
+    kind: golden_cross
+    oce_fixture: g36/thermal_zones_zone_states.jsonld
+    golden: goldens/G36/thermal_zones_zone_states/reference.csv
+    adapt: true
+    replay:
+      inputs:
+        heating_control: { port: uHea, type: real }
+        cooling_control: { port: uCoo, type: real }
+      outputs:
+        zone_state: { port: y, type: integer }
+    gap: { neutral_ref: "No LBNL/OMC reference for ZoneStates-only replay." }
+
+  - id: generic_time_suppression_golden
+    kind: golden_cross
+    oce_fixture: g36/generic_time_suppression.jsonld
+    golden: goldens/G36/generic_time_suppression/reference.csv
+    adapt: true
+    replay:
+      inputs:
+        setpoint_temperature: { port: TSet, type: real }
+        zone_temperature: { port: TZon, type: real }
+      outputs:
+        after_suppression: { port: yAftSup, type: real }
+    gap: { neutral_ref: "LBNL TimeSuppression is a validation wrapper; see time_suppression_positive_lbnl." }
+
+  - id: trim_and_respond_have_hol_golden
+    kind: golden_cross
+    oce_fixture: g36/trim_and_respond_have_hol_false.jsonld
+    golden: goldens/G36/trim_and_respond_have_hol_false/reference.csv
+    cxf: fixtures/trim_and_respond_have_hol_false.jsonld
+    adapt: true
+    replay:
+      inputs:
+        request_count: { port: numOfReq, type: integer }
+        device_status: { port: uDevSta, type: boolean }
+      outputs:
+        setpoint: { port: y, type: real }
+    gap:
+      obc: "UnitDelay reseed semantics; trim_and_respond_omc_compare.csv for neutral ref."
+
+  - id: economizer_enable_golden
+    kind: golden_cross
+    oce_fixture: g36/multizone_vav_economizer_enable.jsonld
+    golden: goldens/G36/multizone_vav_economizer_enable/reference.csv
+    adapt: true
+    gap: { neutral_ref: "No bundled LBNL/OMC trace." }
+
+  - id: cooling_only_active_air_flow_golden
+    kind: golden_cross
+    oce_fixture: g36/cooling_only_active_air_flow.jsonld
+    golden: goldens/G36/cooling_only_active_air_flow/reference.csv
+    adapt: true
+    gap: { neutral_ref: "No LBNL validation entry in test/reference." }
+
+  - id: cooling_only_dampers_golden
+    kind: golden_cross
+    oce_fixture: g36/cooling_only_dampers.jsonld
+    golden: goldens/G36/cooling_only_dampers/reference.csv
+    adapt: true
+    replay:
+      outputs:
+        damper_command: { port: yDam, type: real }
+    gap:
+      obc: "PID integrator / damper loop; dampers_command.md"
+      neutral_ref: "No LBNL validation in test/reference."
+
+  - id: multizone_vav_supply_fan_golden
+    kind: golden_cross
+    oce_fixture: g36/multizone_vav_supply_fan.jsonld
+    golden: goldens/G36/multizone_vav_supply_fan/reference.csv
+    adapt: true
+    replay:
+      outputs:
+        supply_fan_speed: { port: ySupFan, type: real }
+    gap:
+      obc: "Integrator discretization; supply_fan_1s_shift.md"
+      neutral_ref: "Neutral check is supply_fan_lbnl."
+
+raw_modelica_json:
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/ThermalZones/ZoneStates.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/Generic/TimeSuppression.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/ThermalZones/ControlLoops.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/ReliefDamper.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/ReliefFan.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/SupplySignals.jsonld
+  - path: cxf/modelica-buildings/Buildings/Controls/OBC/ASHRAE/G36/TerminalUnits/Reheat/Subsequences/Overrides.jsonld
