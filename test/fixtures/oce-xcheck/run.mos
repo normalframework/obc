@@ -1,0 +1,4 @@
+loadModel(Modelica, {"4.1.0"}); getErrorString();
+loadFile("<modelica-buildings checkout>/Buildings/package.mo"); getErrorString();
+loadFile("TRReseed.mo"); getErrorString();
+simulate(TRReseed, startTime=0, stopTime=4980, numberOfIntervals=83*60, outputFormat="csv", variableFilter="time|tr.y|tr.uniDel.y|tr.uniDel.u|tr.uDevSta|tr.numOfReq"); getErrorString();
