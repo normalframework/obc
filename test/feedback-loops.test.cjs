@@ -100,6 +100,23 @@ test("LBNL reference: G36 Generic TimeSuppression validation", () => {
   }));
 });
 
+test("LBNL reference: G36 TimeSuppression with a negative start time (Ramp startTime is a simulation time)", () => {
+  assertAllMatch(compare({
+    model: `${G36}/Generic/Validation/TimeSuppressionNegativeStartTime`,
+    reference: "Generic_Validation_TimeSuppressionNegativeStartTime.txt",
+    signals: ["timSupCooReq.yAftSup", "timSupAla.yAftSup"],
+  }));
+});
+
+test("LBNL reference: CDL Reals Sources Ramp", () => {
+  assertAllMatch(compare({
+    model: "Buildings/Controls/OBC/CDL/Reals/Sources/Validation/Ramp",
+    reference: "CDL_Reals_Sources_Validation_Ramp.txt",
+    signals: ["ram.y"],
+    dt: 0.01,
+  }));
+});
+
 test("LBNL reference: G36 reheat and series fan-powered terminal unit controllers", () => {
   assertAllMatch(compare({
     model: `${G36}/TerminalUnits/Reheat/Validation/Controller`,
