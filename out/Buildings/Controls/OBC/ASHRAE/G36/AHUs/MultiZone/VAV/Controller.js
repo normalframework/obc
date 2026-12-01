@@ -116,6 +116,7 @@ module.exports = (
 		yMinFrePro = 0,
     } = {}
 ) => {
+
   let freProLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller.tit24OutAirSet
   const tit24OutAirSetFn = ahu_862bd546({ have_CO2Sen: have_CO2Sen, minOADes: minOADes, VAbsOutAir_flow: VAbsOutAir_flow, VDesOutAir_flow: VDesOutAir_flow });
@@ -147,7 +148,7 @@ module.exports = (
   const relDamFn = reliefdamper_38a1a99c({ dpBuiSet: dpBuiSet, k: kRelDam });
 
   return (
-    { uOutAirFra_max, VAirOut_flow, VSumAdjAreBreZon_flow, VSumAdjPopBreZon_flow, VSumZonPri_flow, dpDuc, uAhuOpeMod, uZonPreResReq, TOut, u1SupFan, uZonTemResReq, dpMinOutDam, hAirOut, hAirRet, TAirRet, uCO2Loo_max, TAirMix, TAirSup, u1FreSta, u1SofSwiRes, dpBui, VAirRet_flow, VAirSup_flow, VSumZonAbsMin_flow, VSumZonDesMin_flow }
+    { uOutAirFra_max, VAirOut_flow, VSumAdjAreBreZon_flow, VSumAdjPopBreZon_flow, VSumZonPri_flow, dpDuc, uAhuOpeMod, uZonPreResReq, TOut, u1SupFan, uZonTemResReq, dpMinOutDam, hAirOut, hAirRet, TAirRet, uCO2Loo_max, TAirMix, TAirSup, u1FreSta, u1RelFan, u1SofSwiRes, dpBui, VAirRet_flow, VAirSup_flow, VSumZonAbsMin_flow, VSumZonDesMin_flow }
   ) => {
     const tit24OutAirSet = tit24OutAirSetFn({ uCO2Loo_max: uCO2Loo_max, VAirOut_flow: VAirOut_flow, VSumZonAbsMin_flow: VSumZonAbsMin_flow, VSumZonDesMin_flow: VSumZonDesMin_flow });
     const conSupFan = conSupFanFn({ dpDuc: dpDuc, uOpeMod: uAhuOpeMod, uZonPreResReq: uZonPreResReq });

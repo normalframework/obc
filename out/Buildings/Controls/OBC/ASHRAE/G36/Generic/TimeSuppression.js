@@ -27,6 +27,7 @@ module.exports = (
 		samplePeriod = 120,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.TimeSuppression.samSet
   const samSetFn = sampler_dd234808({ samplePeriod: samplePeriod });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.TimeSuppression.uniDel

@@ -11,6 +11,7 @@ const sin_f9d5a014 = require("../../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanCVF.Subsequences.Validation.SystemRequests.sine
   const sineFn = sin_f9d5a014({ freqHz: 1/7200, offset: 296.15 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanCVF.Subsequences.Validation.SystemRequests.TZonCooSet

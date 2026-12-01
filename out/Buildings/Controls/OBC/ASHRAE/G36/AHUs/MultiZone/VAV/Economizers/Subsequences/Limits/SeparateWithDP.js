@@ -33,12 +33,31 @@ module.exports = (
 		venStd,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minDesDp
   const minDesDpFn = constant_baefa089({ k: dpDesMinOutDam });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.pro
   const proFn = multiply_a462b873({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minDp
   const minDpFn = multiply_a462b873({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minAbsDp
+  const minAbsDpFn = constant_baefa089({ k: dpAbsMinOutDam });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.pro1
+  const pro1Fn = multiply_a462b873({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.actAbsMinDp
+  const actAbsMinDpFn = multiply_a462b873({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.pro2
+  const pro2Fn = multiply_a462b873({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.actDesMinDp
+  const actDesMinDpFn = multiply_a462b873({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.one2
+  const one2Fn = constant_baefa089({ k: 1 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.hal
+  const halFn = constant_baefa089({ k: 0.5 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.one1
+  const one1Fn = constant_baefa089({ k: 1 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minDp1
+  const minDp1Fn = line_196841c3({ limitAbove: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.greThr
   const greThrFn = greaterthreshold_64a3c4e0({ h: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.conInt1
@@ -87,31 +106,22 @@ module.exports = (
   const retDamPhyPosMinSigFn = constant_baefa089({ k: retDamPhy_min });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.retDamPosMinSwi
   const retDamPosMinSwiFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minAbsDp
-  const minAbsDpFn = constant_baefa089({ k: dpAbsMinOutDam });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.pro1
-  const pro1Fn = multiply_a462b873({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.actAbsMinDp
-  const actAbsMinDpFn = multiply_a462b873({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.pro2
-  const pro2Fn = multiply_a462b873({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.actDesMinDp
-  const actDesMinDpFn = multiply_a462b873({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.one2
-  const one2Fn = constant_baefa089({ k: 1 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.hal
-  const halFn = constant_baefa089({ k: 0.5 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.one1
-  const one1Fn = constant_baefa089({ k: 1 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Limits.SeparateWithDP.minDp1
-  const minDp1Fn = line_196841c3({ limitAbove: true });
 
   return (
-    { u1SupFan, uOutDam, uOpeMod, dpMinOutDam, uSupFan, VOutMinSet_flow_normalized, effAbsOutAir_normalized, effDesOutAir_normalized }
+    { u1SupFan, uOutDam, uOpeMod, dpMinOutDam, uCO2Loo_max, uSupFan, VOutMinSet_flow_normalized, effAbsOutAir_normalized, effDesOutAir_normalized }
   ) => {
     const minDesDp = minDesDpFn({});
     const pro = proFn({ u2: VOutMinSet_flow_normalized });
     const minDp = minDpFn({ u1: minDesDp.y, u2: pro.y });
+    const minAbsDp = minAbsDpFn({});
+    const pro1 = pro1Fn({ u2: effAbsOutAir_normalized });
+    const actAbsMinDp = actAbsMinDpFn({ u1: minAbsDp.y, u2: pro1.y });
+    const pro2 = pro2Fn({ u2: effDesOutAir_normalized });
+    const actDesMinDp = actDesMinDpFn({ u1: pro2.y, u2: minDesDp.y });
+    const one2 = one2Fn({});
+    const hal = halFn({});
+    const one1 = one1Fn({});
+    const minDp1 = minDp1Fn({ f1: actAbsMinDp.y, f2: actDesMinDp.y, u: one2.y, x1: hal.y, x2: one1.y });
     const greThr = greThrFn({ u: minDp.y });
     const conInt1 = conInt1Fn({});
     const intEqu = intEquFn({ u1: uOpeMod, u2: conInt1.y });
@@ -136,15 +146,6 @@ module.exports = (
     const retDamPosMaxSwi = retDamPosMaxSwiFn({ u1: maxRetDam.y, u2: enaDis.y, u3: retDamPhyPosMaxSig.y });
     const retDamPhyPosMinSig = retDamPhyPosMinSigFn({});
     const retDamPosMinSwi = retDamPosMinSwiFn({ u1: retDamPhyPosMinSig.y, u2: enaDis.y, u3: retDamPhyPosMaxSig.y });
-    const minAbsDp = minAbsDpFn({});
-    const pro1 = pro1Fn({ u2: effAbsOutAir_normalized });
-    const actAbsMinDp = actAbsMinDpFn({ u1: minAbsDp.y, u2: pro1.y });
-    const pro2 = pro2Fn({ u2: effDesOutAir_normalized });
-    const actDesMinDp = actDesMinDpFn({ u1: pro2.y, u2: minDesDp.y });
-    const one2 = one2Fn({});
-    const hal = halFn({});
-    const one1 = one1Fn({});
-    const minDp1 = minDp1Fn({ f1: actAbsMinDp.y, f2: actDesMinDp.y, u: one2.y, x1: hal.y, x2: one1.y });
 
     return { y1MinOutDam: enaMinDam2.y, yOutDam_max: outDamPhyPosMaxSig.y, yOutDam_min: outDamPhyPosMinSig.y, yRetDam_max: retDamPosMaxSwi.y, yRetDam_min: retDamPosMinSwi.y, yRetDamPhy_max: retDamPhyPosMaxSig.y };
   }

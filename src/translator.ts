@@ -69,6 +69,38 @@ export function generateJsObject(
   return `{ ${values.map(([key, value]) => `${key}: ${value}`).join(sep)} }`;
 }
 
+/** A Modelica boolean condition as JavaScript. */
+export function conditionJs(expr: string) {
+  return expr
+    // Modelica enumeration literals and package constants, as the integers obc uses for them elsewhere.
+    .replace(/[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+/g, (name) =>
+      modelicaConstants.has(name) ? String(modelicaConstants.get(name)) : name
+    )
+    .replace(/\bnot\b/g, "!")
+    .replace(/\band\b/g, "&&")
+    .replace(/\bor\b/g, "||");
+}
+
+/**
+ * Pairs of [input, source]. An input fed by several conditional components (Modelica "Block b if expr" with one
+ * connect per alternative) becomes a ternary on the conditions; an unconditional source is the fallback.
+ */
+export function mergeConditionalSources(edges: ExecutionEdge[], name: (e: ExecutionEdge) => [string, string]) {
+  const groups = new Map<string, ExecutionEdge[]>();
+  for (const e of edges) {
+    const key = name(e)[0];
+    groups.set(key, [...(groups.get(key) ?? []), e]);
+  }
+  return [...groups.entries()].map(([key, list]): [string, string] => {
+    if (list.length === 1) return [key, name(list[0])[1]];
+    const conditional = list.filter((e) => e.condition);
+    const fallback = list.find((e) => !e.condition);
+    let expr = fallback ? name(fallback)[1] : "undefined";
+    for (const e of [...conditional].reverse()) expr = `(${conditionJs(e.condition!)}) ? ${name(e)[1]} : ${expr}`;
+    return [key, expr];
+  });
+}
+
 export function generateJsObjectParameter(keys: string[]) {
   return `{ ${keys.join(", ")} }`;
 }
@@ -328,9 +360,10 @@ export function translateGraph(
     const inputs = inEdges<ExecutionEdge>(graph, node);
 
     const inputsObject = generateJsObject([
-      ...inputs
-        .filter((e) => processed.has(e.from.block.id))
-        .map((input): [string, string] => [input.to.name, input.from.name]),
+      ...mergeConditionalSources(
+        inputs.filter((e) => processed.has(e.from.block.id)),
+        (input) => [input.to.name, input.from.name]
+      ),
       ...(heldInputs.get(node) ?? []),
       ...(delayedInputs.get(node) ?? []),
     ]);
@@ -360,7 +393,7 @@ export function translateGraph(
     outputObject = generateJsObject(callResults.map((c) => [c, c]));
   } else {
     outputObject = generateJsObject(
-      outputEdges.map((o) => [o.to.name, o.from.name])
+      mergeConditionalSources(outputEdges, (o) => [o.to.name, o.from.name])
     );
   }
 
@@ -378,6 +411,7 @@ ${generateImports(id, imports, importNames).join("\n")}
 module.exports = (
   ${paramsObject}
 ) => {
+${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};`).join("\n")}
 ${declarations.map((s) => `  ${s}`).join("\n")}
 
   return (

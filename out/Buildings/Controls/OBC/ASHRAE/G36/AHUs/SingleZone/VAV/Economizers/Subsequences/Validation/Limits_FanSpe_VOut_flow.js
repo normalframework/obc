@@ -16,6 +16,7 @@ module.exports = (
 		VOutSet_flow = (VOutDes_flow +VOutMin_flow)/2,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Validation.Limits_FanSpe_VOut_flow.fanStatus
   const fanStatusFn = constant_48cc1015({ k: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Validation.Limits_FanSpe_VOut_flow.freProSta

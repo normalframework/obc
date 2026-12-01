@@ -32,6 +32,7 @@ module.exports = (
 		triAmo,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.TrimAndRespond.iniSetCon
   const iniSetConFn = constant_baefa089({ k: iniSet });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.TrimAndRespond.not1

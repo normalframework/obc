@@ -11,6 +11,7 @@ const ramp_40ddd056 = require("../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.SeriesFanVVF.Subsequences.Validation.Alarms.TDis
   const TDisFn = ramp_40ddd056({ duration: 3600, height: -5, offset: 273.15 +20 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.SeriesFanVVF.Subsequences.Validation.Alarms.TDisSet

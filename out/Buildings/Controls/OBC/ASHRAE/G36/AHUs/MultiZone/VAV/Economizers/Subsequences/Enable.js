@@ -25,12 +25,17 @@ module.exports = (
 		use_enthalpy = true,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.sub1
   const sub1Fn = subtract_029d2d63({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.hysOutTem
   const hysOutTemFn = hysteresis_72a6bcc6({ uHigh: TOutHigLimCutHig, uLow: TOutHigLimCutLow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.entSubst1
   const entSubst1Fn = constant_48cc1015({ k: false });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.sub2
+  const sub2Fn = subtract_029d2d63({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.hysOutEnt
+  const hysOutEntFn = hysteresis_72a6bcc6({ uHigh: hOutHigLimCutHig, uLow: hOutHigLimCutLow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.or2
   const or2Fn = or_e27f1bfe({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.truFalHol
@@ -63,10 +68,6 @@ module.exports = (
   const retDamSwitchFn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.minRetDamSwitch
   const minRetDamSwitchFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.sub2
-  const sub2Fn = subtract_029d2d63({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Enable.hysOutEnt
-  const hysOutEntFn = hysteresis_72a6bcc6({ uHigh: hOutHigLimCutHig, uLow: hOutHigLimCutLow });
 
   return (
     { u1SupFan, uFreProSta, uRetDamPhy_max, uRetDam_max, uOutDam_min, uOutDam_max, uRetDam_min, TOut, TOutCut, hOut, hOutCut }
@@ -74,6 +75,8 @@ module.exports = (
     const sub1 = sub1Fn({ u1: TOut, u2: TOutCut });
     const hysOutTem = hysOutTemFn({ u: sub1.y });
     const entSubst1 = entSubst1Fn({});
+    const sub2 = sub2Fn({ u1: hOut, u2: hOutCut });
+    const hysOutEnt = hysOutEntFn({ u: sub2.y });
     const or2 = or2Fn({ u1: hysOutTem.y, u2: entSubst1.y });
     const truFalHol = truFalHolFn({ u: or2.y });
     const and1 = and1Fn({ u1: truFalHol.y, u2: u1SupFan });
@@ -90,8 +93,6 @@ module.exports = (
     const maxRetDamSwitch = maxRetDamSwitchFn({ u1: uRetDamPhy_max, u2: and2.y, u3: uRetDam_max });
     const retDamSwitch = retDamSwitchFn({ u1: uRetDam_max, u2: not2.y, u3: uRetDam_min });
     const minRetDamSwitch = minRetDamSwitchFn({ u1: uRetDamPhy_max, u2: and2.y, u3: retDamSwitch.y });
-    const sub2 = sub2Fn({ u1: hOut, u2: hOutCut });
-    const hysOutEnt = hysOutEntFn({ u: sub2.y });
 
     return { yOutDam_max: outDamSwitch.y, yRetDam_max: maxRetDamSwitch.y, yRetDam_min: minRetDamSwitch.y };
   }

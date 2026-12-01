@@ -53,6 +53,7 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.CoolingOnly.Controller.setPoi
   const setPoiFn = setpoints_3c8e6a49({ dTHys: dTHys, have_CO2Sen: have_CO2Sen, have_occSen: have_occSen, have_typTerUni: true, have_winSen: have_winSen, permit_occStandby: permit_occStandby, VAreBreZon_flow: VAreBreZon_flow, VCooMax_flow: VCooMax_flow, VMin_flow: VMin_flow, VPopBreZon_flow: VPopBreZon_flow, zonDisEff_cool: zonDisEff_cool, zonDisEff_heat: zonDisEff_heat });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.CoolingOnly.Controller.conLoo
@@ -79,7 +80,7 @@ module.exports = (
     const conLoo = conLooFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon });
     const zonSta = zonStaFn({ uCoo: conLoo.yCoo, uHea: conLoo.yHea });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
-    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: minFlo.VOccZonMin_flow });
+    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: (venStd == 1) ? minFlo.VOccZonMin_flow : (venStd == 0) ? setPoi.VOccZonMin_flow : undefined });
     const dam = damFn({ oveDamPos: oveDamPos, oveFloSet: oveFloSet, TSup: TSup, TZon: TZon, u1Fan: u1Fan, uCoo: conLoo.yCoo, uZonSta: zonSta.yZonSta, VActCooMax_flow: actAirSet.VActCooMax_flow, VActMin_flow: actAirSet.VActMin_flow, VDis_flow: VDis_flow });
     const ala = alaFn({ u1Fan: u1Fan, uDam: dam.yDam, uOpeMod: uOpeMod, VActSet_flow: dam.VSet_flow, VDis_flow: VDis_flow });
     const timSup = timSupFn({ TSet: TCooSet, TZon: TZon });

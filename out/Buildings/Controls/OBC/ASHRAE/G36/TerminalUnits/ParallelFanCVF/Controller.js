@@ -68,6 +68,7 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanCVF.Controller.conLoo
   const conLooFn = controlloops_b2cc0610({ dTHys: dTHys, kCooCon: kCooCon, kHeaCon: kHeaCon, looHys: looHys, TiCooCon: TiCooCon, TiHeaCon: TiHeaCon, timChe: timChe });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanCVF.Controller.zonSta
@@ -96,8 +97,8 @@ module.exports = (
     const zonSta = zonStaFn({ uCoo: conLoo.yCoo, uHea: conLoo.yHea });
     const setPoi = setPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TDis, TZon: TZon, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod, uZonSta: zonSta.yZonSta, VParFan_flow: VParFan_flow });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod, uZonSta: zonSta.yZonSta, VParFan_flow: VParFan_flow });
-    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: minFlo.VOccZonMin_flow });
-    const damVal = damValFn({ oveFloSet: oveFloSet, TDis: TDis, THeaSet: THeaSet, TSup: TSup, TSupSet: TSupSet, TZon: TZon, u1Fan: u1Fan, uCoo: conLoo.yCoo, uHea: conLoo.yHea, uOpeMod: uOpeMod, VActCooMax_flow: actAirSet.VActCooMax_flow, VActMin_flow: actAirSet.VActMin_flow, VOAMin_flow: minFlo.VZonAbsMin_flow, VPri_flow: VPri_flow });
+    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: (venStd == 1) ? minFlo.VOccZonMin_flow : (venStd == 0) ? setPoi.VOccZonMin_flow : undefined });
+    const damVal = damValFn({ oveFloSet: oveFloSet, TDis: TDis, THeaSet: THeaSet, TSup: TSup, TSupSet: TSupSet, TZon: TZon, u1Fan: u1Fan, uCoo: conLoo.yCoo, uHea: conLoo.yHea, uOpeMod: uOpeMod, VActCooMax_flow: actAirSet.VActCooMax_flow, VActMin_flow: actAirSet.VActMin_flow, VOAMin_flow: (venStd == 1) ? minFlo.VZonAbsMin_flow : (venStd == 0) ? setPoi.VMinOA_flow : undefined, VPri_flow: VPri_flow });
     const setOve = setOveFn({ oveDamPos: oveDamPos, oveFan: oveFan, u1Fan: damVal.y1Fan, uDam: damVal.yDam, uHeaOff: uHeaOff, uVal: damVal.yVal });
     const ala = alaFn({ TDis: TDis, TDisSet: damVal.THeaDisSet, TSup: TSup, u1Fan: u1Fan, u1FanCom: damVal.y1Fan, u1HotPla: u1HotPla, u1TerFan: u1TerFan, uDam: setOve.yDam, uOpeMod: uOpeMod, uVal: setOve.yVal, VActSet_flow: damVal.VPri_flow_Set, VPri_flow: VPri_flow });
     const timSup = timSupFn({ TSet: TCooSet, TZon: TZon });

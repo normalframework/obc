@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    "tNexOcc",
+    "TZon",
+    "TSetZonCoo",
+    "TSetZonHea"
+  ],
+  "outputs": [
+    "optOn",
+    "tOpt"
+  ]
+}

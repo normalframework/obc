@@ -12,6 +12,7 @@ const ramp_3c414377 = require("../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.Validation.ZoneStatus.cooDowTim
   const cooDowTimFn = constant_baefa089({ k: 1800 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.Validation.ZoneStatus.TCooSetOcc

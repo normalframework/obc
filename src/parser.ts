@@ -2,7 +2,7 @@ import { Graph } from "@dagrejs/graphlib";
 import clc from "cli-color";
 import fs from "fs";
 import path from "path";
-import { connections, dependencies } from "./graph";
+import { allConnections, connections, dependencies } from "./graph";
 import {
   ExecutionEdge,
   ExecutionEdgeBlock,
@@ -111,6 +111,8 @@ function parseNode(graph: Graph, node: Node) {
     id: node["@id"],
     value: parseInlineValue(value),
     type: node["@type"] ?? "",
+    // Modelica conditional component ("Block b if expr"); the translator picks between alternative sources with it.
+    condition: (node as any)["S231P:conditionalExpression"],
   });
 }
 
@@ -129,9 +131,18 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
 
   const id = mainNode["@id"];
 
+  // Modelica "constant" declarations of this block (S231P:Constant); parameters and blocks can reference them.
+  const constants = nodes
+    .filter((n) => n["@type"] === "S231P:Constant" && String(n["@id"] ?? "").startsWith(id + "."))
+    .map((n) => {
+      let value: any = n["S231P:value"];
+      if (value && typeof value === "object") value = value["@value"];
+      return { id: n["@id"], name: parseIdentifier(n["@id"]), value };
+    });
   graph.setNode(id, {
     id: id,
     type: mainNode["@type"],
+    constants,
   });
 
   parseNodesLinks(nodes, mainNode["S231P:containsBlock"], (linkId, node) => {
@@ -269,7 +280,8 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
 
 function buildEdge(
   from: ExecutionEdgeBlock,
-  to: ExecutionEdgeBlock
+  to: ExecutionEdgeBlock,
+  condition?: string
 ): ExecutionEdge {
   let fromLabel = `${from.name}.${from.parameter}`;
   if (from.name === EXECUTION_START_NODE) {
@@ -278,6 +290,7 @@ function buildEdge(
   let toLabel = to.parameter;
   return {
     label: `${fromLabel} -> ${toLabel}`,
+    ...(condition ? { condition } : {}),
     from: {
       block: from,
       name: fromLabel,
@@ -373,6 +386,10 @@ function buildParameterExpression(
   ) {
     return value.toString();
   }
+  // Arithmetic on number literals only, such as 1/3600 or 11*3600.
+  if (typeof value === "string" && /^[\d.eE+\-*/()\s]+$/.test(value) && /\d/.test(value)) {
+    return value;
+  }
   if (Object.values(KNOWN_VALUES).includes(value)) {
     return value;
   }
@@ -421,10 +438,12 @@ export function buildExecutionGraph(graph: Graph) {
   const blocks = graph.children(mainElement);
   const { inputs, outputs, parameters } = dependencies(graph, mainElement);
 
-  const parametersIdentifiers = parameters.map(parseIdentifier);
+  const constants: { id: string; name: string; value: any }[] = graph.node(mainElement)?.constants ?? [];
+  const parametersIdentifiers = [...parameters.map(parseIdentifier), ...constants.map((c) => c.name)];
   executionGraph.setNode(EXECUTION_START_NODE, {
     id: EXECUTION_START_NODE,
     parameters: buildParameters(graph, parameters, parametersIdentifiers),
+    constants: constants.map((c) => ({ ...c, value: buildParameterExpression(c.value, parametersIdentifiers) })),
   });
   executionGraph.setNode(EXECUTION_END_NODE, { id: EXECUTION_END_NODE });
 
@@ -433,10 +452,8 @@ export function buildExecutionGraph(graph: Graph) {
     blockId: string,
     block: string
   ) => {
-    const connection = connections(graph, input);
     const id = parseIdentifier(input);
-
-    if (connection) {
+    for (const connection of allConnections(graph, input)) {
       const { block: connectionBlock, connection: connectionNode } = connection;
       const connectionId = parseIdentifier(connectionNode);
 
@@ -480,11 +497,11 @@ export function buildExecutionGraph(graph: Graph) {
               name: blockId,
               parameter: id,
               id: block,
-            }
+            },
+            graph.node(connectionBlock)?.condition
           ),
           connectionId
         );
-        return;
       }
     }
   };
@@ -612,5 +629,27 @@ export function readGraphFile(filePath: string) {
     console.error(clc.red("[ERROR]"), "Invalid json jsonld", filePath);
     return;
   }
-  return json["@graph"];
+  return normalizeCxf(json)["@graph"];
+}
+
+/**
+ * modelica-json 3.x writes CXF with the "S231" prefix (http://data.ashrae.org/S231#) and compact "ex:" ids; the
+ * parser expects the older "S231P" prefix and full IRIs. Rewrite the newer form to the older one so both translate.
+ */
+export function normalizeCxf(json: any): any {
+  const ctx = json && json["@context"];
+  if (!ctx || typeof ctx !== "object" || !("S231" in ctx)) return json;
+  const ex = typeof ctx.ex === "string" ? ctx.ex : "http://example.org#";
+  const str = (s: string) =>
+    s.startsWith("S231:") ? "S231P:" + s.slice(5) : s.startsWith("ex:") ? ex + s.slice(3) : s;
+  const walk = (v: any): any => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") {
+      const out: Record<string, any> = {};
+      for (const [k, x] of Object.entries(v)) out[k === "@context" ? k : str(k)] = k === "@context" ? x : walk(x);
+      return out;
+    }
+    return typeof v === "string" ? str(v) : v;
+  };
+  return walk(json);
 }

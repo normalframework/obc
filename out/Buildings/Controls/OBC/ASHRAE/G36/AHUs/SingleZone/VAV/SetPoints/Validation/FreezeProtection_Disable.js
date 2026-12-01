@@ -7,6 +7,7 @@ const ramp_3c414377 = require("../../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.FreezeProtection_Disable.supFanSpe
   const supFanSpeFn = ramp_3c414377({ duration: 3600, height: 0.2, offset: 0.5 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.FreezeProtection_Disable.greThr

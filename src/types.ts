@@ -62,4 +62,6 @@ export type ExecutionEdge = {
   from: ExecutionEdgeNode;
   to: ExecutionEdgeNode;
   label: string;
+  /** Modelica condition of the source block, when the source is a conditional component. */
+  condition?: string;
 };

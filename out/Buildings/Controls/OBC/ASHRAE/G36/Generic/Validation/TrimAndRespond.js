@@ -14,6 +14,7 @@ const switch_6d141143 = require("../../../../CDL/Reals/Switch");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TrimAndRespond.sine
   const sineFn = sin_9696c4d3({ amplitude: 6, freqHz: 1/5400 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TrimAndRespond.abs

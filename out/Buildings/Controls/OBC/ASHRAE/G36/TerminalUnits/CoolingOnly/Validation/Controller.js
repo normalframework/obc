@@ -12,6 +12,7 @@ const sin_f9d5a014 = require("../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.CoolingOnly.Validation.Controller.oveDam
   const oveDamFn = ramp_40ddd056({ duration: 5000, height: 2, startTime: 60000 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.CoolingOnly.Validation.Controller.round3

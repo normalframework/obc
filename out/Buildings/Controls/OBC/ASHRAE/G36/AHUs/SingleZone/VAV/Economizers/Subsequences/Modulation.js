@@ -16,6 +16,7 @@ module.exports = (
 		uMin = 0.1,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Modulation.heaCoiMinLimSig
   const heaCoiMinLimSigFn = constant_baefa089({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Modulation.heaCoiMaxLimSig
@@ -52,7 +53,7 @@ module.exports = (
     const uTSup = uTSupFn({ trigger: u1SupFan, u_m: TSup, u_s: TSupHeaEcoSet });
     const outDamMinLimSig = outDamMinLimSigFn({});
     const outDamPos = outDamPosFn({ f1: uOutDam_max, f2: uOutDam_min, u: uTSup.y, x1: outDamMinLimSig.y, x2: retDamMaxLimSig.y });
-    const retDamPos = retDamPosFn({ f1: uRetDam_min, f2: uRetDam_max, x1: outDamMinLimSig.y, x2: retDamMaxLimSig.y });
+    const retDamPos = retDamPosFn({ f1: uRetDam_min, f2: uRetDam_max, u: uTSup.y, x1: outDamMinLimSig.y, x2: retDamMaxLimSig.y });
 
     return { yHeaCoi: enaDis.y, yOutDam: outDamPos.y, yRetDam: retDamPos.y };
   }

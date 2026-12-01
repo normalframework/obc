@@ -46,6 +46,9 @@ module.exports = (
 		venStd = 0,
     } = {}
 ) => {
+
+  let sepAFMSLast = {};
+  let sepDpLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.ecoHigLim
   const ecoHigLimFn = aireconomizerhighlimits_21bdaae6({ ashCliZon: ashCliZon, ecoHigLimCon: ecoHigLimCon, eneStd: eneStd, tit24CliZon: tit24CliZon });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.damLim
@@ -54,24 +57,26 @@ module.exports = (
   const enaDisFn = enable_f47cde56({ delEntHis: delEntHis, delTOutHis: delTOutHis, disDel: disDel, retDamFulOpeTim: retDamFulOpeTim });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.modRel
   const modRelFn = reliefs_6fffe878({ uMax: uCooMin, uMin: uHeaMax, uOutDamMax: uOutDamMax, uRetDamMin: uRetDamMin });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.modRet
+  const modRetFn = returnfan_2c0de3b9({ uMax: uCooMin, uMin: uHeaMax });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.sepDp
   const sepDpFn = separatewithdp_bf0f1458({ dpAbsMinOutDam: dpAbsMinOutDam, dpCon: dpConTyp, dpDesMinOutDam: dpDesMinOutDam, have_CO2Sen: have_CO2Sen, kDp: kDp, minSpe: minSpe, outDamPhy_max: outDamPhy_max, outDamPhy_min: outDamPhy_min, retDamPhy_max: retDamPhy_max, retDamPhy_min: retDamPhy_min, TdDp: TdDp, TiDp: TiDp, venStd: venStd });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.sepAFMS
   const sepAFMSFn = separatewithafms_3799e557({ kMinOA: kMinOA, minOAConTyp: minOAConTyp, minOutDamPhy_max: minOutDamPhy_max, minOutDamPhy_min: minOutDamPhy_min, minSpe: minSpe, outDamPhy_max: outDamPhy_max, outDamPhy_min: outDamPhy_min, retDamPhy_max: retDamPhy_max, retDamPhy_min: retDamPhy_min, TdMinOA: TdMinOA, TiMinOA: TiMinOA });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Controller.modRet
-  const modRetFn = returnfan_2c0de3b9({ uMax: uCooMin, uMin: uHeaMax });
 
   return (
     { u1SupFan, uOpeMod, VOut_flow_normalized, VOutMinSet_flow_normalized, hAirRet, TAirRet, hAirOut, TOut, uFreProSta, uTSup, uSupFan, dpMinOutDam, effAbsOutAir_normalized, effDesOutAir_normalized, uCO2Loo_max }
   ) => {
     const ecoHigLim = ecoHigLimFn({ hRet: hAirRet, TRet: TAirRet });
     const damLim = damLimFn({ u1SupFan: u1SupFan, uOpeMod: uOpeMod, VOut_flow_normalized: VOut_flow_normalized, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
-    const enaDis = enaDisFn({ hOut: hAirOut, hOutCut: ecoHigLim.hCut, TOut: TOut, TOutCut: ecoHigLim.TCut, u1SupFan: u1SupFan, uFreProSta: uFreProSta, uOutDam_max: damLim.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: damLim.yRetDam_max, uRetDam_min: damLim.yRetDam_min, uRetDamPhy_max: damLim.yRetDamPhy_max });
-    const modRel = modRelFn({ uOutDam_max: enaDis.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup });
+    const enaDis = enaDisFn({ hOut: hAirOut, hOutCut: ecoHigLim.hCut, TOut: TOut, TOutCut: ecoHigLim.TCut, u1SupFan: u1SupFan, uFreProSta: uFreProSta, uOutDam_max: damLim.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: damLim.yRetDam_max, uRetDam_min: damLim.yRetDam_min, uRetDamPhy_max: damLim.yRetDamPhy_max, uOutDam_max: sepAFMSLast.yOutDam_max, uOutDam_min: sepAFMSLast.yOutDam_min, uRetDam_max: sepAFMSLast.yRetDam_max, uRetDam_min: sepAFMSLast.yRetDam_min, uRetDamPhy_max: sepAFMSLast.yRetDamPhy_max, uOutDam_max: sepDpLast.yOutDam_max, uOutDam_min: sepDpLast.yOutDam_min, uRetDam_max: sepDpLast.yRetDam_max, uRetDam_min: sepDpLast.yRetDam_min, uRetDamPhy_max: sepDpLast.yRetDamPhy_max });
+    const modRel = modRelFn({ uOutDam_max: enaDis.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup, uOutDam_min: sepAFMSLast.yOutDam_min, uOutDam_min: sepDpLast.yOutDam_min });
+    const modRet = modRetFn({ uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup });
     const sepDp = sepDpFn({ dpMinOutDam: dpMinOutDam, effAbsOutAir_normalized: effAbsOutAir_normalized, effDesOutAir_normalized: effDesOutAir_normalized, u1SupFan: u1SupFan, uCO2Loo_max: uCO2Loo_max, uOpeMod: uOpeMod, uOutDam: modRel.yOutDam, uSupFan: uSupFan, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
     const sepAFMS = sepAFMSFn({ u1SupFan: u1SupFan, uOpeMod: uOpeMod, uOutDam: modRel.yOutDam, uSupFan: uSupFan, VOut_flow_normalized: VOut_flow_normalized, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
-    const modRet = modRetFn({ uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup });
+    sepAFMSLast = sepAFMS;
+    sepDpLast = sepDp;
 
-    return { y1MinOutDam: sepDp.y1MinOutDam, yEnaMinOut: damLim.yEnaMinOut, yMinOutDam: sepAFMS.yMinOutDam, yOutDam: modRel.yOutDam, yOutDam_min: damLim.yOutDam_min, yRelDam: modRet.yRelDam, yRetDam: modRel.yRetDam };
+    return { yEnaMinOut: sepDp.y1MinOutDam, yMinOutDam: sepAFMS.yMinOutDam, yOutDam: modRel.yOutDam, yOutDam_min: damLim.yOutDam_min, yRelDam: modRet.yRelDam, yRetDam: modRel.yRetDam };
   }
 }

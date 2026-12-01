@@ -32,6 +32,7 @@ module.exports = (
 		triAmo = -12,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.conInt2
   const conInt2Fn = constant_8c5ba27d({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.intEqu2
@@ -50,6 +51,16 @@ module.exports = (
   const or4Fn = or_e27f1bfe({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.con
   const conFn = constant_48cc1015({ k: false });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.conInt3
+  const conInt3Fn = constant_8c5ba27d({ k: 5 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.intEqu3
+  const intEqu3Fn = equal_2ac2bdd1({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.conInt4
+  const conInt4Fn = constant_8c5ba27d({ k: 4 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.intEqu4
+  const intEqu4Fn = equal_2ac2bdd1({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.or2
+  const or2Fn = or_e27f1bfe({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.or1
   const or1Fn = or_e27f1bfe({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.gaiNor
@@ -68,16 +79,6 @@ module.exports = (
   const zerSpeFn = constant_baefa089({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.swi
   const swiFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.conInt3
-  const conInt3Fn = constant_8c5ba27d({ k: 5 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.intEqu3
-  const intEqu3Fn = equal_2ac2bdd1({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.conInt4
-  const conInt4Fn = constant_8c5ba27d({ k: 4 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.intEqu4
-  const intEqu4Fn = equal_2ac2bdd1({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan.or2
-  const or2Fn = or_e27f1bfe({});
 
   return (
     { uOpeMod, dpDuc, uZonPreResReq }
@@ -91,6 +92,11 @@ module.exports = (
     const or3 = or3Fn({ u1: intEqu.y, u2: intEqu1.y });
     const or4 = or4Fn({ u1: intEqu2.y, u2: or3.y });
     const con = conFn({});
+    const conInt3 = conInt3Fn({});
+    const intEqu3 = intEqu3Fn({ u1: uOpeMod, u2: conInt3.y });
+    const conInt4 = conInt4Fn({});
+    const intEqu4 = intEqu4Fn({ u1: uOpeMod, u2: conInt4.y });
+    const or2 = or2Fn({ u1: intEqu3.y, u2: intEqu4.y });
     const or1 = or1Fn({ u1: or4.y, u2: con.y });
     const gaiNor = gaiNorFn({});
     const norPMea = norPMeaFn({ u1: dpDuc, u2: gaiNor.y });
@@ -100,11 +106,6 @@ module.exports = (
     const conSpe = conSpeFn({ trigger: or1.y, u_m: norPMea.y, u_s: norPSet.y });
     const zerSpe = zerSpeFn({});
     const swi = swiFn({ u1: conSpe.y, u2: or1.y, u3: zerSpe.y });
-    const conInt3 = conInt3Fn({});
-    const intEqu3 = intEqu3Fn({ u1: uOpeMod, u2: conInt3.y });
-    const conInt4 = conInt4Fn({});
-    const intEqu4 = intEqu4Fn({ u1: uOpeMod, u2: conInt4.y });
-    const or2 = or2Fn({ u1: intEqu3.y, u2: intEqu4.y });
 
     return { y1SupFan: or1.y, ySupFan: swi.y };
   }

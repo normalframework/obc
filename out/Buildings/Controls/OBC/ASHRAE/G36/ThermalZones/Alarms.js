@@ -24,6 +24,7 @@ module.exports = (
 		timChe = 600,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Alarms.unoMod
   const unoModFn = constant_8c5ba27d({ k: 7 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Alarms.intEqu1

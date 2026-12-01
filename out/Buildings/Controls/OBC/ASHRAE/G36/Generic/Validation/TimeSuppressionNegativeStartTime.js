@@ -7,6 +7,7 @@ const sin_9696c4d3 = require("../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TimeSuppressionNegativeStartTime.cooSet
   const cooSetFn = ramp_3c414377({ duration: 600, height: 5, offset: 295.15, startTime: 900 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.TimeSuppressionNegativeStartTime.zonTem

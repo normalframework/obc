@@ -14,6 +14,7 @@ const switch_6d141143 = require("../../../../CDL/Reals/Switch");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Validation.Setpoints.zerAdj
   const zerAdjFn = constant_baefa089({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Validation.Setpoints.winSta

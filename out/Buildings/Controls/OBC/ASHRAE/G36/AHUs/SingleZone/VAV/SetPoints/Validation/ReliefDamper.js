@@ -7,6 +7,7 @@ const ramp_3c414377 = require("../../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.ReliefDamper.fanStatus
   const fanStatusFn = pulse_27dcacc8({ period: 3600, width: 0.8 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.ReliefDamper.outDam

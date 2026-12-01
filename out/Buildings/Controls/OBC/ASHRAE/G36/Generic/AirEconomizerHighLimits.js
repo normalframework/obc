@@ -19,10 +19,17 @@ module.exports = (
 		tit24CliZon = 0,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.fixEntFixDryBul
   const fixEntFixDryBulFn = constant_48cc1015({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.booToRea
   const booToReaFn = booleantoreal_df99be1a({ realTrue: 66000 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con4
+  const con4Fn = constant_baefa089({ k: 66000 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con10
+  const con10Fn = constant_baefa089({ k: 0 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.swi4
+  const swi4Fn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con
   const conFn = constant_baefa089({ k: 273.15 +24 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash1B
@@ -139,58 +146,6 @@ module.exports = (
   const swi1Fn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.swi
   const swiFn = switch_6d141143({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash4A
-  const ash4AFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash3A
-  const ash3AFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash2A
-  const ash2AFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or8
-  const or8Fn = or_e27f1bfe({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash1A
-  const ash1AFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or33
-  const or33Fn = or_e27f1bfe({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or9
-  const or9Fn = or_e27f1bfe({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and4
-  const and4Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not1
-  const not1Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes
-  const assMesFn = assert_078ec840({ message: "Warning: Differential dry bulb high-limit-control device is not allowed in climate zone 1A, 2A, 3A and 4A!" });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.difEntFixDryBul
-  const difEntFixDryBulFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.titEngSta
-  const titEngStaFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and11
-  const and11Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not2
-  const not2Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes1
-  const assMes1Fn = assert_078ec840({ message: "Warning: When Title 24 energy standard is used, the device type cannot be differential enthalpy with fixed dry bulb!" });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and14
-  const and14Fn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not3
-  const not3Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes2
-  const assMes2Fn = assert_078ec840({ message: "Warning: Fixed dry bulb with differential dry bulb high-limit-control device is not allowed in climate zone 1A, 2A, 3A and 4A!" });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noAshCli
-  const noAshCliFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noTit24Cli
-  const noTit24CliFn = constant_48cc1015({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noCli
-  const noCliFn = and_6d642f1c({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not4
-  const not4Fn = not_6d646018({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes3
-  const assMes3Fn = assert_078ec840({ message: "Warning: Climate zone is not specified!" });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con4
-  const con4Fn = constant_baefa089({ k: 66000 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con10
-  const con10Fn = constant_baefa089({ k: 0 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.swi4
-  const swi4Fn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.con5
   const con5Fn = constant_baefa089({ k: 273.15 +24 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.titZon1
@@ -311,12 +266,61 @@ module.exports = (
   const swi6Fn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.swi5
   const swi5Fn = switch_6d141143({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash4A
+  const ash4AFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash3A
+  const ash3AFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash2A
+  const ash2AFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or8
+  const or8Fn = or_e27f1bfe({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.ash1A
+  const ash1AFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or33
+  const or33Fn = or_e27f1bfe({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.or9
+  const or9Fn = or_e27f1bfe({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and4
+  const and4Fn = and_6d642f1c({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not1
+  const not1Fn = not_6d646018({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes
+  const assMesFn = assert_078ec840({ message: "Warning: Differential dry bulb high-limit-control device is not allowed in climate zone 1A, 2A, 3A and 4A!" });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.difEntFixDryBul
+  const difEntFixDryBulFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.titEngSta
+  const titEngStaFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and11
+  const and11Fn = and_6d642f1c({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not2
+  const not2Fn = not_6d646018({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes1
+  const assMes1Fn = assert_078ec840({ message: "Warning: When Title 24 energy standard is used, the device type cannot be differential enthalpy with fixed dry bulb!" });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.and14
+  const and14Fn = and_6d642f1c({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not3
+  const not3Fn = not_6d646018({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes2
+  const assMes2Fn = assert_078ec840({ message: "Warning: Fixed dry bulb with differential dry bulb high-limit-control device is not allowed in climate zone 1A, 2A, 3A and 4A!" });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noAshCli
+  const noAshCliFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noTit24Cli
+  const noTit24CliFn = constant_48cc1015({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.noCli
+  const noCliFn = and_6d642f1c({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.not4
+  const not4Fn = not_6d646018({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.AirEconomizerHighLimits.assMes3
+  const assMes3Fn = assert_078ec840({ message: "Warning: Climate zone is not specified!" });
 
   return (
-    {  }
+    { TRet, hRet }
   ) => {
     const fixEntFixDryBul = fixEntFixDryBulFn({});
     const booToRea = booToReaFn({ u: fixEntFixDryBul.y });
+    const con4 = con4Fn({});
+    const con10 = con10Fn({});
+    const swi4 = swi4Fn({ u1: con4.y, u2: fixEntFixDryBul.y, u3: con10.y });
     const con = conFn({});
     const ash1B = ash1BFn({});
     const ash2B = ash2BFn({});
@@ -375,32 +379,6 @@ module.exports = (
     const swi2 = swi2Fn({ u1: con2.y, u2: fixDryBul.y, u3: swi3.y });
     const swi1 = swi1Fn({ u1: con1.y, u2: and1.y, u3: swi2.y });
     const swi = swiFn({ u1: con.y, u2: and2.y, u3: swi1.y });
-    const ash4A = ash4AFn({});
-    const ash3A = ash3AFn({});
-    const ash2A = ash2AFn({});
-    const or8 = or8Fn({ u1: ash3A.y, u2: ash2A.y });
-    const ash1A = ash1AFn({});
-    const or33 = or33Fn({ u1: or8.y, u2: ash1A.y });
-    const or9 = or9Fn({ u1: ash4A.y, u2: or33.y });
-    const and4 = and4Fn({ u1: or9.y, u2: difDryBul.y });
-    const not1 = not1Fn({ u: and4.y });
-    const assMes = assMesFn({ u: not1.y });
-    const difEntFixDryBul = difEntFixDryBulFn({});
-    const titEngSta = titEngStaFn({});
-    const and11 = and11Fn({ u1: difEntFixDryBul.y, u2: titEngSta.y });
-    const not2 = not2Fn({ u: and11.y });
-    const assMes1 = assMes1Fn({ u: not2.y });
-    const and14 = and14Fn({ u1: fixDryBulDifDryBul.y, u2: or9.y });
-    const not3 = not3Fn({ u: and14.y });
-    const assMes2 = assMes2Fn({ u: not3.y });
-    const noAshCli = noAshCliFn({});
-    const noTit24Cli = noTit24CliFn({});
-    const noCli = noCliFn({ u1: noAshCli.y, u2: noTit24Cli.y });
-    const not4 = not4Fn({ u: noCli.y });
-    const assMes3 = assMes3Fn({ u: not4.y });
-    const con4 = con4Fn({});
-    const con10 = con10Fn({});
-    const swi4 = swi4Fn({ u1: con4.y, u2: fixEntFixDryBul.y, u3: con10.y });
     const con5 = con5Fn({});
     const titZon1 = titZon1Fn({});
     const titZon3 = titZon3Fn({});
@@ -461,6 +439,29 @@ module.exports = (
     const swi7 = swi7Fn({ u1: con7.y, u2: and7.y, u3: swi8.y });
     const swi6 = swi6Fn({ u1: con6.y, u2: and6.y, u3: swi7.y });
     const swi5 = swi5Fn({ u1: con5.y, u2: and5.y, u3: swi6.y });
+    const ash4A = ash4AFn({});
+    const ash3A = ash3AFn({});
+    const ash2A = ash2AFn({});
+    const or8 = or8Fn({ u1: ash3A.y, u2: ash2A.y });
+    const ash1A = ash1AFn({});
+    const or33 = or33Fn({ u1: or8.y, u2: ash1A.y });
+    const or9 = or9Fn({ u1: ash4A.y, u2: or33.y });
+    const and4 = and4Fn({ u1: or9.y, u2: difDryBul.y });
+    const not1 = not1Fn({ u: and4.y });
+    const assMes = assMesFn({ u: not1.y });
+    const difEntFixDryBul = difEntFixDryBulFn({});
+    const titEngSta = titEngStaFn({});
+    const and11 = and11Fn({ u1: difEntFixDryBul.y, u2: titEngSta.y });
+    const not2 = not2Fn({ u: and11.y });
+    const assMes1 = assMes1Fn({ u: not2.y });
+    const and14 = and14Fn({ u1: fixDryBulDifDryBul.y, u2: or9.y });
+    const not3 = not3Fn({ u: and14.y });
+    const assMes2 = assMes2Fn({ u: not3.y });
+    const noAshCli = noAshCliFn({});
+    const noTit24Cli = noTit24CliFn({});
+    const noCli = noCliFn({ u1: noAshCli.y, u2: noTit24Cli.y });
+    const not4 = not4Fn({ u: noCli.y });
+    const assMes3 = assMes3Fn({ u: not4.y });
 
     return { hCut: booToRea.y, TCut: swi.y };
   }

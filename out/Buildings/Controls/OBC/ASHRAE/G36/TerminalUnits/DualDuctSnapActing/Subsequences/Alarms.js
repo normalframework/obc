@@ -32,6 +32,7 @@ module.exports = (
 		VHeaMax_flow,
     } = {}
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.Alarms.cooMaxFlo
   const cooMaxFloFn = constant_d2aca5e8({ k: VCooMax_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.Alarms.gai2
@@ -196,7 +197,7 @@ module.exports = (
   const assMes7Fn = assert_5d5700df({ message: "Warning: the cold-duct or hot-dcut damper is leaking." });
 
   return (
-    { VColDucDis_flow, VHotDucDis_flow, uCooDam, uHeaDam, VActSet_flow, uOpeMod, u1CooFan, u1HeaFan }
+    { VColDucDis_flow, VHotDucDis_flow, uCooDam, uHeaDam, VActSet_flow, VDis_flow, uOpeMod, u1CooFan, u1HeaFan }
   ) => {
     const cooMaxFlo = cooMaxFloFn({});
     const gai2 = gai2Fn({ u: cooMaxFlo.y });
@@ -213,7 +214,7 @@ module.exports = (
     const add2 = add2Fn({ u1: VColDucDis_flow, u2: VHotDucDis_flow });
     const cooMaxFlo1 = cooMaxFlo1Fn({});
     const gai4 = gai4Fn({ u: cooMaxFlo1.y });
-    const gre3 = gre3Fn({ u1: add2.y, u2: gai4.y });
+    const gre3 = gre3Fn({ u1: (have_duaSen) ? add2.y : VDis_flow, u2: gai4.y });
     const or2 = or2Fn({ u1: u1CooFan, u2: u1HeaFan });
     const not10 = not10Fn({ u: or2.y });
     const and7 = and7Fn({ u1: gre3.y, u2: not10.y });
@@ -238,7 +239,7 @@ module.exports = (
     const booToInt7 = booToInt7Fn({ u: truDel7.y });
     const conInt = conIntFn({});
     const gai = gaiFn({ u: VActSet_flow });
-    const les = lesFn({ u1: add2.y, u2: gai.y });
+    const les = lesFn({ u1: (have_duaSen) ? add2.y : VDis_flow, u2: gai.y });
     const or1 = or1Fn({ u1: u1CooFan, u2: u1HeaFan });
     const fanIni = fanIniFn({ u: or1.y });
     const and10 = and10Fn({ u1: les.y, u2: fanIni.y });
@@ -253,7 +254,7 @@ module.exports = (
     const isOcc = isOccFn({ u1: uOpeMod, u2: occMod.y });
     const and9 = and9Fn({ u1: and8.y, u2: isOcc.y });
     const gai1 = gai1Fn({ u: VActSet_flow });
-    const gre = greFn({ u1: gai1.y, u2: add2.y });
+    const gre = greFn({ u1: gai1.y, u2: (have_duaSen) ? add2.y : VDis_flow });
     const and11 = and11Fn({ u1: gre.y, u2: fanIni.y });
     const truDel1 = truDel1Fn({ u: and11.y });
     const and1 = and1Fn({ u1: truDel8.y, u2: truDel1.y });

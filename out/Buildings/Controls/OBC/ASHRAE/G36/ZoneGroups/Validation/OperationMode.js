@@ -15,6 +15,7 @@ const subtract_029d2d63 = require("../../../../CDL/Reals/Subtract");
 module.exports = (
   
 ) => {
+
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.Validation.OperationMode.cooDowTim
   const cooDowTimFn = constant_baefa089({ k: 1800 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.Validation.OperationMode.warUpTim
