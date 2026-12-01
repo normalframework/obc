@@ -10,7 +10,6 @@ const ramp_40ddd056 = require("../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConInletSensor.Subsequences.Validation.Alarms.supCooFan
   const supCooFanFn = pulse_cdc9ff89({ period: 7500, width: 0.75 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConInletSensor.Subsequences.Validation.Alarms.supHeaFan

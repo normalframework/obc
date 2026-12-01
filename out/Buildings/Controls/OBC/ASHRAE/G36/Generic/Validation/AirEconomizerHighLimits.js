@@ -6,7 +6,6 @@ const ramp_3c414377 = require("../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.AirEconomizerHighLimits.ecoHigLim
   const ecoHigLimFn = aireconomizerhighlimits_21bdaae6({ ashCliZon: 2, ecoHigLimCon: 0, eneStd: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.Generic.Validation.AirEconomizerHighLimits.ecoHigLim1

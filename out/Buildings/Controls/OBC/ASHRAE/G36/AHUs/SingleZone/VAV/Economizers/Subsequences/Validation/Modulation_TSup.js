@@ -10,7 +10,6 @@ module.exports = (
 		TSupSet = 291.15,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Validation.Modulation_TSup.TSup
   const TSupFn = ramp_3c414377({ duration: 900, height: 4, offset: TSupSet -2 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Validation.Modulation_TSup.TSupSetSig

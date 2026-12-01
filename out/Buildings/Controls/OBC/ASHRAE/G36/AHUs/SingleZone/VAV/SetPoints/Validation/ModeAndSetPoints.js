@@ -15,7 +15,6 @@ const switch_6d141143 = require("../../../../../../../CDL/Reals/Switch");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.ModeAndSetPoints.cooDowTim
   const cooDowTimFn = constant_baefa089({ k: 1800 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.ModeAndSetPoints.zerAdj

@@ -13,7 +13,6 @@ const sin_9696c4d3 = require("../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Validation.Setpoints.co2Con
   const co2ConFn = ramp_3c414377({ duration: 7200, height: 300, offset: 800 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Validation.Setpoints.CO2Set

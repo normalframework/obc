@@ -411,8 +411,7 @@ ${generateImports(id, imports, importNames).join("\n")}
 module.exports = (
   ${paramsObject}
 ) => {
-${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};`).join("\n")}
-${declarations.map((s) => `  ${s}`).join("\n")}
+${((start as any).constants ?? []).map((c: any) => `  const ${c.name} = ${c.value};\n`).join("")}${declarations.map((s) => `  ${s}`).join("\n")}
 
   return (
     ${inputsObject}

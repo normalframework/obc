@@ -12,7 +12,6 @@ module.exports = (
 		TSupSet = 291.15,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.CoolingCoil.TSup
   const TSupFn = ramp_3c414377({ duration: 3600*8, height: 4, offset: TSupSet -2 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.Validation.CoolingCoil.TSupSetSig

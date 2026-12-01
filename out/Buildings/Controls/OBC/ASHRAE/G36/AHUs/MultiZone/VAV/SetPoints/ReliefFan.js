@@ -21,7 +21,6 @@ module.exports = (
 		relFanSpe_min = 0.1,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.ReliefFan.movMea
   const movMeaFn = movingaverage_08d08100({ delta: 300 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.ReliefFan.dpBuiSetPoi

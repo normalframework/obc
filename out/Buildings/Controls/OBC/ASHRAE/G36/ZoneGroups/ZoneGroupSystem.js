@@ -9,7 +9,6 @@ module.exports = (
 		nGro,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneGroupSystem.intToRea
   const intToReaFn = integertoreal_33992ab0({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneGroupSystem.mulMin

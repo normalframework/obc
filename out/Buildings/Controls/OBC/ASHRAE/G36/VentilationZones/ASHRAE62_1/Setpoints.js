@@ -36,7 +36,6 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Setpoints.zer1
   const zer1Fn = constant_d2aca5e8({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Setpoints.con

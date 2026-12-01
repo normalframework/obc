@@ -17,7 +17,6 @@ module.exports = (
 		VOutMin_flow = 1,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Validation.Controller_Disable.hOutBelowCutoff
   const hOutBelowCutoffFn = constant_baefa089({ k: hOutCutoff -40000 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Validation.Controller_Disable.TSup

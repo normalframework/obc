@@ -43,7 +43,6 @@ module.exports = (
 		TWinOpeHeaSet = 277.15,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.cooSetWinOpe
   const cooSetWinOpeFn = constant_baefa089({ k: TWinOpeCooSet });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.conFal

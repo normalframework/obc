@@ -12,7 +12,6 @@ module.exports = (
 		TOutCutoff = 297.15,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Validation.Enable_TOut_hOut.hOutBelowCutoff
   const hOutBelowCutoffFn = constant_baefa089({ k: hOutCutoff -1000 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Validation.Enable_TOut_hOut.hOutCut

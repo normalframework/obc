@@ -15,7 +15,6 @@ module.exports = (
 		TiCooCoi = 900,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.CoolingCoil.conCoi
   const conCoiFn = pidwithreset_1df6d9ad({ controllerType: controllerTypeCooCoi, k: kCooCoi, reverseActing: false, Td: TdCooCoi, Ti: TiCooCoi });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.CoolingCoil.conInt

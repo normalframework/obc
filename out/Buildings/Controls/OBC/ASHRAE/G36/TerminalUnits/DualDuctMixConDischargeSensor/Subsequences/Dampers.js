@@ -29,7 +29,6 @@ module.exports = (
 		VHeaMax_flow,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Dampers.greThr1
   const greThr1Fn = greaterthreshold_7c60ca3f({ h: 0.5*looHys, t: looHys });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Dampers.sub2

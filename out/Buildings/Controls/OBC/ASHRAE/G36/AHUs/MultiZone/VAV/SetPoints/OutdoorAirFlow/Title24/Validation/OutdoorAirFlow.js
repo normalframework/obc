@@ -13,7 +13,6 @@ module.exports = (
 		zonGroMat = ["{1",1,0,"0}","{0",0,1,"1}"],
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.Validation.OutdoorAirFlow.co2Loo
   const co2LooFn = constant_d2aca5e8({ k: [0.3,0.25,0.4,0.5] });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.Validation.OutdoorAirFlow.opeMod

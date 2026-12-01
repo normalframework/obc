@@ -10,7 +10,6 @@ const sin_9696c4d3 = require("../../../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.SupplyFan.sine1
   const sine1Fn = sin_9696c4d3({ amplitude: 150, freqHz: 1/14400, offset: 200 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.SupplyFan.ram

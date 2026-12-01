@@ -16,7 +16,6 @@ module.exports = (
 		uMin = 0.1,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Modulation.heaCoiMinLimSig
   const heaCoiMinLimSigFn = constant_baefa089({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Economizers.Subsequences.Modulation.heaCoiMaxLimSig

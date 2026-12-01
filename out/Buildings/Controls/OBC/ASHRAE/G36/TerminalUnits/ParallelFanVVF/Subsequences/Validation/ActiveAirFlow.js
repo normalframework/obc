@@ -9,7 +9,6 @@ const sin_f9d5a014 = require("../../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanVVF.Subsequences.Validation.ActiveAirFlow.opeMod
   const opeModFn = ramp_40ddd056({ duration: 3600, height: 5, offset: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanVVF.Subsequences.Validation.ActiveAirFlow.round2

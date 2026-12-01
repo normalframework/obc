@@ -21,7 +21,6 @@ module.exports = (
 		uLow = 0,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.Utilities.OptimalStart.con
   const conFn = constant_655d39b4({ k: false });
   // http://example.org#Buildings.Controls.OBC.Utilities.OptimalStart.addPar

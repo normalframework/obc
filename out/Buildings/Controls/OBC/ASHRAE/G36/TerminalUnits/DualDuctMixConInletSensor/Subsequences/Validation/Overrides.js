@@ -8,7 +8,6 @@ const ramp_40ddd056 = require("../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConInletSensor.Subsequences.Validation.Overrides.oveDam
   const oveDamFn = ramp_40ddd056({ duration: 2000, height: 2, startTime: 1000 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConInletSensor.Subsequences.Validation.Overrides.round1

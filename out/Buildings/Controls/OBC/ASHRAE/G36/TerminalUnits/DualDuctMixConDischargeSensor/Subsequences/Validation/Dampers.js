@@ -9,7 +9,6 @@ const sin_f9d5a014 = require("../../../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Validation.Dampers.TCooSup
   const TCooSupFn = constant_d2aca5e8({ k: 273.15 +13 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Validation.Dampers.THeaSup

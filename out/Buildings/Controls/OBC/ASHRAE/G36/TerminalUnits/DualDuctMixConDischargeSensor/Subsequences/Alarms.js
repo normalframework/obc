@@ -29,7 +29,6 @@ module.exports = (
 		VCooMax_flow,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Alarms.cooMaxFlo1
   const cooMaxFlo1Fn = constant_d2aca5e8({ k: VCooMax_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Alarms.gai4

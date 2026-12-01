@@ -17,7 +17,6 @@ module.exports = (
 		uLow = -0.1,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.con
   const conFn = constant_48cc1015({ k: false });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.winOpe

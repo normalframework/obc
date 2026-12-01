@@ -7,7 +7,6 @@ const sin_9696c4d3 = require("../../../../CDL/Reals/Sources/Sin");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Validation.ControlLoops.TZonCooSetOcc
   const TZonCooSetOccFn = constant_baefa089({ k: 297.15 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Validation.ControlLoops.TZonHeaSetOcc

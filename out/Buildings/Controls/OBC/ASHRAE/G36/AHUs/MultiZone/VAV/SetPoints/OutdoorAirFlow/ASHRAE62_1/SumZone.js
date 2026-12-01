@@ -20,7 +20,6 @@ module.exports = (
 		zonGroMatTra,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.SumZone.occMod
   const occModFn = constant_01efacbe({ k: "fill(Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.occupied,nGro)" });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.SumZone.intEqu1

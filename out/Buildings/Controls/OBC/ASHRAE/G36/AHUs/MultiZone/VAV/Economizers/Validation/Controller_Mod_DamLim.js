@@ -14,7 +14,6 @@ module.exports = (
 		TOutCutoff = 297.15,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Validation.Controller_Mod_DamLim.TOutBelowCutoff
   const TOutBelowCutoffFn = constant_baefa089({ k: TOutCutoff -5 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Validation.Controller_Mod_DamLim.fanSta

@@ -131,7 +131,6 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
-
   let freProLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.modSetPoi
   const modSetPoiFn = modeandsetpoints_487fe58e({ bouLim: bouLim, decTSetDem_1: decTSetDem_1, decTSetDem_2: decTSetDem_2, decTSetDem_3: decTSetDem_3, have_locAdj: have_locAdj, have_occSen: have_occSen, have_winSen: have_winSen, ignDemLim: ignDemLim, incTSetDem_1: incTSetDem_1, incTSetDem_2: incTSetDem_2, incTSetDem_3: incTSetDem_3, preWarCooTim: preWarCooTim, sepAdj: sepAdj, TActCoo_max: TActCoo_max, TActCoo_min: TActCoo_min, TActHea_max: TActHea_max, TActHea_min: TActHea_min, TWinOpeCooSet: TWinOpeCooSet, TWinOpeHeaSet: TWinOpeHeaSet, TZonFreProOff: TZonFreProOff, TZonFreProOn: TZonFreProOn, uHigh: uHigh, uLow: uLow });

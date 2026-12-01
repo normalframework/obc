@@ -7,7 +7,6 @@ const ramp_3c414377 = require("../../../../../../../CDL/Reals/Sources/Ramp");
 module.exports = (
   
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.PlantRequests.supTem1
   const supTem1Fn = ramp_3c414377({ duration: 3600, height: 8, offset: 273.15 +12 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.Validation.PlantRequests.supTemSet1

@@ -20,7 +20,6 @@ module.exports = (
 		timChe = 30,
     } = {}
 ) => {
-
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ControlLoops.enaCooLoo
   const enaCooLooFn = less_15730f47({ h: dTHys });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ControlLoops.conCoo
