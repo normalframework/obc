@@ -10,10 +10,8 @@ Open, each can be picked up from the repo alone:
    skips translating the same models ("Duplicate block id"), so the CDL sweep tests those copies, not the compiler.
    Several copies are stale (MultiSum called with no inputs). Use `translate --translate-validation` to translate
    them from CXF, compare both, and replace or delete the copies.
-2. G36 `AHUs/MultiZone/VAV/SetPoints/Validation/ReturnFanDirectPressure`: dpDisSet 65/101 (upstream main 78 percent).
-   The old-format CXF in `cxf/` has no `conditionalExpression`, so conditional alternatives are chosen without their
-   conditions (translate now warns "Several sources without a condition"). Re-export the model and its
-   subsequences from v11 with modelica-json 3.x into `cxf-mj3/` (as done for SupplyFan) and recheck.
+2. G36 `ReturnFanDirectPressure` / `ReliefFan`: v11 mj3 CXF in `cxf-mj3/` (Buildings `bdc6ba43`, modelica-json `9c7e7d9`).
+   Reference checks for these validations are in `test/vector-connections.test.cjs` after CDL `MovingAverage` transport delay and mj3 CDL import resolution.
 3. Missing standard blocks: CDL Logical Proof, VariablePulse; Psychrometrics DewPoint_TDryBulPhi,
    SpecificEnthalpy_TDryBulPhi, WetBulb_TDryBulPhi; Routing BooleanVectorReplicator. TimerAccumulating throws
    "TimeManager is not defined".
@@ -22,7 +20,8 @@ Open, each can be picked up from the repo alone:
 5. Elementary blocks still off the reference: TrueHold (state machine with duration, current file is a latch),
    Reals.Ramp (rate limiter: `when active then reinit`, current file resets while active), PIDWithReset/PIDScale
    (reset value should be y_reset - (P + D)), CalendarTime (epoch/year), Integers Pulse/Stage/OnCounter/Change,
-   MovingAverage, LimitSlewRate, Timer threshold, TimeTable, SunRiseSet, sampler offsets at 1e-2.
+   LimitSlewRate, Timer threshold, TimeTable, SunRiseSet, sampler offsets at 1e-2 (MovingAverage validation still open in the sweep).
 6. G36 MultiZone/SingleZone ReliefFan (about 28 percent), FreezeProtection, Economizer Enable/Controller, terminal
    unit Dampers/DamperValves (95-99 percent). Several close loops with a one-step delay (translate warns
-   "Loop without a held-output block").
+   "Loop without a held-output block"). v11 mj3 for FreezeProtection and the economizer tree is overlaid from
+   `cxf-mj3/` (same SHAs as above).

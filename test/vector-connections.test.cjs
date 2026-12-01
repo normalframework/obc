@@ -66,6 +66,17 @@ test("CDL MultiSum, MultiAnd, MultiOr, Xor, Modulo, IntegratorWithReset match th
   }
 });
 
+test("G36 ReturnFanDirectPressure and ReliefFan validation signals match references", () => {
+  const cases = [
+    ["ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/Validation/ReturnFanDirectPressure", "Buildings_Controls_OBC_ASHRAE_G36_AHUs_MultiZone_VAV_SetPoints_Validation_ReturnFanDirectPressure.txt", ["retFanPre1.dpDisSet"]],
+    ["ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/Validation/ReliefFan", "Buildings_Controls_OBC_ASHRAE_G36_AHUs_MultiZone_VAV_SetPoints_Validation_ReliefFan.txt", ["relFanCon.y1RelDam", "relFanCon.yDpBui"]],
+    ["ASHRAE/G36/AHUs/SingleZone/VAV/SetPoints/Validation/ReliefFan", "Buildings_Controls_OBC_ASHRAE_G36_AHUs_SingleZone_VAV_SetPoints_Validation_ReliefFan.txt", ["relFanCon.yDam", "relFanCon.yDpBui"]],
+  ];
+  for (const [model, reference, signals] of cases) {
+    assertAllMatch(compare({ model: `${OBC}/${model}`, reference, signals, dt: 1 }));
+  }
+});
+
 test("MZ economizer Controller_Disable is not regressed by the one-step-delay loop closing", () => {
   assertAllMatch(compare({
     model: `${OBC}/ASHRAE/G36/AHUs/MultiZone/VAV/Economizers/Validation/Controller_Disable`,
@@ -73,6 +84,31 @@ test("MZ economizer Controller_Disable is not regressed by the one-step-delay lo
     signals: ["eco.yOutDam", "eco.yRetDam", "eco1.yOutDam", "eco1.yRetDam"],
     dt: 1,
   }), 3);
+});
+
+const TSX = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
+const parseHelper = (...args) =>
+  execFileSync(process.execPath, [TSX, path.join(ROOT, "scripts", "parse-helpers-check.mjs"), ...args], {
+    cwd: ROOT,
+    encoding: "utf8",
+  }).trim();
+
+test("Modelica not a == b conditions become !(a == b) in JavaScript", () => {
+  assert.match(parseHelper("condition"), /!\(freSta == 2\s*\)/);
+});
+
+test("numeric-only parameter modifiers pass through as JavaScript expressions", () => {
+  const js = parseHelper("numeric").split("\n").map((line) => line.trim());
+  assert.deepEqual(js, ["11*3600", "1/3600", "2.5e-3"]);
+});
+
+test("array-sized blocks apply vectorElement per instance for array modifiers", () => {
+  const code = fs.readFileSync(
+    path.join(OUT, OBC, "ASHRAE/G36/Plants/Chillers/SetPoints/ChilledWaterPlantReset.js"),
+    "utf8",
+  );
+  assert.match(code, /const not1Fn = vectorBlock\(nPum, \(i\) =>/);
+  assert.match(code, /vectorElement\(inputs\[k\], i, n\)/);
 });
 
 test("string parameters with Modelica-escaped quotes become valid JS string literals", () => {

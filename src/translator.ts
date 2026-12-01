@@ -38,6 +38,8 @@ export type TranslationOptions = {
   validation?: boolean;
   /** Translate CDL validation models from CXF instead of using the hand-written copies in standard/. */
   translateValidation?: boolean;
+  /** Replace an existing out/ block when the same block id was already translated (cxf-mj3 overlay). */
+  replaceExisting?: boolean;
 };
 
 function toPosix(p: string) {
@@ -93,14 +95,15 @@ export function groupVectorElements(values: [string, string | undefined][]): [st
 
 /** A Modelica boolean condition as JavaScript. */
 export function conditionJs(expr: string) {
-  return expr
-    // Modelica enumeration literals and package constants, as the integers obc uses for them elsewhere.
+  const s = expr
     .replace(/[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+/g, (name) =>
       modelicaConstants.has(name) ? String(modelicaConstants.get(name)) : name
     )
     .replace(/\bnot\b/g, "!")
     .replace(/\band\b/g, "&&")
     .replace(/\bor\b/g, "||");
+  // Modelica `not a == b` is `not (a == b)`, not `(!a) == b` after `not` → `!`.
+  return s.replace(/!\s+([^&|]+?)\s*==\s*([^&|]+)/g, "!($1 == $2)");
 }
 
 /**
@@ -501,7 +504,7 @@ const VECTOR_BLOCK_HELPERS = `  const vectorElement = (v, i, n) => (Array.isArra
 export function translateFile(
   input: string,
   output: string,
-  { visualize, rebuildModelica, validation }: TranslationOptions
+  { visualize, rebuildModelica, validation, replaceExisting }: TranslationOptions
 ) {
   if (!input.endsWith(".jsonld")) {
     // console.log(clc.yellow("[WARNING]"), "Skipping non jsonld file", input);
@@ -509,7 +512,7 @@ export function translateFile(
   }
 
   loadModelicaFiles(rebuildModelica);
-  const filePath = path.join(process.cwd(), input);
+  const filePath = path.isAbsolute(input) ? input : path.join(process.cwd(), input);
   const json = readGraphFile(filePath);
   if (!json) {
     return;
@@ -537,8 +540,11 @@ export function translateFile(
   const normalizedId = normalizeBlockId(blockId);
 
   if (filesRegistry.has(normalizedId)) {
-    console.error(clc.yellow("[WARNING]"), "Duplicate block id", blockId);
-    return;
+    if (!replaceExisting) {
+      console.error(clc.yellow("[WARNING]"), "Duplicate block id", blockId);
+      return;
+    }
+    console.log(clc.cyan("[OVERLAY]"), "Replacing", blockId, "from", input);
   }
   filesRegistry.set(normalizedId, outputName);
 
@@ -639,11 +645,36 @@ function loadModelicaFiles(force?: boolean) {
   modelicaLoaded = true;
 }
 
+function walkMj3Inputs(root: string, handler: (filePath: string) => void) {
+  if (!fs.existsSync(root)) {
+    return;
+  }
+  for (const filePath of walkDirectoryRecursive(root)) {
+    if (
+      filePath.endsWith("package.json") ||
+      filePath.endsWith("package.jsonld")
+    ) {
+      continue;
+    }
+    const posixPath = toPosix(filePath);
+    if (
+      posixPath.includes("Buildings/Controls/OBC/CDL") &&
+      !posixPath.includes("/Validation/")
+    ) {
+      continue;
+    }
+    handler(filePath);
+  }
+}
+
 export function translateDirectory(
   input: string,
   output: string,
   options: TranslationOptions
 ) {
+  filesRegistry.clear();
+  importedFiles.clear();
+  importsMap.clear();
   fs.mkdirSync(path.dirname(output), { recursive: true });
   loadModelicaFiles(options.rebuildModelica);
   const standard = path.join(__dirname, "..", "standard");
@@ -685,6 +716,15 @@ export function translateDirectory(
       console.error(clc.red("[ERROR]"), "Error translating file", filePath, e);
     }
   }
+
+  const mj3 = path.join(__dirname, "..", "cxf-mj3", "modelica-buildings");
+  walkMj3Inputs(mj3, (filePath) => {
+    try {
+      translateFile(filePath, output, { ...options, replaceExisting: true });
+    } catch (e) {
+      console.error(clc.red("[ERROR]"), "Error translating cxf-mj3 file", filePath, e);
+    }
+  });
 
   const availableFiles = [...filesRegistry.values()];
 

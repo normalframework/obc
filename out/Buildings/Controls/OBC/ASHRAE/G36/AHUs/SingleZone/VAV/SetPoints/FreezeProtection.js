@@ -1,25 +1,25 @@
 
 // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection
-const constant_8c5ba27d = require("../../../../../../CDL/Integers/Sources/Constant");
-const switch_45c83437 = require("../../../../../../CDL/Integers/Switch");
-const and_6d642f1c = require("../../../../../../CDL/Logical/And");
-const edge_3f236118 = require("../../../../../../CDL/Logical/Edge");
-const fallingedge_fb103129 = require("../../../../../../CDL/Logical/FallingEdge");
-const latch_a5aa3a49 = require("../../../../../../CDL/Logical/Latch");
-const not_6d646018 = require("../../../../../../CDL/Logical/Not");
-const or_e27f1bfe = require("../../../../../../CDL/Logical/Or");
-const pre_6d6467e8 = require("../../../../../../CDL/Logical/Pre");
-const constant_48cc1015 = require("../../../../../../CDL/Logical/Sources/Constant");
-const timer_a61e7f4a = require("../../../../../../CDL/Logical/Timer");
-const truefalsehold_5efae599 = require("../../../../../../CDL/Logical/TrueFalseHold");
-const greaterthreshold_64a3c4e0 = require("../../../../../../CDL/Reals/GreaterThreshold");
-const lessthreshold_f64b25e3 = require("../../../../../../CDL/Reals/LessThreshold");
-const max_a5fb1db5 = require("../../../../../../CDL/Reals/Max");
-const multiplybyparameter_13a4f29f = require("../../../../../../CDL/Reals/MultiplyByParameter");
-const pid_a5fb25dc = require("../../../../../../CDL/Reals/PID");
-const constant_baefa089 = require("../../../../../../CDL/Reals/Sources/Constant");
-const switch_6d141143 = require("../../../../../../CDL/Reals/Switch");
-const assert_078ec840 = require("../../../../../../CDL/Utilities/Assert");
+const constant_01efacbe = require("../../../../../../CDL/Integers/Sources/Constant");
+const switch_71d6ebb8 = require("../../../../../../CDL/Integers/Switch");
+const and_f2b4cf1d = require("../../../../../../CDL/Logical/And");
+const edge_63e6c137 = require("../../../../../../CDL/Logical/Edge");
+const fallingedge_8a05402a = require("../../../../../../CDL/Logical/FallingEdge");
+const latch_1952de0a = require("../../../../../../CDL/Logical/Latch");
+const not_f2b50019 = require("../../../../../../CDL/Logical/Not");
+const or_de89f7dd = require("../../../../../../CDL/Logical/Or");
+const pre_f2b507e9 = require("../../../../../../CDL/Logical/Pre");
+const constant_655d39b4 = require("../../../../../../CDL/Logical/Sources/Constant");
+const timer_19c7230b = require("../../../../../../CDL/Logical/Timer");
+const truefalsehold_04e8385a = require("../../../../../../CDL/Logical/TrueFalseHold");
+const greaterthreshold_7c60ca3f = require("../../../../../../CDL/Reals/GreaterThreshold");
+const lessthreshold_854034e4 = require("../../../../../../CDL/Reals/LessThreshold");
+const max_5345c9f6 = require("../../../../../../CDL/Reals/Max");
+const multiplybyparameter_8938fce0 = require("../../../../../../CDL/Reals/MultiplyByParameter");
+const pid_5345d21d = require("../../../../../../CDL/Reals/PID");
+const constant_d2aca5e8 = require("../../../../../../CDL/Reals/Sources/Constant");
+const switch_91d77162 = require("../../../../../../CDL/Reals/Switch");
+const assert_5d5700df = require("../../../../../../CDL/Utilities/Assert");
 
 module.exports = (
   {
@@ -31,186 +31,186 @@ module.exports = (
 		k = 1,
 		minHotWatReq = 2,
 		Td = 0.1,
-		Thys = 0.25,
+		THys = 0.25,
 		Ti = 0.5,
 		yMax = 1,
 		yMin = 0,
     } = {}
 ) => {
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.norFal
-  const norFalFn = not_6d646018({});
+  const norFalFn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.falEdg1
-  const falEdg1Fn = fallingedge_fb103129({});
+  const falEdg1Fn = fallingedge_8a05402a({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lesThr1
-  const lesThr1Fn = lessthreshold_f64b25e3({ h: Thys, t: 273.15 +3 });
+  const lesThr1Fn = lessthreshold_854034e4({ h: THys, t: 273.15 +3 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim3
-  const tim3Fn = timer_a61e7f4a({ t: 900 });
+  const tim3Fn = timer_19c7230b({ t: 900 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lesThr2
-  const lesThr2Fn = lessthreshold_f64b25e3({ h: Thys, t: 273.15 +1 });
+  const lesThr2Fn = lessthreshold_854034e4({ h: THys, t: 273.15 +1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim4
-  const tim4Fn = timer_a61e7f4a({ t: 300 });
+  const tim4Fn = timer_19c7230b({ t: 300 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or6
-  const or6Fn = or_e27f1bfe({});
+  const or6Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.con2
-  const con2Fn = constant_48cc1015({ k: false });
+  const con2Fn = constant_655d39b4({ k: false });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or7
-  const or7Fn = or_e27f1bfe({});
+  const or7Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.pre
-  const preFn = pre_6d6467e8({});
+  const preFn = pre_f2b507e9({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lat1
-  const lat1Fn = latch_a5aa3a49({});
+  const lat1Fn = latch_1952de0a({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.norSta1
-  const norSta1Fn = not_6d646018({});
+  const norSta1Fn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.and2
-  const and2Fn = and_6d642f1c({});
+  const and2Fn = and_f2b4cf1d({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or5
-  const or5Fn = or_e27f1bfe({});
+  const or5Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.norSta2
-  const norSta2Fn = not_6d646018({});
+  const norSta2Fn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.and1
-  const and1Fn = and_6d642f1c({});
+  const and1Fn = and_f2b4cf1d({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or4
-  const or4Fn = or_e27f1bfe({});
+  const or4Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.norSta3
-  const norSta3Fn = not_6d646018({});
+  const norSta3Fn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.and3
-  const and3Fn = and_6d642f1c({});
+  const and3Fn = and_f2b4cf1d({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or1
-  const or1Fn = or_e27f1bfe({});
+  const or1Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt4
-  const conInt4Fn = constant_8c5ba27d({ k: 2 });
+  const conInt4Fn = constant_01efacbe({ k: 2 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt1
-  const conInt1Fn = constant_8c5ba27d({ k: 3 });
+  const conInt1Fn = constant_01efacbe({ k: 3 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim2
-  const tim2Fn = timer_a61e7f4a({ t: 300 });
+  const tim2Fn = timer_19c7230b({ t: 300 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.holSta2
-  const holSta2Fn = truefalsehold_5efae599({ falseHoldDuration: 0, trueHoldDuration: 3600 });
+  const holSta2Fn = truefalsehold_04e8385a({ falseHoldDuration: 0, trueHoldDuration: 3600 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim5
-  const tim5Fn = timer_a61e7f4a({ t: 3600 });
+  const tim5Fn = timer_19c7230b({ t: 3600 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.endStaTwo
-  const endStaTwoFn = edge_3f236118({});
+  const endStaTwoFn = edge_63e6c137({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lat2
-  const lat2Fn = latch_a5aa3a49({});
+  const lat2Fn = latch_1952de0a({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt5
-  const conInt5Fn = constant_8c5ba27d({ k: 0 });
+  const conInt5Fn = constant_01efacbe({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.intSwi1
-  const intSwi1Fn = switch_45c83437({});
+  const intSwi1Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.intSwi3
-  const intSwi3Fn = switch_45c83437({});
+  const intSwi3Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.con1
-  const con1Fn = constant_baefa089({ k: 1 });
+  const con1Fn = constant_d2aca5e8({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.cooCoi
-  const cooCoiFn = switch_6d141143({});
+  const cooCoiFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai13
-  const gai13Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai13Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai6
-  const gai6Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai6Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt9
-  const conInt9Fn = constant_8c5ba27d({ k: 0 });
+  const conInt9Fn = constant_01efacbe({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt6
-  const conInt6Fn = constant_8c5ba27d({ k: 2 });
+  const conInt6Fn = constant_01efacbe({ k: 2 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt7
-  const conInt7Fn = constant_8c5ba27d({ k: 1 });
+  const conInt7Fn = constant_01efacbe({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.greThr
-  const greThrFn = greaterthreshold_64a3c4e0({ h: Thys, t: 273.15 +7 });
+  const greThrFn = greaterthreshold_7c60ca3f({ h: THys, t: 273.15 +7 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim1
-  const tim1Fn = timer_a61e7f4a({ t: 300 });
+  const tim1Fn = timer_19c7230b({ t: 300 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.endStaOne
-  const endStaOneFn = edge_3f236118({});
+  const endStaOneFn = edge_63e6c137({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lesThr
-  const lesThrFn = lessthreshold_f64b25e3({ h: Thys, t: 273.15 +4 });
+  const lesThrFn = lessthreshold_854034e4({ h: THys, t: 273.15 +4 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.tim
-  const timFn = timer_a61e7f4a({ t: 300 });
+  const timFn = timer_19c7230b({ t: 300 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.falEdg
-  const falEdgFn = fallingedge_fb103129({});
+  const falEdgFn = fallingedge_8a05402a({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.or2
-  const or2Fn = or_e27f1bfe({});
+  const or2Fn = or_de89f7dd({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.lat
-  const latFn = latch_a5aa3a49({});
+  const latFn = latch_1952de0a({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt8
-  const conInt8Fn = constant_8c5ba27d({ k: 0 });
+  const conInt8Fn = constant_01efacbe({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.intSwi5
-  const intSwi5Fn = switch_45c83437({});
+  const intSwi5Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.intSwi4
-  const intSwi4Fn = switch_45c83437({});
+  const intSwi4Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.intSwi2
-  const intSwi2Fn = switch_45c83437({});
+  const intSwi2Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai7
-  const gai7Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai7Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.max1
-  const max1Fn = max_a5fb1db5({});
+  const max1Fn = max_5345c9f6({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.con4
-  const con4Fn = constant_baefa089({ k: 273.15 +27 });
+  const con4Fn = constant_d2aca5e8({ k: 273.15 +27 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.heaCoiMod
-  const heaCoiModFn = pid_a5fb25dc({ controllerType: heaCoiCon, k: k, Td: Td, Ti: Ti, yMax: yMax, yMin: yMin });
+  const heaCoiModFn = pid_5345d21d({ controllerType: heaCoiCon, k: k, Td: Td, Ti: Ti, yMax: yMax, yMin: yMin });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.supTemSet
-  const supTemSetFn = constant_baefa089({ k: 273.15 +6 });
+  const supTemSetFn = constant_d2aca5e8({ k: 273.15 +6 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.heaCoiCon1
-  const heaCoiCon1Fn = pid_a5fb25dc({ controllerType: heaCoiCon, k: k, Td: Td, Ti: Ti, yMax: yMax, yMin: yMin });
+  const heaCoiCon1Fn = pid_5345d21d({ controllerType: heaCoiCon, k: k, Td: Td, Ti: Ti, yMax: yMax, yMin: yMin });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.heaCoi1
-  const heaCoi1Fn = switch_6d141143({});
+  const heaCoi1Fn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.heaCoiPos
-  const heaCoiPosFn = switch_6d141143({});
+  const heaCoiPosFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt10
-  const conInt10Fn = constant_8c5ba27d({ k: 0 });
+  const conInt10Fn = constant_01efacbe({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt3
-  const conInt3Fn = constant_8c5ba27d({ k: minHotWatReq });
+  const conInt3Fn = constant_01efacbe({ k: minHotWatReq });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt
-  const conIntFn = constant_8c5ba27d({ k: minHotWatReq });
+  const conIntFn = constant_01efacbe({ k: minHotWatReq });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.conInt2
-  const conInt2Fn = constant_8c5ba27d({ k: 0 });
+  const conInt2Fn = constant_01efacbe({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.hotWatPlaReq
-  const hotWatPlaReqFn = switch_45c83437({});
+  const hotWatPlaReqFn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.hotWatPlaReq3
-  const hotWatPlaReq3Fn = switch_45c83437({});
+  const hotWatPlaReq3Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai1
-  const gai1Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai1Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai9
-  const gai9Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai9Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.con3
-  const con3Fn = constant_baefa089({ k: 0 });
+  const con3Fn = constant_d2aca5e8({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.con
-  const conFn = constant_baefa089({ k: 0 });
+  const conFn = constant_d2aca5e8({ k: 0 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.minVen
-  const minVenFn = switch_6d141143({});
+  const minVenFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.outDam2
-  const outDam2Fn = switch_6d141143({});
+  const outDam2Fn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.outDam
-  const outDamFn = switch_6d141143({});
+  const outDamFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai12
-  const gai12Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai12Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai5
-  const gai5Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai5Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.relFan
-  const relFanFn = switch_6d141143({});
+  const relFanFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai4
-  const gai4Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai4Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai8
-  const gai8Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai8Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.retDam2
-  const retDam2Fn = switch_6d141143({});
+  const retDam2Fn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.retDam
-  const retDamFn = switch_6d141143({});
+  const retDamFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai11
-  const gai11Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai11Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai3
-  const gai3Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai3Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.retFan
-  const retFanFn = switch_6d141143({});
+  const retFanFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai10
-  const gai10Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai10Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.gai2
-  const gai2Fn = multiplybyparameter_13a4f29f({ k: 1 });
+  const gai2Fn = multiplybyparameter_8938fce0({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.supFan
-  const supFanFn = switch_6d141143({});
+  const supFanFn = switch_91d77162({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.not2
-  const not2Fn = not_6d646018({});
+  const not2Fn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.disMinVenWar
-  const disMinVenWarFn = assert_078ec840({ message: "Warning: minimum ventilation was interrupted by freeze protection!" });
+  const disMinVenWarFn = assert_5d5700df({ message: "Warning: minimum ventilation was interrupted by freeze protection!" });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.not1
-  const not1Fn = not_6d646018({});
+  const not1Fn = not_f2b50019({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection.shuDowWar
-  const shuDowWarFn = assert_078ec840({ message: "Warning: the unit is shut down by freeze protection!" });
+  const shuDowWarFn = assert_5d5700df({ message: "Warning: the unit is shut down by freeze protection!" });
 
   return (
     { u1RetFan, u1RelFan, u1SupFan, uCooCoi, uOutDam, uSupFan, uRetFan, uRelFan, uRetDam, uHeaCoi, TAirSup, u1SofSwiRes, TAirMix, uOutDamPosMin, u1FreSta }
@@ -223,9 +223,9 @@ module.exports = (
     const tim4 = tim4Fn({ u: lesThr2.y });
     const or6 = or6Fn({ u1: tim3.passed, u2: tim4.passed });
     const con2 = con2Fn({});
-    const or7 = or7Fn({ u1: or6.y, u2: con2.y });
+    const or7 = or7Fn({ u1: or6.y, u2: (!(freSta == 2 )&& have_frePro) ? con2.y : (freSta == 2 && have_frePro) ? norFal.y : undefined });
     const pre = preFn({ u: or7.y });
-    const lat1 = lat1Fn({ clr: falEdg1.y, u: pre.y });
+    const lat1 = lat1Fn({ clr: (freSta == 2 && have_frePro) ? falEdg1.y : u1SofSwiRes, u: pre.y });
     const norSta1 = norSta1Fn({ u: lat1.y });
     const and2 = and2Fn({ u1: u1RelFan, u2: norSta1.y });
     const or5 = or5Fn({ u1: u1RelFan, u2: u1RelFan });
@@ -303,6 +303,6 @@ module.exports = (
     const not1 = not1Fn({ u: lat1.y });
     const shuDowWar = shuDowWarFn({ u: not1.y });
 
-    return { y1EneCHWPum: lat1.y, y1RelFan: and2.y, y1RetFan: and1.y, y1SupFan: and3.y, yAla: intSwi3.y, yCooCoi: cooCoi.y, yFreProSta: conInt9.y, yHeaCoi: gai7.y, yHotWatPlaReq: conInt10.y, yOutDam: gai1.y, yRelFan: gai12.y, yRetDam: gai4.y, yRetFan: gai11.y, ySupFan: gai10.y };
+    return { y1EneCHWPum: lat1.y, y1RelFan: ((buiPreCon == 2) && !(freSta == 1 )&& have_frePro) ? and2.y : ((buiPreCon == 2) && (freSta == 1 || ! have_frePro)) ? or5.y : undefined, y1RetFan: ((buiPreCon == 3 || buiPreCon == 4) && !(freSta == 1 )&& have_frePro) ? and1.y : ((buiPreCon == 3 || buiPreCon == 4) && (freSta == 1 || ! have_frePro)) ? or4.y : undefined, y1SupFan: (!(freSta == 1 )&& have_frePro) ? and3.y : (freSta == 1 || ! have_frePro) ? or1.y : undefined, yAla: intSwi3.y, yCooCoi: (!(freSta == 1 )&& have_frePro) ? cooCoi.y : (! have_frePro) ? gai13.y : (freSta == 1 && have_frePro) ? gai6.y : undefined, yFreProSta: (! have_frePro) ? conInt9.y : (have_frePro) ? intSwi2.y : undefined, yHeaCoi: (heaCoi == 1 && (freSta == 1 || ! have_frePro)) ? gai7.y : (heaCoi == 1 && !(freSta == 1 )&& have_frePro) ? heaCoiPos.y : undefined, yHotWatPlaReq: (! have_frePro) ? conInt10.y : (heaCoi == 1 && have_frePro) ? hotWatPlaReq3.y : undefined, yOutDam: (freSta == 1 && have_frePro) ? gai1.y : (! have_frePro) ? gai9.y : (!(freSta == 1 )&& have_frePro) ? outDam.y : undefined, yRelFan: ((buiPreCon == 2) && ! have_frePro) ? gai12.y : ((buiPreCon == 2) && freSta == 1 && have_frePro) ? gai5.y : ((buiPreCon == 2) && !(freSta == 1 )&& have_frePro) ? relFan.y : undefined, yRetDam: (freSta == 1 && have_frePro) ? gai4.y : (! have_frePro) ? gai8.y : (!(freSta == 1 )&& have_frePro) ? retDam.y : undefined, yRetFan: ((buiPreCon == 3 || buiPreCon == 4) && ! have_frePro) ? gai11.y : ((buiPreCon == 3 || buiPreCon == 4) && freSta == 1 && have_frePro) ? gai3.y : ((buiPreCon == 3 || buiPreCon == 4) && !(freSta == 1 )&& have_frePro) ? retFan.y : undefined, ySupFan: (! have_frePro) ? gai10.y : (freSta == 1 && have_frePro) ? gai2.y : (!(freSta == 1 )&& have_frePro) ? supFan.y : undefined };
   }
 }

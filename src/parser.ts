@@ -88,6 +88,17 @@ function resolveImport(currentFilePath: string, importPath: string) {
     dir = path.dirname(dir);
   }
 
+  const roots = [
+    path.join(process.cwd(), "cxf-mj3", "modelica-buildings"),
+    path.join(process.cwd(), "cxf", "modelica-buildings"),
+  ];
+  for (const root of roots) {
+    const candidate = path.join(root, importPath);
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+
   return null;
 }
 
