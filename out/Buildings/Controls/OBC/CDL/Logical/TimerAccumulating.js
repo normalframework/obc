@@ -1,31 +1,24 @@
-/**
- * TimerAccumulating block that accumulates elapsed time while the input is true and can be reset.
- * It resets the timer when the reset signal becomes true, accumulates time during u, and holds its value when u is false.
- * 
- * @param {Object} params - The parameters object.
- * @param {number} params.t - Threshold time for comparison (s).
- * 
- * @returns {Object} - The output object.
- * @returns {number} output.y - Elapsed or accumulated time (s).
- * @returns {boolean} output.passed - True if accumulated time ≥ t.
- */
 const Initial = require("../../../../../Initial");
+const TimeManager = require("../../../../../TimeManager");
 
 function timerAccumulating({ t = 0 } = {}) {
   const isInitial = Initial();
-  let entryTime;
+  let entryTime = TimeManager.time;
   let yAcc = 0;
-  let passed;
+  let passed = t <= 0;
   let prev_u = false;
   let prev_reset = false;
+  let y;
 
   return ({ u = false, reset = false } = {}) => {
     const now = TimeManager.time;
+    u = !!u;
+    reset = !!reset;
 
     if (isInitial()) {
       entryTime = now;
-      passed = t <= 0;
       yAcc = 0;
+      passed = t <= 0;
     } else if (reset && !prev_reset) {
       entryTime = now;
       passed = t <= 0;
@@ -37,11 +30,11 @@ function timerAccumulating({ t = 0 } = {}) {
       passed = true;
     } else if (!u && prev_u) {
       yAcc = yAcc + (now - entryTime);
-      // passed remains as before
+    } else if (!u) {
+      passed = passed;
     }
 
-    const y = u ? (yAcc + (now - entryTime)) : yAcc;
-
+    y = u ? yAcc + (now - entryTime) : yAcc;
     prev_u = u;
     prev_reset = reset;
     return { y, passed };

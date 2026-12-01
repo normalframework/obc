@@ -1,23 +1,29 @@
-/**
- * Latch block that maintains a true signal until cleared.
- * 
- * @param {Object} input - The input object.
- * @param {boolean} input.u - Latch input signal.
- * @param {boolean} input.clr - Clear input signal.
- * 
- * @returns {Object} - The output object.
- * @returns {boolean} output.y - Output signal.
- */
- function trueHold() {
-  let y = false;
+const trueDelay = require("./TrueDelay");
+const Initial = require("../../../../../Initial");
 
-  return ({ u = false, clr = false }) => {
-    if (clr) {
-      y = false;
-    } else if (u) {
-      y = true;
+/** Hold the output true for at least `duration` after each rising edge of `u`. */
+function trueHold({ duration = 0 } = {}) {
+  const onDelay = trueDelay({ delayTime: duration });
+  const isInitial = Initial();
+  let outputTrue = false;
+
+  return ({ u = false } = {}) => {
+    u = !!u;
+    if (isInitial()) {
+      outputTrue = u;
+      onDelay({ u: false });
+      return { y: outputTrue };
     }
-    return { y };
+    if (!outputTrue && u) {
+      outputTrue = true;
+    }
+    if (outputTrue && onDelay({ u: true }).y) {
+      outputTrue = false;
+      onDelay({ u: false });
+    } else if (!outputTrue) {
+      onDelay({ u: false });
+    }
+    return { y: outputTrue };
   };
 }
 

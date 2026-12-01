@@ -1,34 +1,22 @@
 const TimeManager = require("../../../../../../TimeManager");
 
 /**
- * Pulse block that generates a pulse signal of type Integer.
- * 
- * @param {Object} params - The parameters object.
- * @param {number} params.amplitude - Amplitude of pulse.
- * @param {number} params.width - Width of pulse in fraction of period.
- * @param {number} params.period - Time for one period.
- * @param {number} params.shift - Shift time for output.
- * @param {number} params.offset - Offset of output signals.
- * 
- * @returns {Function} - A function that generates a pulse signal.
+ * Integer pulse source (same phase semantics as the Real pulse).
  */
-
- function Pulse({ amplitude = 1, width = 0.5, period = 1, shift = 0, offset = 0 }) {
-  const t0 = Math.round((TimeManager.time / period) * period) + (shift % period);
-  const t1 = t0 + width * period;
+function pulse({ amplitude = 1, width = 0.5, period = 1, shift = 0, offset = 0 } = {}) {
+  if (width <= 0 || width > 1) {
+    throw new Error("width must be between Constants.small and 1");
+  }
+  if (period <= 0) {
+    throw new Error("period must be greater than Constants.small");
+  }
 
   return () => {
-    const currentTime = TimeManager.time;
-    let y;
-
-    if (t0 < t1) {
-      y = currentTime >= t0 && currentTime < t1 ? offset + amplitude : offset;
-    } else {
-      y = !(currentTime >= t1 && currentTime < t0) ? offset + amplitude : offset;
-    }
-
+    const phase = ((TimeManager.time - shift) % period + period) % period;
+    const on = phase < width * period;
+    const y = (on ? amplitude : 0) + offset;
     return { y };
   };
 }
 
-module.exports = Pulse;
+module.exports = pulse;

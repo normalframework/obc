@@ -21,22 +21,24 @@ function ramp({
 } = {}) {
   let y_internal;
   let firstCall = true;
+  let prev_active = false;
   const eps = Number.EPSILON;
 
   return ({ u = 0, active = false } = {}) => {
     u = u ?? 0;
+    active = !!active;
     const dt = Math.max(TimeManager.dt, eps);
 
     if (firstCall) {
-      // initialize internal state to input
       y_internal = u;
       firstCall = false;
     }
 
-    if (active) {
-      // reset internal state when active
+  // when active then reinit(y_internal, u);
+    if (active && !prev_active) {
       y_internal = u;
     }
+    prev_active = active;
 
     // approximate derivative between input and internal state
     const thr = (u - y_internal) / Td;

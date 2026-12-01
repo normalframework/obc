@@ -29,8 +29,8 @@ module.exports = (
     const ramp3 = ramp3Fn({});
     const ramp4 = ramp4Fn({});
     const ramp5 = ramp5Fn({});
-    const sorAsc = sorAscFn({});
-    const sorDes = sorDesFn({});
+    const sorAsc = sorAscFn({ u: [ramp1.y, ramp2.y, ramp3.y, ramp4.y, ramp5.y] });
+    const sorDes = sorDesFn({ u: [ramp1.y, ramp2.y, ramp3.y, ramp4.y, ramp5.y] });
 
     return { ramp1: ramp1, ramp2: ramp2, ramp3: ramp3, ramp4: ramp4, ramp5: ramp5, sorAsc: sorAsc, sorDes: sorDes };
   }
