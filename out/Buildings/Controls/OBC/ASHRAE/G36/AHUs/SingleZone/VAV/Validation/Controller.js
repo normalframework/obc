@@ -92,7 +92,7 @@ module.exports = (
     const heaCoi = heaCoiFn({});
     const outDam = outDamFn({});
     const warUpTim = warUpTimFn({});
-    const conVAV = conVAVFn({ cooDowTim: cooDowTim.y, cooSetAdj: swi2.y, heaSetAdj: swi1.y, TAirMix: mixTem.y, TAirSup: TSup.y, TOccCooSet: TCooSetOcc.y, TOccHeaSet: THeaSetOcc.y, TOut: TOut.y, TUnoCooSet: TCooSetUno.y, TUnoHeaSet: THeaSetUno.y, TZon: TZon.y, u1OccSen: occSta.y, u1SofSwiRes: not1.y, u1Win: not2.y, uCooCoi_actual: cooCoi.y, uHeaDemLimLev: demLimLev.y, uHeaCoi_actual: heaCoi.y, uOutDam: outDam.y, warUpTim: warUpTim.y, uSupFan_actual: conVAVLast.ySupFan });
+    const conVAV = conVAVFn({ cooDowTim: cooDowTim.y, cooSetAdj: swi2.y, heaSetAdj: swi1.y, TAirMix: mixTem.y, TAirSup: TSup.y, TOccCooSet: TCooSetOcc.y, TOccHeaSet: THeaSetOcc.y, TOut: TOut.y, TUnoCooSet: TCooSetUno.y, TUnoHeaSet: THeaSetUno.y, TZon: TZon.y, u1OccSen: occSta.y, u1SofSwiRes: not1.y, u1Win: not2.y, uCooCoi_actual: cooCoi.y, uCooDemLimLev: demLimLev.y, uHeaCoi_actual: heaCoi.y, uHeaDemLimLev: demLimLev.y, uOutDam: outDam.y, warUpTim: warUpTim.y, uSupFan_actual: conVAVLast.ySupFan });
     conVAVLast = conVAV;
 
     return { cooDowTim: cooDowTim, zerAdj: zerAdj, winSta: winSta, not2: not2, cooSetAdj: cooSetAdj, swi2: swi2, heaSetAdj: heaSetAdj, swi1: swi1, mixTem: mixTem, TSup: TSup, TCooSetOcc: TCooSetOcc, THeaSetOcc: THeaSetOcc, TOut: TOut, TCooSetUno: TCooSetUno, THeaSetUno: THeaSetUno, TZon: TZon, occSta: occSta, freRes: freRes, not1: not1, cooCoi: cooCoi, demLimLev: demLimLev, heaCoi: heaCoi, outDam: outDam, warUpTim: warUpTim, conVAV: conVAV };

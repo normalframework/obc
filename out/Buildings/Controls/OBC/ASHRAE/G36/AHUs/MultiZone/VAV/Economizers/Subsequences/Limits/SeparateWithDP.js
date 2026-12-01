@@ -110,12 +110,12 @@ module.exports = (
     { u1SupFan, uOutDam, uOpeMod, dpMinOutDam, uCO2Loo_max, uSupFan, VOutMinSet_flow_normalized, effAbsOutAir_normalized, effDesOutAir_normalized }
   ) => {
     const minDesDp = minDesDpFn({});
-    const pro = proFn({ u2: VOutMinSet_flow_normalized });
+    const pro = proFn({ u1: VOutMinSet_flow_normalized, u2: VOutMinSet_flow_normalized });
     const minDp = minDpFn({ u1: minDesDp.y, u2: pro.y });
     const minAbsDp = minAbsDpFn({});
-    const pro1 = pro1Fn({ u2: effAbsOutAir_normalized });
+    const pro1 = pro1Fn({ u1: effAbsOutAir_normalized, u2: effAbsOutAir_normalized });
     const actAbsMinDp = actAbsMinDpFn({ u1: minAbsDp.y, u2: pro1.y });
-    const pro2 = pro2Fn({ u2: effDesOutAir_normalized });
+    const pro2 = pro2Fn({ u1: effDesOutAir_normalized, u2: effDesOutAir_normalized });
     const actDesMinDp = actDesMinDpFn({ u1: pro2.y, u2: minDesDp.y });
     const one2 = one2Fn({});
     const hal = halFn({});

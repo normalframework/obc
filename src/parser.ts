@@ -138,6 +138,20 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
   );
 
   const connectionTypes = new Map<string, "input" | "output" | "parameter">();
+  // Ports of each contained block, for connections to a vector element ("b.u[2]") the block has no instance node for.
+  const blockPorts = new Map<string, { inputs: string[]; outputs: string[] }>();
+  const resolveElementLink = (linkId: string) => {
+    if (connectionTypes.has(linkId)) return;
+    const m = /^(.*)\.([A-Za-z_]\w*)\[[^\]]*\]$/.exec(linkId);
+    const ports = m && blockPorts.get(m[1]);
+    if (!m || !ports) return;
+    const kind = ports.inputs.includes(m[2]) ? "input" : ports.outputs.includes(m[2]) ? "output" : undefined;
+    if (!kind) return;
+    if (!graph.hasNode(linkId)) graph.setNode(linkId, { id: linkId });
+    connectionTypes.set(linkId, kind);
+    if (kind === "input") graph.setEdge(linkId, m[1], { label: "input" });
+    else graph.setEdge(m[1], linkId, { label: "output" });
+  };
 
   if (!mainNode) {
     throw new Error("No main node found");
@@ -192,6 +206,7 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
     const inputs = parseLinkIds(nodeBlock["S231P:hasInput"]);
     const outputs = parseLinkIds(nodeBlock["S231P:hasOutput"]);
     const parameters = parseLinkIds(nodeBlock["S231P:hasParameter"]);
+    blockPorts.set(linkId, { inputs, outputs });
 
     parseLinks(node["S231P:hasInstance"], (instanceId) => {
       const instanceNode = nodes.find((item) => item["@id"] === instanceId);
@@ -258,7 +273,9 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
     if (!id) {
       return;
     }
+    resolveElementLink(id);
     parseLinks(item["S231P:isConnectedTo"], (linkId) => {
+      resolveElementLink(linkId);
       switch (connectionTypes.get(linkId)) {
         case "input":
           graph.setEdge(id, linkId, {
@@ -302,7 +319,8 @@ function buildEdge(
   const parameter = from.parameter.replace(/\[([^\]]+)\]$/, (_, i) => `[${/^\d+$/.test(i) ? Number(i) - 1 : `(${i}) - 1`}]`);
   let fromLabel = `${from.name}.${parameter}`;
   if (from.name === EXECUTION_START_NODE) {
-    fromLabel = from.parameter;
+    // An element of a vector input of the block itself ("u[1]"): 0-based like any other subscript.
+    fromLabel = parameter;
   }
   let toLabel = to.parameter;
   return {
@@ -388,7 +406,7 @@ function tryParseArray(input: string): [boolean, any[]] {
   }
 }
 
-function buildParameterExpression(
+export function buildParameterExpression(
   value: string | undefined | number | any[],
   tokens: string[]
 ) {
@@ -431,7 +449,10 @@ function buildParameterExpression(
     return value;
   }
 
-  return `"${value}"`;
+  // A string parameter (Assert message, ...) as a valid JS string literal. A value that is already a Modelica string
+  // literal ("..." with \" escapes) is unquoted first.
+  const literal = /^"((?:[^"\\]|\\.)*)"$/s.exec(value.trim());
+  return JSON.stringify(literal ? literal[1].replace(/\\(.)/g, "$1") : value);
 }
 
 function buildParameters(
@@ -490,7 +511,8 @@ export function buildExecutionGraph(graph: Graph) {
               id: block,
             }
           ),
-          connectionId
+          // One edge per (source, input) pair: a source wired to two inputs of one block keeps both.
+          `${connectionId}->${id}`
         );
       } else if (outputs.includes(connectionNode)) {
         console.log(
@@ -517,7 +539,8 @@ export function buildExecutionGraph(graph: Graph) {
             },
             graph.node(connectionBlock)?.condition
           ),
-          connectionId
+          // One edge per (source, input) pair: a source wired to two inputs of one block keeps both.
+          `${connectionId}->${id}`
         );
       }
     }
@@ -656,9 +679,21 @@ export function readGraphFile(filePath: string) {
  * modelica-json 3.x writes CXF with the "S231" prefix (http://data.ashrae.org/S231#) and compact "ex:" ids; the
  * parser expects the older "S231P" prefix and full IRIs. Rewrite the newer form to the older one so both translate.
  */
+function decodeBrackets(v: any): any {
+  if (Array.isArray(v)) return v.map(decodeBrackets);
+  if (v && typeof v === "object") {
+    const out: Record<string, any> = {};
+    for (const [k, x] of Object.entries(v)) out[k] = k === "@context" ? x : decodeBrackets(x);
+    return out;
+  }
+  return typeof v === "string" && v.includes("%5B") ? v.replace(/%5B/g, "[").replace(/%5D/g, "]") : v;
+}
+
 export function normalizeCxf(json: any): any {
   const ctx = json && json["@context"];
-  if (!ctx || typeof ctx !== "object" || !("S231" in ctx)) return json;
+  // Both CXF forms percent-encode the brackets of vector element ids ("b.u%5B1%5D"); decode them so a connection to
+  // one element of a vector port ("b.u[1]") is parsed as that port.
+  if (!ctx || typeof ctx !== "object" || !("S231" in ctx)) return decodeBrackets(json);
   const ex = typeof ctx.ex === "string" ? ctx.ex : "http://example.org#";
   const iri = (s: string) => (s.includes("%5B") ? s.replace(/%5B/g, "[").replace(/%5D/g, "]") : s);
   const str = (s: string) =>

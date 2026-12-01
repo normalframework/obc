@@ -36,6 +36,8 @@ export type TranslationOptions = {
   visualize: boolean | string;
   rebuildModelica?: boolean;
   validation?: boolean;
+  /** Translate CDL validation models from CXF instead of using the hand-written copies in standard/. */
+  translateValidation?: boolean;
 };
 
 function toPosix(p: string) {
@@ -66,7 +68,27 @@ export function generateJsObject(
   if (values.length === 0) {
     return "{}";
   }
-  return `{ ${values.map(([key, value]) => `${key}: ${value}`).join(sep)} }`;
+  return `{ ${groupVectorElements(values).map(([key, value]) => `${key}: ${value}`).join(sep)} }`;
+}
+
+/**
+ * Connections to single elements of a vector port ("u[1]: a.y", "u[2]: b.y", Modelica 1-based) become one array
+ * ("u: [a.y, b.y]"). An element nothing connects to is left undefined.
+ */
+export function groupVectorElements(values: [string, string | undefined][]): [string, string | undefined][] {
+  const groups = new Map<string, (string | undefined)[]>();
+  const out: [string, string | undefined][] = [];
+  for (const [key, value] of values) {
+    const m = /^([A-Za-z_]\w*)\[(\d+)\]$/.exec(key);
+    if (!m) { out.push([key, value]); continue; }
+    let g = groups.get(m[1]);
+    if (!g) { g = []; groups.set(m[1], g); out.push([m[1], undefined]); }
+    g[Number(m[2]) - 1] = value;
+  }
+  return out.map(([key, value]) => {
+    const g = groups.get(key);
+    return g && value === undefined ? [key, `[${Array.from(g, (v) => v ?? "undefined").join(", ")}]`] : [key, value];
+  });
 }
 
 /** A Modelica boolean condition as JavaScript. */
@@ -94,7 +116,15 @@ export function mergeConditionalSources(edges: ExecutionEdge[], name: (e: Execut
   return [...groups.entries()].map(([key, list]): [string, string] => {
     if (list.length === 1) return [key, name(list[0])[1]];
     const conditional = list.filter((e) => e.condition);
-    const fallback = list.find((e) => !e.condition);
+    const fallbacks = list.filter((e) => !e.condition);
+    const fallback = fallbacks[0];
+    if (fallbacks.length > 1) {
+      console.log(
+        clc.yellow("[WARNING]"),
+        `Several sources without a condition for ${key}, using ${name(fallback)[1]}:`,
+        fallbacks.map((e) => name(e)[1]).join(", ")
+      );
+    }
     let expr = fallback ? name(fallback)[1] : "undefined";
     for (const e of [...conditional].reverse()) expr = `(${conditionJs(e.condition!)}) ? ${name(e)[1]} : ${expr}`;
     return [key, expr];
@@ -270,14 +300,15 @@ export function translateGraph(
   // current input (UnitDelay, Pre). Edges leaving such a block inside a loop are read from the block's held output
   // (`Fn.peek()`) at the start of the step, and the block itself is still called later in the step with its input.
   // Any loop left without such a block is broken with a one-step delay instead of dropping the connection.
-  const heldInputs = new Map<string, [string, string][]>();
+  // Held and delayed reads keep their edge (and its condition) so they merge with conditional alternatives.
+  const heldInputs = new Map<string, ExecutionEdge[]>();
   const heldBlocks = new Set<string>();
-  const delayedInputs = new Map<string, [string, string][]>();
+  const delayedInputs = new Map<string, ExecutionEdge[]>();
   const delayedBlocks = new Set<string>();
   const addInput = (
-    map: Map<string, [string, string][]>,
+    map: Map<string, ExecutionEdge[]>,
     node: string,
-    entry: [string, string]
+    entry: ExecutionEdge
   ) => {
     if (!map.has(node)) {
       map.set(node, []);
@@ -301,10 +332,7 @@ export function translateGraph(
           return;
         }
         const edge = graph.edge(e) as ExecutionEdge;
-        addInput(heldInputs, e.w, [
-          edge.to.name,
-          `${source.name}Held.${portOf(edge)}`,
-        ]);
+        addInput(heldInputs, e.w, { ...edge, from: { ...edge.from, name: `${source.name}Held.${portOf(edge)}` } });
         heldBlocks.add(e.v);
         graph.removeEdge(e);
       });
@@ -325,10 +353,7 @@ export function translateGraph(
       const edge = graph.edge(e2) as ExecutionEdge;
       const source = graph.node(e2.v) as ExecutionNode;
       if (edge && source) {
-        addInput(delayedInputs, e2.w, [
-          edge.to.name,
-          `${source.name}Last.${portOf(edge)}`,
-        ]);
+        addInput(delayedInputs, e2.w, { ...edge, from: { ...edge.from, name: `${source.name}Last.${portOf(edge)}` } });
         delayedBlocks.add(e2.v);
       }
       graph.removeEdge(e2);
@@ -382,11 +407,13 @@ export function translateGraph(
 
     const inputsObject = generateJsObject([
       ...mergeConditionalSources(
-        inputs.filter((e) => processed.has(e.from.block.id)),
+        [
+          ...inputs.filter((e) => processed.has(e.from.block.id)),
+          ...(heldInputs.get(node) ?? []),
+          ...(delayedInputs.get(node) ?? []),
+        ],
         (input) => [input.to.name, input.from.name]
       ),
-      ...(heldInputs.get(node) ?? []),
-      ...(delayedInputs.get(node) ?? []),
     ]);
     const skippedInputs = inputs.filter((e) => !processed.has(e.from.block.id));
     if (skippedInputs.length > 0) {
@@ -624,6 +651,9 @@ export function translateDirectory(
   const standardFiles: string[] = [];
 
   for (const filePath of walkDirectoryRecursive(standard)) {
+    if (options.translateValidation && toPosix(filePath).includes("/Validation/")) {
+      continue;
+    }
     const copyPath = path.join(output, path.relative(standard, filePath));
     fs.mkdirSync(path.dirname(copyPath), { recursive: true });
     fs.copyFileSync(filePath, copyPath);

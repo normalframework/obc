@@ -68,14 +68,14 @@ module.exports = (
   ) => {
     const ecoHigLim = ecoHigLimFn({ hRet: hAirRet, TRet: TAirRet });
     const damLim = damLimFn({ u1SupFan: u1SupFan, uOpeMod: uOpeMod, VOut_flow_normalized: VOut_flow_normalized, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
-    const enaDis = enaDisFn({ hOut: hAirOut, hOutCut: ecoHigLim.hCut, TOut: TOut, TOutCut: ecoHigLim.TCut, u1SupFan: u1SupFan, uFreProSta: uFreProSta, uOutDam_max: damLim.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: damLim.yRetDam_max, uRetDam_min: damLim.yRetDam_min, uRetDamPhy_max: damLim.yRetDamPhy_max, uOutDam_max: sepAFMSLast.yOutDam_max, uOutDam_min: sepAFMSLast.yOutDam_min, uRetDam_max: sepAFMSLast.yRetDam_max, uRetDam_min: sepAFMSLast.yRetDam_min, uRetDamPhy_max: sepAFMSLast.yRetDamPhy_max, uOutDam_max: sepDpLast.yOutDam_max, uOutDam_min: sepDpLast.yOutDam_min, uRetDam_max: sepDpLast.yRetDam_max, uRetDam_min: sepDpLast.yRetDam_min, uRetDamPhy_max: sepDpLast.yRetDamPhy_max });
-    const modRel = modRelFn({ uOutDam_max: enaDis.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup, uOutDam_min: sepAFMSLast.yOutDam_min, uOutDam_min: sepDpLast.yOutDam_min });
+    const enaDis = enaDisFn({ hOut: hAirOut, hOutCut: ecoHigLim.hCut, TOut: TOut, TOutCut: ecoHigLim.TCut, u1SupFan: u1SupFan, uFreProSta: uFreProSta, uOutDam_max: damLim.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: damLim.yRetDam_max, uRetDam_min: damLim.yRetDam_min, uRetDamPhy_max: damLim.yRetDamPhy_max });
+    const modRel = modRelFn({ uOutDam_max: enaDis.yOutDam_max, uOutDam_min: damLim.yOutDam_min, uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup });
     const modRet = modRetFn({ uRetDam_max: enaDis.yRetDam_max, uRetDam_min: enaDis.yRetDam_min, uTSup: uTSup });
     const sepDp = sepDpFn({ dpMinOutDam: dpMinOutDam, effAbsOutAir_normalized: effAbsOutAir_normalized, effDesOutAir_normalized: effDesOutAir_normalized, u1SupFan: u1SupFan, uCO2Loo_max: uCO2Loo_max, uOpeMod: uOpeMod, uOutDam: modRel.yOutDam, uSupFan: uSupFan, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
     const sepAFMS = sepAFMSFn({ u1SupFan: u1SupFan, uOpeMod: uOpeMod, uOutDam: modRel.yOutDam, uSupFan: uSupFan, VOut_flow_normalized: VOut_flow_normalized, VOutMinSet_flow_normalized: VOutMinSet_flow_normalized });
     sepAFMSLast = sepAFMS;
     sepDpLast = sepDp;
 
-    return { yEnaMinOut: sepDp.y1MinOutDam, yMinOutDam: sepAFMS.yMinOutDam, yOutDam: modRel.yOutDam, yOutDam_min: damLim.yOutDam_min, yRelDam: modRet.yRelDam, yRetDam: modRel.yRetDam };
+    return { y1MinOutDam: sepDp.y1MinOutDam, yEnaMinOut: damLim.yEnaMinOut, yMinOutDam: sepAFMS.yMinOutDam, yOutDam: modRel.yOutDam, yOutDam_min: damLim.yOutDam_min, yRelDam: modRet.yRelDam, yRetDam: modRel.yRetDam };
   }
 }

@@ -249,16 +249,16 @@ module.exports = (
     const lat2 = lat2Fn({ clr: endStaTwo.y, u: holSta2.y });
     const minOutDam3 = minOutDam3Fn({ u1: con5.y, u2: lat2.y, u3: u1MinOutDam });
     const minOutDam1 = minOutDam1Fn({ u1: con5.y, u2: lat1.y, u3: minOutDam3.y });
-    const or5 = or5Fn({ u2: u1MinOutDam });
+    const or5 = or5Fn({ u1: u1MinOutDam, u2: u1MinOutDam });
     const norSta2 = norSta2Fn({ u: lat1.y });
     const and3 = and3Fn({ u1: u1RelFan, u2: norSta2.y });
-    const or1 = or1Fn({ u2: u1RelFan });
+    const or1 = or1Fn({ u1: u1RelFan, u2: u1RelFan });
     const norSta3 = norSta3Fn({ u: lat1.y });
     const and1 = and1Fn({ u1: u1RetFan, u2: norSta3.y });
-    const or4 = or4Fn({ u2: u1RetFan });
+    const or4 = or4Fn({ u1: u1RetFan, u2: u1RetFan });
     const norSta1 = norSta1Fn({ u: lat1.y });
     const and2 = and2Fn({ u1: u1SupFan, u2: norSta1.y });
-    const or6 = or6Fn({ u2: u1SupFan });
+    const or6 = or6Fn({ u1: u1SupFan, u2: u1SupFan });
     const conInt4 = conInt4Fn({});
     const conInt1 = conInt1Fn({});
     const conInt5 = conInt5Fn({});
@@ -326,6 +326,6 @@ module.exports = (
     const not1 = not1Fn({ u: lat1.y });
     const shuDowWar = shuDowWarFn({ u: not1.y });
 
-    return { y1EneCHWPum: lat1.y, y1MinOutDam: minOutDam1.y, y1RelFan: and3.y, y1RetFan: and1.y, y1SupFan: and2.y, yAla: intSwi3.y, yCooCoi: cooCoiVal.y, yFreProSta: conInt9.y, yHeaCoi: gai.y, yHotWatPlaReq: conInt10.y, yMinOutDam: gai10.y, yOutDam: gai5.y, yRelFan: gai13.y, yRetDam: gai4.y, yRetFan: gai12.y, ySupFan: gai11.y };
+    return { y1EneCHWPum: lat1.y, y1MinOutDam: minOutDam1.y, y1RelDam: and3.y, y1RelFan: and3.y, y1RetFan: and1.y, y1SupFan: and2.y, yAla: intSwi3.y, yCooCoi: cooCoiVal.y, yFreProSta: conInt9.y, yHeaCoi: gai.y, yHotWatPlaReq: conInt10.y, yMinOutDam: gai10.y, yOutDam: gai5.y, yRelFan: gai13.y, yRetDam: gai4.y, yRetFan: gai12.y, ySupFan: gai11.y };
   }
 }

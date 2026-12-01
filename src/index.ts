@@ -71,6 +71,7 @@ program
   .option("-v, --visualize", "Visualize the execution graph")
   .option("--rebuild-modelica", "Rebuild modelica files")
   .option("--validation", "Generate validation files")
+  .option("--translate-validation", "Translate CDL validation models instead of copying standard/ ones")
   .option("-g, --graph <graph>", "Visualize graph file path")
   .description("Translate modelica files")
   .action(
@@ -81,6 +82,7 @@ program
       graph,
       rebuildModelica,
       validation,
+      translateValidation,
     }) => {
       output = output ?? process.cwd();
       await translate(input, output, {
@@ -89,6 +91,7 @@ program
             visualize: graph ?? visualize,
             rebuildModelica,
             validation,
+            translateValidation,
           }),
         file: (input, output) =>
           translateFile(input, output, {
