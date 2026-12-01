@@ -135,9 +135,9 @@ test("LBNL reference: G36 multiple-zone AHU duct static pressure set point (trim
   };
   const model = require(path.join(OUT, G36, "AHUs/MultiZone/VAV/SetPoints/Validation/SupplyFan.js"))();
   const ref = parseReference(path.join(__dirname, "reference", "AHUs_MultiZone_VAV_SetPoints_Validation_SupplyFan.txt"));
-  // conSupFan1 sets have_perZonRehBox = true, which switches a conditional component; obc does not translate
-  // conditional components yet, so only the two instances with the default are compared.
-  const checks = [[0, "conSupFan.staPreSetRes.y"], [2, "conSupFan2.staPreSetRes.y"]];
+  // conSupFan1 sets have_perZonRehBox = true, which switches or1.u2 from the constant false (con) to the setback or
+  // warmup mode (or2): both conditional components, picked at run time from the modelica-json 3.x CXF.
+  const checks = [[0, "conSupFan.staPreSetRes.y"], [1, "conSupFan1.staPreSetRes.y"], [2, "conSupFan2.staPreSetRes.y"]];
   const [t0, t1] = ref.time;
   const n = ref[checks[0][1]].length;
   let g = 0;
