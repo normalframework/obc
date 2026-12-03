@@ -84,7 +84,8 @@ function pidWithReset({
       const awErr = lastPID - lastLimitedPID;
       const awGain = 1 / (k * Ni);
       const awCorr = awGain * awErr;
-      I = iBlock({ u: err - awCorr, y_reset_in: y_reset, trigger }).y;     
+      const yResetI = y_reset - pTerm - dTerm;
+      I = iBlock({ u: err - awCorr, y_reset_in: yResetI, trigger }).y;
     }
 
     // 5. sum P+I+D

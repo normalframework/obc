@@ -337,3 +337,13 @@ Once everything is connected:
 - Time series data can be reviewed in the Normal UI for validation and analysis
 
 ---
+
+## Tests
+
+```bash
+pnpm install
+npm test
+```
+
+The tests run translated models in `out/` with Node's test runner and compare them with LBNL Modelica Buildings
+reference results in `test/reference/`.

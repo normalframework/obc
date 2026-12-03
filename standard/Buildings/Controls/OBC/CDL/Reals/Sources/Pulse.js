@@ -21,7 +21,7 @@ const TimeManager = require("../../../../../../TimeManager");
   }
 
   return () => {
-    const currentTime = (TimeManager.time + shift) % period;
+    const currentTime = ((TimeManager.time - shift) % period + period) % period;
     const pulseValue = currentTime < width * period ? amplitude : 0;
     const y = pulseValue + offset;
 
