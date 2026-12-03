@@ -87,7 +87,7 @@ const CASES = [
     name: "CalendarTimeMonths",
     model: `${OBC}/CDL/Reals/Sources/Validation/CalendarTimeMonths`,
     reference: "CDL_Reals_Sources_Validation_CalendarTimeMonths.txt",
-    signals: ["calTim.month", "calTim.day"],
+    signals: ["calTim.year", "calTim.month", "calTim.day"],
     dt: 1728,
   },
   {
@@ -158,3 +158,38 @@ for (const c of CASES) {
     assertAllMatch(report, c.slack ?? 0);
   });
 }
+
+test("CalendarTime resolves reference dates, leap days, and negative start times", () => {
+  const TimeManager = require("../out/TimeManager");
+  const calendarTime = require("../out/Buildings/Controls/OBC/CDL/Reals/Sources/CalendarTime");
+  const at = (zerTim, time, offset = 0) => {
+    TimeManager.reset();
+    return calendarTime({ zerTim, offset })({ time });
+  };
+
+  assert.deepEqual(at(10, 29 * 86400), {
+    year: 2017, month: 1, day: 30, hour: 0, minute: 0, weekDay: 1,
+  });
+  assert.deepEqual(at(10, 31 * 86400), {
+    year: 2017, month: 2, day: 1, hour: 0, minute: 0, weekDay: 3,
+  });
+  assert.deepEqual(at(13, 59 * 86400), {
+    year: 2020, month: 2, day: 29, hour: 0, minute: 0, weekDay: 6,
+  });
+  assert.deepEqual(at(13, 60 * 86400), {
+    year: 2020, month: 3, day: 1, hour: 0, minute: 0, weekDay: 7,
+  });
+  assert.deepEqual(at(10, -86400), {
+    year: 2016, month: 12, day: 31, hour: 0, minute: 0, weekDay: 6,
+  });
+  assert.deepEqual(at(10, 0, 3600), {
+    year: 2017, month: 1, day: 1, hour: 1, minute: 0, weekDay: 7,
+  });
+});
+
+test("CalendarTime rejects unsupported origins and non-finite time", () => {
+  const calendarTime = require("../out/Buildings/Controls/OBC/CDL/Reals/Sources/CalendarTime");
+  assert.throws(() => calendarTime({ zerTim: 44 }), /Unsupported ZeroTime/);
+  assert.throws(() => calendarTime({ zerTim: 2, yearRef: 2032 }), /yearRef/);
+  assert.throws(() => calendarTime({ zerTim: 10 })({ time: Number.NaN }), /finite/);
+});
