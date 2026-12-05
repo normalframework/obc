@@ -5,6 +5,7 @@
   ],
   "outputs": [
     "VActCooMax_flow",
+    "VActHeaMax_flow",
     "VActMin_flow"
   ]
 }

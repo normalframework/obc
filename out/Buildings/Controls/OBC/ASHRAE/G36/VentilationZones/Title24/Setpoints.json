@@ -5,6 +5,7 @@
     "uZonSta",
     "uOpeMod",
     "ppmCO2",
+    "u1Occ",
     "u1Win"
   ],
   "outputs": [
@@ -12,6 +13,7 @@
     "VOccZonMin_flow",
     "VZonAbsMin_flow",
     "VZonDesMin_flow",
+    "yCO2",
     "yCO2"
   ]
 }

@@ -2,7 +2,7 @@ import { Graph } from "@dagrejs/graphlib";
 import clc from "cli-color";
 import fs from "fs";
 import path from "path";
-import { connections, dependencies } from "./graph";
+import { allConnections, connections, dependencies } from "./graph";
 import {
   ExecutionEdge,
   ExecutionEdgeBlock,
@@ -85,7 +85,23 @@ function resolveImport(currentFilePath: string, importPath: string) {
     if (fs.existsSync(path.join(dir, importPath))) {
       return path.join(dir, importPath);
     }
-    dir = path.dirname(dir);
+    // path.dirname('.') === '.' and path.dirname('/') === '/': a relative path
+    // or a file outside cwd never reaches cwd, so stop at the top instead of
+    // spinning forever.
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+
+  const roots = [
+    path.join(process.cwd(), "cxf-mj3", "modelica-buildings"),
+    path.join(process.cwd(), "cxf", "modelica-buildings"),
+  ];
+  for (const root of roots) {
+    const candidate = path.join(root, importPath);
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
   }
 
   return null;
@@ -111,7 +127,23 @@ function parseNode(graph: Graph, node: Node) {
     id: node["@id"],
     value: parseInlineValue(value),
     type: node["@type"] ?? "",
+    // Modelica conditional component ("Block b if expr"); the translator picks between alternative sources with it.
+    condition: (node as any)["S231P:conditionalExpression"],
+    // Vector of component instances ("Block b[n]"); the translator calls one instance per element.
+    arraySize: vectorSize(node),
   });
+}
+
+function vectorSize(node: Node): string | undefined {
+  const n = node as any;
+  if (!n["S231P:isArray"] || !n["@type"] || String(n["@type"]).startsWith("S231P:")) {
+    return undefined;
+  }
+  const dims = Number(n["S231P:numberDimensions"] ?? 1);
+  if (dims !== 1) {
+    throw new Error(`${n["@id"]}: ${dims}-dimensional component arrays are not supported`);
+  }
+  return String(n["S231P:sizeOfDimensions"] ?? "").replace(/^\s*\(\s*|\s*\)\s*$/g, "");
 }
 
 export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
@@ -122,6 +154,20 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
   );
 
   const connectionTypes = new Map<string, "input" | "output" | "parameter">();
+  // Ports of each contained block, for connections to a vector element ("b.u[2]") the block has no instance node for.
+  const blockPorts = new Map<string, { inputs: string[]; outputs: string[] }>();
+  const resolveElementLink = (linkId: string) => {
+    if (connectionTypes.has(linkId)) return;
+    const m = /^(.*)\.([A-Za-z_]\w*)\[[^\]]*\]$/.exec(linkId);
+    const ports = m && blockPorts.get(m[1]);
+    if (!m || !ports) return;
+    const kind = ports.inputs.includes(m[2]) ? "input" : ports.outputs.includes(m[2]) ? "output" : undefined;
+    if (!kind) return;
+    if (!graph.hasNode(linkId)) graph.setNode(linkId, { id: linkId });
+    connectionTypes.set(linkId, kind);
+    if (kind === "input") graph.setEdge(linkId, m[1], { label: "input" });
+    else graph.setEdge(m[1], linkId, { label: "output" });
+  };
 
   if (!mainNode) {
     throw new Error("No main node found");
@@ -129,9 +175,18 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
 
   const id = mainNode["@id"];
 
+  // Modelica "constant" declarations of this block (S231P:Constant); parameters and blocks can reference them.
+  const constants = nodes
+    .filter((n) => n["@type"] === "S231P:Constant" && String(n["@id"] ?? "").startsWith(id + "."))
+    .map((n) => {
+      let value: any = n["S231P:value"];
+      if (value && typeof value === "object") value = value["@value"];
+      return { id: n["@id"], name: parseIdentifier(n["@id"]), value };
+    });
   graph.setNode(id, {
     id: id,
     type: mainNode["@type"],
+    constants,
   });
 
   parseNodesLinks(nodes, mainNode["S231P:containsBlock"], (linkId, node) => {
@@ -167,6 +222,7 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
     const inputs = parseLinkIds(nodeBlock["S231P:hasInput"]);
     const outputs = parseLinkIds(nodeBlock["S231P:hasOutput"]);
     const parameters = parseLinkIds(nodeBlock["S231P:hasParameter"]);
+    blockPorts.set(linkId, { inputs, outputs });
 
     parseLinks(node["S231P:hasInstance"], (instanceId) => {
       const instanceNode = nodes.find((item) => item["@id"] === instanceId);
@@ -177,7 +233,8 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
           id: instanceId,
         });
       }
-      const identifier = parseIdentifier(instanceId);
+      // "b.y[1]": one element of a vector port (modelica-json writes connect(b[1].y, ...) this way).
+      const identifier = parseIdentifier(instanceId).replace(/\[[^\]]*\]$/, "");
       if (inputs.includes(identifier)) {
         connectionTypes.set(instanceId, "input");
         graph.setEdge(instanceId, linkId, {
@@ -232,7 +289,9 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
     if (!id) {
       return;
     }
+    resolveElementLink(id);
     parseLinks(item["S231P:isConnectedTo"], (linkId) => {
+      resolveElementLink(linkId);
       switch (connectionTypes.get(linkId)) {
         case "input":
           graph.setEdge(id, linkId, {
@@ -269,15 +328,20 @@ export function parseJsonToGraph(filePath: string, nodes: Node[]): Graph {
 
 function buildEdge(
   from: ExecutionEdgeBlock,
-  to: ExecutionEdgeBlock
+  to: ExecutionEdgeBlock,
+  condition?: string
 ): ExecutionEdge {
-  let fromLabel = `${from.name}.${from.parameter}`;
+  // Modelica subscripts are 1-based.
+  const parameter = from.parameter.replace(/\[([^\]]+)\]$/, (_, i) => `[${/^\d+$/.test(i) ? Number(i) - 1 : `(${i}) - 1`}]`);
+  let fromLabel = `${from.name}.${parameter}`;
   if (from.name === EXECUTION_START_NODE) {
-    fromLabel = from.parameter;
+    // An element of a vector input of the block itself ("u[1]"): 0-based like any other subscript.
+    fromLabel = parameter;
   }
   let toLabel = to.parameter;
   return {
     label: `${fromLabel} -> ${toLabel}`,
+    ...(condition ? { condition } : {}),
     from: {
       block: from,
       name: fromLabel,
@@ -358,7 +422,7 @@ function tryParseArray(input: string): [boolean, any[]] {
   }
 }
 
-function buildParameterExpression(
+export function buildParameterExpression(
   value: string | undefined | number | any[],
   tokens: string[]
 ) {
@@ -372,6 +436,10 @@ function buildParameterExpression(
     !isNaN(Number(value))
   ) {
     return value.toString();
+  }
+  // Arithmetic on number literals only, such as 1/3600 or 11*3600.
+  if (typeof value === "string" && /^[\d.eE+\-*/()\s]+$/.test(value) && /\d/.test(value)) {
+    return value;
   }
   if (Object.values(KNOWN_VALUES).includes(value)) {
     return value;
@@ -397,7 +465,10 @@ function buildParameterExpression(
     return value;
   }
 
-  return `"${value}"`;
+  // A string parameter (Assert message, ...) as a valid JS string literal. A value that is already a Modelica string
+  // literal ("..." with \" escapes) is unquoted first.
+  const literal = /^"((?:[^"\\]|\\.)*)"$/s.exec(value.trim());
+  return JSON.stringify(literal ? literal[1].replace(/\\(.)/g, "$1") : value);
 }
 
 function buildParameters(
@@ -421,10 +492,12 @@ export function buildExecutionGraph(graph: Graph) {
   const blocks = graph.children(mainElement);
   const { inputs, outputs, parameters } = dependencies(graph, mainElement);
 
-  const parametersIdentifiers = parameters.map(parseIdentifier);
+  const constants: { id: string; name: string; value: any }[] = graph.node(mainElement)?.constants ?? [];
+  const parametersIdentifiers = [...parameters.map(parseIdentifier), ...constants.map((c) => c.name)];
   executionGraph.setNode(EXECUTION_START_NODE, {
     id: EXECUTION_START_NODE,
     parameters: buildParameters(graph, parameters, parametersIdentifiers),
+    constants: constants.map((c) => ({ ...c, value: buildParameterExpression(c.value, parametersIdentifiers) })),
   });
   executionGraph.setNode(EXECUTION_END_NODE, { id: EXECUTION_END_NODE });
 
@@ -433,10 +506,8 @@ export function buildExecutionGraph(graph: Graph) {
     blockId: string,
     block: string
   ) => {
-    const connection = connections(graph, input);
     const id = parseIdentifier(input);
-
-    if (connection) {
+    for (const connection of allConnections(graph, input)) {
       const { block: connectionBlock, connection: connectionNode } = connection;
       const connectionId = parseIdentifier(connectionNode);
 
@@ -456,7 +527,8 @@ export function buildExecutionGraph(graph: Graph) {
               id: block,
             }
           ),
-          connectionId
+          // One edge per (source, input) pair: a source wired to two inputs of one block keeps both.
+          `${connectionId}->${id}`
         );
       } else if (outputs.includes(connectionNode)) {
         console.log(
@@ -480,11 +552,12 @@ export function buildExecutionGraph(graph: Graph) {
               name: blockId,
               parameter: id,
               id: block,
-            }
+            },
+            graph.node(connectionBlock)?.condition
           ),
-          connectionId
+          // One edge per (source, input) pair: a source wired to two inputs of one block keeps both.
+          `${connectionId}->${id}`
         );
-        return;
       }
     }
   };
@@ -503,6 +576,9 @@ export function buildExecutionGraph(graph: Graph) {
         parametersIdentifiers
       ),
       name: blockId,
+      arraySize: value?.arraySize
+        ? buildParameterExpression(value.arraySize, parametersIdentifiers)
+        : undefined,
     };
 
     executionGraph.setNode(block, node);
@@ -594,7 +670,7 @@ export function normalizeBlockId(blockId: string) {
 }
 
 export function makeFilePath(blockId: string) {
-  return path.normalize(path.join(...normalizeBlockId(blockId).split(".")));
+  return path.posix.join(...normalizeBlockId(blockId).split("."));
 }
 
 export function parseIdentifier(id: string) {
@@ -612,5 +688,40 @@ export function readGraphFile(filePath: string) {
     console.error(clc.red("[ERROR]"), "Invalid json jsonld", filePath);
     return;
   }
-  return json["@graph"];
+  return normalizeCxf(json)["@graph"];
+}
+
+/**
+ * modelica-json 3.x writes CXF with the "S231" prefix (http://data.ashrae.org/S231#) and compact "ex:" ids; the
+ * parser expects the older "S231P" prefix and full IRIs. Rewrite the newer form to the older one so both translate.
+ */
+function decodeBrackets(v: any): any {
+  if (Array.isArray(v)) return v.map(decodeBrackets);
+  if (v && typeof v === "object") {
+    const out: Record<string, any> = {};
+    for (const [k, x] of Object.entries(v)) out[k] = k === "@context" ? x : decodeBrackets(x);
+    return out;
+  }
+  return typeof v === "string" && v.includes("%5B") ? v.replace(/%5B/g, "[").replace(/%5D/g, "]") : v;
+}
+
+export function normalizeCxf(json: any): any {
+  const ctx = json && json["@context"];
+  // Both CXF forms percent-encode the brackets of vector element ids ("b.u%5B1%5D"); decode them so a connection to
+  // one element of a vector port ("b.u[1]") is parsed as that port.
+  if (!ctx || typeof ctx !== "object" || !("S231" in ctx)) return decodeBrackets(json);
+  const ex = typeof ctx.ex === "string" ? ctx.ex : "http://example.org#";
+  const iri = (s: string) => (s.includes("%5B") ? s.replace(/%5B/g, "[").replace(/%5D/g, "]") : s);
+  const str = (s: string) =>
+    iri(s.startsWith("S231:") ? "S231P:" + s.slice(5) : s.startsWith("ex:") ? ex + s.slice(3) : s);
+  const walk = (v: any): any => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") {
+      const out: Record<string, any> = {};
+      for (const [k, x] of Object.entries(v)) out[k === "@context" ? k : str(k)] = k === "@context" ? x : walk(x);
+      return out;
+    }
+    return typeof v === "string" ? str(v) : v;
+  };
+  return walk(json);
 }

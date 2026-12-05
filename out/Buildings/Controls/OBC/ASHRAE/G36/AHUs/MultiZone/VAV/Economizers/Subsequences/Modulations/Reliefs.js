@@ -1,9 +1,9 @@
 
 // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs
-const line_196841c3 = require("../../../../../../../../CDL/Reals/Line");
-const max_a5fb1db5 = require("../../../../../../../../CDL/Reals/Max");
-const min_a5fb1ea3 = require("../../../../../../../../CDL/Reals/Min");
-const constant_baefa089 = require("../../../../../../../../CDL/Reals/Sources/Constant");
+const line_15731da2 = require("../../../../../../../../CDL/Reals/Line");
+const max_5345c9f6 = require("../../../../../../../../CDL/Reals/Max");
+const min_5345cae4 = require("../../../../../../../../CDL/Reals/Min");
+const constant_d2aca5e8 = require("../../../../../../../../CDL/Reals/Sources/Constant");
 
 module.exports = (
   {
@@ -14,21 +14,21 @@ module.exports = (
     } = {}
 ) => {
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.outDamMinLimSig
-  const outDamMinLimSigFn = constant_baefa089({ k: uMin });
+  const outDamMinLimSigFn = constant_d2aca5e8({ k: uMin });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.outDamMaxLimSig
-  const outDamMaxLimSigFn = constant_baefa089({ k: uOutDamMax });
+  const outDamMaxLimSigFn = constant_d2aca5e8({ k: uOutDamMax });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.outDamPos
-  const outDamPosFn = line_196841c3({ limitAbove: true, limitBelow: true });
+  const outDamPosFn = line_15731da2({ limitAbove: true, limitBelow: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.min
-  const minFn = min_a5fb1ea3({});
+  const minFn = min_5345cae4({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.retDamConMinLimSig
-  const retDamConMinLimSigFn = constant_baefa089({ k: uRetDamMin });
+  const retDamConMinLimSigFn = constant_d2aca5e8({ k: uRetDamMin });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.retDamMaxLimSig
-  const retDamMaxLimSigFn = constant_baefa089({ k: uMax });
+  const retDamMaxLimSigFn = constant_d2aca5e8({ k: uMax });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.retDamPos
-  const retDamPosFn = line_196841c3({ limitAbove: true, limitBelow: true });
+  const retDamPosFn = line_15731da2({ limitAbove: true, limitBelow: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Economizers.Subsequences.Modulations.Reliefs.max
-  const maxFn = max_a5fb1db5({});
+  const maxFn = max_5345c9f6({});
 
   return (
     { uRetDam_min, uOutDam_max, uOutDam_min, uTSup, uRetDam_max }

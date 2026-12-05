@@ -67,6 +67,7 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
+  let setOveLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.SeriesFanCVF.Controller.setPoi
   const setPoiFn = setpoints_3c8e6a49({ dTHys: dTHys, have_CO2Sen: have_CO2Sen, have_occSen: have_occSen, have_parFanPowUni: false, have_typTerUni: true, have_winSen: have_winSen, permit_occStandby: permit_occStandby, VAreBreZon_flow: VAreBreZon_flow, VCooMax_flow: VCooMax_flow, VMin_flow: VMin_flow, VPopBreZon_flow: VPopBreZon_flow, zonDisEff_cool: zonDisEff_cool, zonDisEff_heat: zonDisEff_heat });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.SeriesFanCVF.Controller.conLoo
@@ -92,12 +93,13 @@ module.exports = (
     const setPoi = setPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TDis, TZon: TZon, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
     const conLoo = conLooFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
-    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: minFlo.VOccZonMin_flow });
-    const damVal = damValFn({ oveFloSet: oveFloSet, TDis: TDis, THeaSet: THeaSet, TSup: TSup, TSupSet: TSupSet, TZon: TZon, u1Fan: u1Fan, u1TerFan: u1TerFan, uCoo: conLoo.yCoo, uHea: conLoo.yHea, uOpeMod: uOpeMod, VActCooMax_flow: actAirSet.VActCooMax_flow, VActMin_flow: actAirSet.VActMin_flow, VPri_flow: VPri_flow });
+    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: (venStd == 1) ? minFlo.VOccZonMin_flow : (venStd == 0) ? setPoi.VOccZonMin_flow : undefined });
+    const damVal = damValFn({ oveFloSet: oveFloSet, TDis: TDis, THeaSet: THeaSet, TSup: TSup, TSupSet: TSupSet, TZon: TZon, u1Fan: u1Fan, u1TerFan: u1TerFan, uCoo: conLoo.yCoo, uHea: conLoo.yHea, uOpeMod: uOpeMod, VActCooMax_flow: actAirSet.VActCooMax_flow, VActMin_flow: actAirSet.VActMin_flow, VPri_flow: VPri_flow, uDam: setOveLast.yDam });
     const setOve = setOveFn({ oveDamPos: oveDamPos, oveFan: oveFan, u1Fan: damVal.y1Fan, uDam: damVal.yDam, uHeaOff: uHeaOff, uVal: damVal.yVal });
     const ala = alaFn({ TDis: TDis, TDisSet: damVal.THeaDisSet, TSup: TSup, u1Fan: u1Fan, u1FanCom: damVal.y1Fan, u1HotPla: u1HotPla, u1TerFan: u1TerFan, uDam: setOve.yDam, uOpeMod: uOpeMod, uVal: setOve.yVal, VActSet_flow: damVal.VPri_flow_Set, VPri_flow: VPri_flow });
     const timSup = timSupFn({ TSet: TCooSet, TZon: TZon });
     const sysReq = sysReqFn({ TCooSet: TCooSet, TDis: TDis, TDisSet: damVal.THeaDisSet, TZon: TZon, uAftSup: timSup.yAftSup, uCoo: conLoo.yCoo, uDam: setOve.yDam, uVal: setOve.yVal, VPri_flow: VPri_flow, VSet_flow: damVal.VPri_flow_Set });
+    setOveLast = setOve;
 
     return { VAdjAreBreZon_flow: setPoi.VAdjAreBreZon_flow, VAdjPopBreZon_flow: setPoi.VAdjPopBreZon_flow, VMinOA_flow: setPoi.VMinOA_flow, VSet_flow: damVal.VPri_flow_Set, VZonAbsMin_flow: minFlo.VZonAbsMin_flow, VZonDesMin_flow: minFlo.VZonDesMin_flow, y1Fan: setOve.y1Fan, yCO2: minFlo.yCO2, yDam: setOve.yDam, yFanStaAla: ala.yFanStaAla, yFloSenAla: ala.yFloSenAla, yHeaValResReq: sysReq.yHeaValResReq, yHotWatPlaReq: sysReq.yHotWatPlaReq, yLeaDamAla: ala.yLeaDamAla, yLeaValAla: ala.yLeaValAla, yLowFloAla: ala.yLowFloAla, yLowTemAla: ala.yLowTemAla, yVal: setOve.yVal, yZonPreResReq: sysReq.yZonPreResReq, yZonTemResReq: sysReq.yZonTemResReq };
   }

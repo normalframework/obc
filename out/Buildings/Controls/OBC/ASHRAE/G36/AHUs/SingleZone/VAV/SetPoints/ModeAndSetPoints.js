@@ -42,6 +42,8 @@ module.exports = (
   const colZonFn = booleantointeger_d87efb42({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.hotZon
   const hotZonFn = booleantointeger_d87efb42({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.winSta
+  const winStaFn = constant_48cc1015({ k: true });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.winOpe
   const winOpeFn = not_6d646018({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.booToInt
@@ -50,21 +52,19 @@ module.exports = (
   const opeModSelFn = operationmode_d69803fc({ nZon: 1, preWarCooTim: preWarCooTim, TZonFreProOff: TZonFreProOff, TZonFreProOn: TZonFreProOn });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.TZonSet
   const TZonSetFn = setpoints_ac0e5167({ decTSetDem_1: decTSetDem_1, decTSetDem_2: decTSetDem_2, decTSetDem_3: decTSetDem_3, have_locAdj: have_locAdj, have_occSen: have_occSen, have_winSen: have_winSen, ignDemLim: ignDemLim, incTSetDem_1: incTSetDem_1, incTSetDem_2: incTSetDem_2, incTSetDem_3: incTSetDem_3, sepAdj: sepAdj, TActCoo_max: TActCoo_max, TActCoo_min: TActCoo_min, TActHea_max: TActHea_max, TActHea_min: TActHea_min, TWinOpeCooSet: TWinOpeCooSet, TWinOpeHeaSet: TWinOpeHeaSet });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints.winSta
-  const winStaFn = constant_48cc1015({ k: true });
 
   return (
-    { tNexOcc, TZon, u1Occ, cooSetAdj, heaSetAdj, setAdj, TOccCooSet, TOccHeaSet, TUnoCooSet, TUnoHeaSet, u1Win, uCooDemLimLev, uHeaDemLimLev, cooDowTim, warUpTim }
+    { tNexOcc, TZon, u1Occ, cooSetAdj, heaSetAdj, setAdj, TOccCooSet, TOccHeaSet, TUnoCooSet, TUnoHeaSet, u1OccSen, u1Win, uCooDemLimLev, uHeaDemLimLev, cooDowTim, warUpTim }
   ) => {
     const occSta = occStaFn({});
     const zonSta = zonStaFn({ cooDowTim: cooDowTim, TOccCooSet: TOccCooSet, TOccHeaSet: TOccHeaSet, TUnoCooSet: TUnoCooSet, TUnoHeaSet: TUnoHeaSet, TZon: TZon, u1Win: u1Win, warUpTim: warUpTim });
     const colZon = colZonFn({ u: zonSta.yUnoHeaHig });
     const hotZon = hotZonFn({ u: zonSta.yHigUnoCoo });
+    const winSta = winStaFn({});
     const winOpe = winOpeFn({ u: u1Win });
     const booToInt = booToIntFn({ u: winOpe.y });
     const opeModSel = opeModSelFn({ maxCooDowTim: zonSta.yCooTim, maxWarUpTim: zonSta.yWarTim, tNexOcc: tNexOcc, totColZon: colZon.y, totHotZon: hotZon.y, TZonMin: TZon, u1EndSetBac: zonSta.yEndSetBac, u1EndSetUp: zonSta.yEndSetUp, u1HigOccCoo: zonSta.yHigOccCoo, u1Occ: u1Occ, u1OccHeaHig: zonSta.yOccHeaHig, u1SetBac: zonSta.yUnoHeaHig, u1SetUp: zonSta.yHigUnoCoo, uOpeWin: booToInt.y });
     const TZonSet = TZonSetFn({ cooSetAdj: cooSetAdj, heaSetAdj: heaSetAdj, setAdj: setAdj, TOccCooSet: TOccCooSet, TOccHeaSet: TOccHeaSet, TUnoCooSet: TUnoCooSet, TUnoHeaSet: TUnoHeaSet, u1Occ: occSta.y, u1Win: u1Win, uCooDemLimLev: uCooDemLimLev, uHeaDemLimLev: uHeaDemLimLev, uOpeMod: opeModSel.yOpeMod });
-    const winSta = winStaFn({});
 
     return { TCooSet: TZonSet.TCooSet, THeaSet: TZonSet.THeaSet, yOpeMod: opeModSel.yOpeMod };
   }

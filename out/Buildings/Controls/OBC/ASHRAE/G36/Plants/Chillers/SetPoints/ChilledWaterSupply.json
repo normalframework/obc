@@ -1,0 +1,9 @@
+{
+  "inputs": [
+    "uChiWatPlaRes"
+  ],
+  "outputs": [
+    "dpChiWatSet",
+    "TChiWatSupSet"
+  ]
+}

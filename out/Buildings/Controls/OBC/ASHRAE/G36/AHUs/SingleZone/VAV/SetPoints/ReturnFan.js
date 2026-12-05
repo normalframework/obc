@@ -23,6 +23,6 @@ module.exports = (
     const con = conFn({});
     const swi = swiFn({ u1: addPar.y, u2: u1SupFan, u3: con.y });
 
-    return { y1RetFan: u1SupFan, yRetFan: swi.y };
+    return { y1ExhDam: u1SupFan, y1RetFan: u1SupFan, yRetFan: swi.y };
   }
 }

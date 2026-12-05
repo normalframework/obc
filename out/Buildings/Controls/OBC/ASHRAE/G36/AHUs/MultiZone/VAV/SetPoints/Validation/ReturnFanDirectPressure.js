@@ -23,9 +23,9 @@ module.exports = (
   ) => {
     const dpBui = dpBuiFn({});
     const yFan = yFanFn({});
-    const retFanPre = retFanPreFn({ dpBui: dpBui.y, u1SupFan: yFan.y });
-    const retFanPre1 = retFanPre1Fn({ dpBui: dpBui.y, u1SupFan: yFan.y });
-    const retFanPre2 = retFanPre2Fn({ dpBui: dpBui.y, u1SupFan: yFan.y });
+    const retFanPre = retFanPreFn({ dpBui: dpBui.y, u1MinOutAirDam: yFan.y, u1SupFan: yFan.y });
+    const retFanPre1 = retFanPre1Fn({ dpBui: dpBui.y, u1MinOutAirDam: yFan.y, u1SupFan: yFan.y });
+    const retFanPre2 = retFanPre2Fn({ dpBui: dpBui.y, u1MinOutAirDam: yFan.y, u1SupFan: yFan.y });
 
     return { dpBui: dpBui, yFan: yFan, retFanPre: retFanPre, retFanPre1: retFanPre1, retFanPre2: retFanPre2 };
   }

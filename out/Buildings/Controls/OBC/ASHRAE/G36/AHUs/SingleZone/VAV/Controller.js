@@ -44,8 +44,8 @@ module.exports = (
 		have_CO2Sen = true,
 		have_frePro = true,
 		have_locAdj = true,
-		have_occSen,
-		have_winSen,
+		have_occSen = false,
+		have_winSen = false,
 		heaCoi = 1,
 		heaLooCon = 1,
 		ignDemLim = true,
@@ -131,6 +131,7 @@ module.exports = (
 		zonDisEff_heat = 0.8,
     } = {}
 ) => {
+  let freProLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.modSetPoi
   const modSetPoiFn = modeandsetpoints_487fe58e({ bouLim: bouLim, decTSetDem_1: decTSetDem_1, decTSetDem_2: decTSetDem_2, decTSetDem_3: decTSetDem_3, have_locAdj: have_locAdj, have_occSen: have_occSen, have_winSen: have_winSen, ignDemLim: ignDemLim, incTSetDem_1: incTSetDem_1, incTSetDem_2: incTSetDem_2, incTSetDem_3: incTSetDem_3, preWarCooTim: preWarCooTim, sepAdj: sepAdj, TActCoo_max: TActCoo_max, TActCoo_min: TActCoo_min, TActHea_max: TActHea_max, TActHea_min: TActHea_min, TWinOpeCooSet: TWinOpeCooSet, TWinOpeHeaSet: TWinOpeHeaSet, TZonFreProOff: TZonFreProOff, TZonFreProOn: TZonFreProOn, uHigh: uHigh, uLow: uLow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.conInt
@@ -155,6 +156,8 @@ module.exports = (
   const cooCoiValFn = coolingcoil_0e24e38b({ controllerTypeCooCoi: cooCoiCon, kCooCoi: kCooCoi, TdCooCoi: TdCooCoi, TiCooCoi: TiCooCoi });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.minFlo
   const minFloFn = setpoints_aa6b5c6d({ have_CO2Sen: have_CO2Sen, have_occSen: have_occSen, have_SZVAV: true, have_winSen: have_winSen, VAreMin_flow: VAreMin_flow, VMin_flow: VZonMin_flow, VOccMin_flow: VOccMin_flow });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.outAirSetPoi
+  const outAirSetPoiFn = setpoints_3c8e6a49({ dTHys: Thys, have_CO2Sen: have_CO2Sen, have_occSen: have_occSen, have_SZVAV: true, have_winSen: have_winSen, permit_occStandby: permit_occStandby, VAreBreZon_flow: VAreBreZon_flow, VMin_flow: 0, VPopBreZon_flow: VPopBreZon_flow, zonDisEff_cool: zonDisEff_cool, zonDisEff_heat: zonDisEff_heat });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.conEco
   const conEcoFn = controller_89c9cbc4({ ashCliZon: ashCliZon, controllerTypeMod: ecoModCon, delEntHys: delEntHys, delTOutHys: delTOutHys, ecoHigLimCon: ecoHigLimCon, eneStd: eneStd, floHys: floHys, kMod: kMod, outDamDesFloMaxSpe: outDamDesFloMaxSpe, outDamDesFloMinSpe: outDamDesFloMinSpe, outDamMinFloMaxSpe: outDamMinFloMaxSpe, outDamMinFloMinSpe: outDamMinFloMinSpe, outDamPhy_max: outDamPhy_max, outDamPhy_min: outDamPhy_min, retDamPhy_max: retDamPhy_max, retDamPhy_min: retDamPhy_min, supFanSpe_max: supFanSpe_max, supFanSpe_min: supFanSpe_min, TdMod: TdMod, TiMod: TiMod, tit24CliZon: tit24CliZon, uMax: uMax, uMin: uMin, VOutDes_flow: VOutDes_flow, VOutMin_flow: VOutMin_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.frePro
@@ -167,11 +170,9 @@ module.exports = (
   const intSwiFn = switch_45c83437({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.relDam
   const relDamFn = reliefdamper_3e7d697b({ posHys: posHys, relDam_max: relDam_max, relDam_min: relDam_min });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller.outAirSetPoi
-  const outAirSetPoiFn = setpoints_3c8e6a49({ dTHys: Thys, have_CO2Sen: have_CO2Sen, have_occSen: have_occSen, have_SZVAV: true, have_winSen: have_winSen, permit_occStandby: permit_occStandby, VAreBreZon_flow: VAreBreZon_flow, VMin_flow: 0, VPopBreZon_flow: VPopBreZon_flow, zonDisEff_cool: zonDisEff_cool, zonDisEff_heat: zonDisEff_heat });
 
   return (
-    { hAirRet, hOut, TAirRet, TAirSup, uSupFan_actual, TZon, TAirMix, u1FreSta, u1SofSwiRes, ppmCO2, ppmCO2Set, u1OccSen, u1Win, cooDowTim, cooSetAdj, heaSetAdj, setAdj, tNexOcc, TOccCooSet, TOccHeaSet, TUnoCooSet, TUnoHeaSet, u1Occ, uCooDemLimLev, uHeaDemLimLev, warUpTim, uCooCoi_actual, uHeaCoi_actual, uOutDam, dpBui }
+    { hAirRet, hOut, TAirRet, TAirSup, uSupFan_actual, TZon, TAirMix, u1FreSta, u1RelFan, u1SofSwiRes, uRelFan, ppmCO2, ppmCO2Set, u1OccSen, u1Win, cooDowTim, cooSetAdj, heaSetAdj, setAdj, tNexOcc, TOccCooSet, TOccHeaSet, TUnoCooSet, TUnoHeaSet, u1Occ, uCooDemLimLev, uHeaDemLimLev, warUpTim, uCooCoi_actual, uHeaCoi_actual, uOutDam, dpBui, TOut }
   ) => {
     const modSetPoi = modSetPoiFn({ cooDowTim: cooDowTim, cooSetAdj: cooSetAdj, heaSetAdj: heaSetAdj, setAdj: setAdj, tNexOcc: tNexOcc, TOccCooSet: TOccCooSet, TOccHeaSet: TOccHeaSet, TUnoCooSet: TUnoCooSet, TUnoHeaSet: TUnoHeaSet, TZon: TZon, u1Occ: u1Occ, u1OccSen: u1OccSen, u1Win: u1Win, uCooDemLimLev: uCooDemLimLev, uHeaDemLimLev: uHeaDemLimLev, warUpTim: warUpTim });
     const conInt = conIntFn({});
@@ -179,19 +180,20 @@ module.exports = (
     const _switch = _switchFn({ u: intEqu.y });
     const cooPI = cooPIFn({ trigger: _switch.y, u_m: TZon, u_s: modSetPoi.TCooSet });
     const heaPI = heaPIFn({ trigger: _switch.y, u_m: TZon, u_s: modSetPoi.THeaSet });
-    const setPoiVAV = setPoiVAVFn({ TCooSet: modSetPoi.TCooSet, THeaSet: modSetPoi.THeaSet, TZon: TZon, uCoo: cooPI.y, uHea: heaPI.y, uOpeMod: modSetPoi.yOpeMod });
+    const setPoiVAV = setPoiVAVFn({ TCooSet: modSetPoi.TCooSet, THeaSet: modSetPoi.THeaSet, TOut: TOut, TZon: TZon, uCoo: cooPI.y, uHea: heaPI.y, uOpeMod: modSetPoi.yOpeMod });
     const relFanCon = relFanConFn({ dpBui: dpBui, u1SupFan: _switch.y });
     const retFan = retFanFn({ u1SupFan: _switch.y, uSupFan_actual: uSupFan_actual });
     const zonSta = zonStaFn({ uCoo: cooPI.y, uHea: heaPI.y });
     const cooCoiVal = cooCoiValFn({ TAirSup: TAirSup, TSupCooSet: setPoiVAV.TSupCooSet, u1SupFan: _switch.y, uZonSta: zonSta.yZonSta });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1OccSen, u1Win: u1Win, uOpeMod: modSetPoi.yOpeMod });
-    const conEco = conEcoFn({ hAirRet: hAirRet, hOut: hOut, TAirRet: TAirRet, TAirSup: TAirSup, TSupHeaEcoSet: setPoiVAV.TSupHeaEcoSet, u1SupFan: _switch.y, uOpeMod: modSetPoi.yOpeMod, uSupFan_actual: uSupFan_actual, uZonSta: zonSta.yZonSta, VOutMinSet_flow: minFlo.VMinOA_flow });
+    const outAirSetPoi = outAirSetPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TAirSup, TZon: TZon, u1Occ: u1OccSen, u1Win: u1Win, uOpeMod: modSetPoi.yOpeMod });
+    const conEco = conEcoFn({ hAirRet: hAirRet, hOut: hOut, TAirRet: TAirRet, TAirSup: TAirSup, TSupHeaEcoSet: setPoiVAV.TSupHeaEcoSet, u1SupFan: _switch.y, uOpeMod: modSetPoi.yOpeMod, uSupFan_actual: uSupFan_actual, uZonSta: zonSta.yZonSta, VOutMinSet_flow: minFlo.VMinOA_flow, uFreProSta: freProLast.yFreProSta });
     const frePro = freProFn({ TAirMix: TAirMix, TAirSup: TAirSup, u1FreSta: u1FreSta, u1RelFan: relFanCon.y1RelFan, u1RetFan: retFan.y1RetFan, u1SofSwiRes: u1SofSwiRes, u1SupFan: _switch.y, uCooCoi: cooCoiVal.yCooCoi, uHeaCoi: conEco.yHeaCoi, uOutDam: conEco.yOutDam, uOutDamPosMin: conEco.yOutDam_min, uRelFan: relFanCon.yRelFan, uRetDam: conEco.yRetDam, uRetFan: retFan.yRetFan, uSupFan: setPoiVAV.y });
     const plaReq = plaReqFn({ TAirSup: TAirSup, TSupCoo: setPoiVAV.TSupCooSet, TSupHeaEco: setPoiVAV.TSupHeaEcoSet, uCooCoi_actual: uCooCoi_actual, uHeaCoi_actual: uHeaCoi_actual });
     const freProMod = freProModFn({ u: frePro.yFreProSta });
     const intSwi = intSwiFn({ u1: frePro.yHotWatPlaReq, u2: freProMod.y, u3: plaReq.yHotWatPlaReq });
     const relDam = relDamFn({ u1SupFan: _switch.y, uOutDam: uOutDam, uOutDam_min: conEco.yOutDam_min });
-    const outAirSetPoi = outAirSetPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TAirSup, TZon: TZon, u1Occ: u1OccSen, u1Win: u1Win, uOpeMod: modSetPoi.yOpeMod });
+    freProLast = frePro;
 
     return { TSupCooSet: setPoiVAV.TSupCooSet, TSupHeaEcoSet: setPoiVAV.TSupHeaEcoSet, TZonCooSet: modSetPoi.TCooSet, TZonHeaSet: modSetPoi.THeaSet, y1EneCHWPum: frePro.y1EneCHWPum, y1ExhDam: retFan.y1ExhDam, y1RelFan: frePro.y1RelFan, y1RetFan: frePro.y1RetFan, y1SupFan: frePro.y1SupFan, yAla: frePro.yAla, yChiPlaReq: plaReq.yChiPlaReq, yChiWatResReq: plaReq.yChiWatResReq, yCooCoi: frePro.yCooCoi, yHeaCoi: frePro.yHeaCoi, yHotWatPlaReq: intSwi.y, yHotWatResReq: plaReq.yHotWatResReq, yOutDam: frePro.yOutDam, yRelDam: relDam.yRelDam, yRelFan: frePro.yRelFan, yRetDam: frePro.yRetDam, yRetFan: frePro.yRetFan, ySupFan: frePro.ySupFan };
   }

@@ -35,8 +35,6 @@ module.exports = (
   const norVOutMinFn = divide_777f36a7({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.gai
   const gaiFn = multiplybyparameter_8938fce0({ k: 1 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.norVOut
-  const norVOutFn = divide_777f36a7({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.con
   const conFn = constant_d2aca5e8({ k: 0.5 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.con1
@@ -45,6 +43,8 @@ module.exports = (
   const effOutAirFn = line_15731da2({ limitAbove: true, limitBelow: false });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.norVOutMin2
   const norVOutMin2Fn = divide_777f36a7({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.Title24.AHU.norVOut
+  const norVOutFn = divide_777f36a7({});
 
   return (
     { uCO2Loo_max, VSumZonAbsMin_flow, VSumZonDesMin_flow, VAirOut_flow }
@@ -59,12 +59,12 @@ module.exports = (
     const max1 = max1Fn({ u1: desOutAir.y, u2: neaZer.y });
     const norVOutMin = norVOutMinFn({ u1: min2.y, u2: max1.y });
     const gai = gaiFn({ u: norVOutMin.y });
-    const norVOut = norVOutFn({ u1: VAirOut_flow, u2: max1.y });
     const con = conFn({});
     const con1 = con1Fn({});
     const effOutAir = effOutAirFn({ f1: min1.y, f2: min2.y, u: uCO2Loo_max, x1: con.y, x2: con1.y });
     const norVOutMin2 = norVOutMin2Fn({ u1: effOutAir.y, u2: max1.y });
+    const norVOut = norVOutFn({ u1: VAirOut_flow, u2: max1.y });
 
-    return { effAbsOutAir_normalized: norVOutMin1.y, effDesOutAir_normalized: norVOutMin.y, effOutAir_normalized: gai.y, outAir_normalized: norVOut.y, VEffAbsOutAir_flow: min1.y, VEffDesOutAir_flow: min2.y };
+    return { effAbsOutAir_normalized: norVOutMin1.y, effDesOutAir_normalized: norVOutMin.y, effOutAir_normalized: (! have_CO2Sen) ? gai.y : (have_CO2Sen) ? norVOutMin2.y : undefined, outAir_normalized: norVOut.y, VEffAbsOutAir_flow: min1.y, VEffDesOutAir_flow: min2.y };
   }
 }
