@@ -85,7 +85,12 @@ function resolveImport(currentFilePath: string, importPath: string) {
     if (fs.existsSync(path.join(dir, importPath))) {
       return path.join(dir, importPath);
     }
-    dir = path.dirname(dir);
+    // path.dirname('.') === '.' and path.dirname('/') === '/': a relative path
+    // or a file outside cwd never reaches cwd, so stop at the top instead of
+    // spinning forever.
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
   }
 
   const roots = [
