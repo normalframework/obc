@@ -5,8 +5,12 @@
     "uCooDemLimLev",
     "uHeaDemLimLev",
     "TUnoCooSet",
+    "u1Occ",
     "TOccCooSet",
     "TOccHeaSet",
+    "cooSetAdj",
+    "setAdj",
+    "heaSetAdj",
     "u1Win"
   ],
   "outputs": [

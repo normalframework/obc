@@ -47,6 +47,8 @@ module.exports = (
   const cooSetWinOpeFn = constant_baefa089({ k: TWinOpeCooSet });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.conFal
   const conFalFn = constant_48cc1015({ k: false });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.winOpe
+  const winOpeFn = not_6d646018({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.conInt2
   const conInt2Fn = constant_8c5ba27d({ k: 1 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.intEqu2
@@ -281,14 +283,13 @@ module.exports = (
   const swi16Fn = switch_6d141143({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.reaToInt
   const reaToIntFn = realtointeger_b3838f5e({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.Setpoints.winOpe
-  const winOpeFn = not_6d646018({});
 
   return (
-    { TUnoHeaSet, uOpeMod, uCooDemLimLev, uHeaDemLimLev, TUnoCooSet, TOccCooSet, TOccHeaSet, u1Win }
+    { TUnoHeaSet, uOpeMod, uCooDemLimLev, uHeaDemLimLev, TUnoCooSet, u1Occ, TOccCooSet, TOccHeaSet, cooSetAdj, setAdj, heaSetAdj, u1Win }
   ) => {
     const cooSetWinOpe = cooSetWinOpeFn({});
     const conFal = conFalFn({});
+    const winOpe = winOpeFn({ u: u1Win });
     const conInt2 = conInt2Fn({});
     const intEqu2 = intEqu2Fn({ u1: uOpeMod, u2: conInt2.y });
     const conTru = conTruFn({});
@@ -406,7 +407,6 @@ module.exports = (
     const alaZer = alaZerFn({});
     const swi16 = swi16Fn({ u1: alaFou.y, u2: and11.y, u3: alaZer.y });
     const reaToInt = reaToIntFn({ u: swi16.y });
-    const winOpe = winOpeFn({ u: u1Win });
 
     return { TCooSet: swi9.y, THeaSet: swi7.y, yAla: reaToInt.y };
   }

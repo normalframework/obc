@@ -35,9 +35,9 @@ module.exports = (
 		freProHeaCoiCon = 1,
 		freSta = 1,
 		have_ahuRelFan = true,
-		have_CO2Sen,
+		have_CO2Sen = false,
 		have_frePro = true,
-		have_perZonRehBox,
+		have_perZonRehBox = false,
 		heaCoi = 1,
 		hys = 0.005,
 		ignReqSupTem = 2,
@@ -116,6 +116,7 @@ module.exports = (
 		yMinFrePro = 0,
     } = {}
 ) => {
+  let freProLast = {};
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller.tit24OutAirSet
   const tit24OutAirSetFn = ahu_862bd546({ have_CO2Sen: have_CO2Sen, minOADes: minOADes, VAbsOutAir_flow: VAbsOutAir_flow, VDesOutAir_flow: VDesOutAir_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller.conSupFan
@@ -146,14 +147,14 @@ module.exports = (
   const relDamFn = reliefdamper_38a1a99c({ dpBuiSet: dpBuiSet, k: kRelDam });
 
   return (
-    { uOutAirFra_max, VAirOut_flow, VSumAdjAreBreZon_flow, VSumAdjPopBreZon_flow, VSumZonPri_flow, dpDuc, uAhuOpeMod, uZonPreResReq, TOut, u1SupFan, uZonTemResReq, dpMinOutDam, hAirOut, hAirRet, TAirRet, uCO2Loo_max, TAirMix, TAirSup, u1FreSta, u1SofSwiRes, dpBui, VAirRet_flow, VAirSup_flow, VSumZonAbsMin_flow, VSumZonDesMin_flow }
+    { uOutAirFra_max, VAirOut_flow, VSumAdjAreBreZon_flow, VSumAdjPopBreZon_flow, VSumZonPri_flow, dpDuc, uAhuOpeMod, uZonPreResReq, TOut, u1SupFan, uZonTemResReq, dpMinOutDam, hAirOut, hAirRet, TAirRet, uCO2Loo_max, TAirMix, TAirSup, u1FreSta, u1RelFan, u1SofSwiRes, dpBui, VAirRet_flow, VAirSup_flow, VSumZonAbsMin_flow, VSumZonDesMin_flow }
   ) => {
     const tit24OutAirSet = tit24OutAirSetFn({ uCO2Loo_max: uCO2Loo_max, VAirOut_flow: VAirOut_flow, VSumZonAbsMin_flow: VSumZonAbsMin_flow, VSumZonDesMin_flow: VSumZonDesMin_flow });
     const conSupFan = conSupFanFn({ dpDuc: dpDuc, uOpeMod: uAhuOpeMod, uZonPreResReq: uZonPreResReq });
     const conTSupSet = conTSupSetFn({ TOut: TOut, u1SupFan: u1SupFan, uOpeMod: uAhuOpeMod, uZonTemResReq: uZonTemResReq });
     const supSig = supSigFn({ TAirSup: TAirSup, TAirSupSet: conTSupSet.TAirSupSet, u1SupFan: u1SupFan });
     const ashOutAirSet = ashOutAirSetFn({ uOutAirFra_max: uOutAirFra_max, VAirOut_flow: VAirOut_flow, VSumAdjAreBreZon_flow: VSumAdjAreBreZon_flow, VSumAdjPopBreZon_flow: VSumAdjPopBreZon_flow, VSumZonPri_flow: VSumZonPri_flow });
-    const ecoCon = ecoConFn({ dpMinOutDam: dpMinOutDam, effAbsOutAir_normalized: tit24OutAirSet.effAbsOutAir_normalized, effDesOutAir_normalized: tit24OutAirSet.effDesOutAir_normalized, hAirOut: hAirOut, hAirRet: hAirRet, TAirRet: TAirRet, TOut: TOut, u1SupFan: u1SupFan, uCO2Loo_max: uCO2Loo_max, uOpeMod: uAhuOpeMod, uSupFan: conSupFan.ySupFan, uTSup: supSig.uTSup, VOut_flow_normalized: ashOutAirSet.outAir_normalized, VOutMinSet_flow_normalized: ashOutAirSet.effOutAir_normalized });
+    const ecoCon = ecoConFn({ dpMinOutDam: dpMinOutDam, effAbsOutAir_normalized: tit24OutAirSet.effAbsOutAir_normalized, effDesOutAir_normalized: tit24OutAirSet.effDesOutAir_normalized, hAirOut: hAirOut, hAirRet: hAirRet, TAirRet: TAirRet, TOut: TOut, u1SupFan: u1SupFan, uCO2Loo_max: uCO2Loo_max, uOpeMod: uAhuOpeMod, uSupFan: conSupFan.ySupFan, uTSup: supSig.uTSup, VOut_flow_normalized: ashOutAirSet.outAir_normalized, VOutMinSet_flow_normalized: ashOutAirSet.effOutAir_normalized, uFreProSta: freProLast.yFreProSta });
     const retFanDpCon = retFanDpConFn({ dpBui: dpBui, u1MinOutAirDam: ecoCon.yEnaMinOut, u1SupFan: u1SupFan });
     const relFanCon = relFanConFn({ dpBui: dpBui, u1SupFan: u1SupFan });
     const retFanAirTra = retFanAirTraFn({ u1SupFan: u1SupFan, VAirRet_flow: VAirRet_flow, VAirSup_flow: VAirSup_flow });
@@ -162,6 +163,7 @@ module.exports = (
     const freProMod = freProModFn({ u: frePro.yFreProSta });
     const intSwi = intSwiFn({ u1: frePro.yHotWatPlaReq, u2: freProMod.y, u3: plaReq.yHotWatPlaReq });
     const relDam = relDamFn({ dpBui: dpBui, u1SupFan: u1SupFan });
+    freProLast = frePro;
 
     return { dpDisSet: retFanDpCon.dpDisSet, TAirSupSet: conTSupSet.TAirSupSet, VEffAirOut_flow_min: ashOutAirSet.VEffAirOut_flow_min, y1EneCHWPum: frePro.y1EneCHWPum, y1MinOutDam: frePro.y1MinOutDam, y1RelDam: frePro.y1RelDam, y1RelFan: frePro.y1RelFan, y1RetFan: frePro.y1RetFan, y1SupFan: frePro.y1SupFan, yAla: frePro.yAla, yChiPlaReq: plaReq.yChiPlaReq, yChiWatResReq: plaReq.yChiWatResReq, yCooCoi: frePro.yCooCoi, yDpBui: relFanCon.yDpBui, yHeaCoi: frePro.yHeaCoi, yHotWatPlaReq: intSwi.y, yHotWatResReq: plaReq.yHotWatResReq, yMinOutDam: frePro.yMinOutDam, yOutDam: frePro.yOutDam, yRelDam: ecoCon.yRelDam, yRelFan: frePro.yRelFan, yRetDam: frePro.yRetDam, yRetFan: frePro.yRetFan, ySupFan: frePro.ySupFan };
   }

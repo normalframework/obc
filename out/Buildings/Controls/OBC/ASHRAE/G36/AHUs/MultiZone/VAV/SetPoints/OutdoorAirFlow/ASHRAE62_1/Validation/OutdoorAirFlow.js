@@ -13,16 +13,32 @@ module.exports = (
 		zonGroMatTra = ["{1","0}","{1","0}","{0","1}","{0","1}"],
     } = {}
 ) => {
+  const vectorElement = (v, i, n) => (Array.isArray(v) && v.length === n ? v[i] : v);
+  const vectorBlock = (n, make) => {
+    const fns = Array.from({ length: n }, (_, i) => make(i));
+    const merge = (outs) => {
+      const r = {};
+      outs.forEach((o, i) => { for (const k in o) { (r[k] = r[k] || [])[i] = o[k]; } });
+      return r;
+    };
+    const call = (inputs) => merge(fns.map((f, i) => {
+      const x = {};
+      for (const k in inputs) { x[k] = vectorElement(inputs[k], i, n); }
+      return f(x);
+    }));
+    call.peek = () => merge(fns.map((f) => (f.peek ? f.peek() : {})));
+    return call;
+  };
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.opeMod
-  const opeModFn = constant_01efacbe({ k: [1,7] });
+  const opeModFn = vectorBlock(nGro, (i) => constant_01efacbe({ k: vectorElement([1,7], i, nGro) }));
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.adjAreFlo
-  const adjAreFloFn = constant_d2aca5e8({ k: [0.08,0.1,0.15,0.1] });
+  const adjAreFloFn = vectorBlock(nZon, (i) => constant_d2aca5e8({ k: vectorElement([0.08,0.1,0.15,0.1], i, nZon) }));
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.adjPopFlo
-  const adjPopFloFn = constant_d2aca5e8({ k: [0.1,0.12,0.2,0.15] });
+  const adjPopFloFn = vectorBlock(nZon, (i) => constant_d2aca5e8({ k: vectorElement([0.1,0.12,0.2,0.15], i, nZon) }));
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.minOAFlo
-  const minOAFloFn = constant_d2aca5e8({ k: [0.2,0.21,0.35,0.25] });
+  const minOAFloFn = vectorBlock(nZon, (i) => constant_d2aca5e8({ k: vectorElement([0.2,0.21,0.35,0.25], i, nZon) }));
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.priFlo
-  const priFloFn = constant_d2aca5e8({ k: [0.3,0.25,0.4,0.5] });
+  const priFloFn = vectorBlock(nZon, (i) => constant_d2aca5e8({ k: vectorElement([0.3,0.25,0.4,0.5], i, nZon) }));
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.zonToAhu
   const zonToAhuFn = sumzone_5db280ab({ nGro: nGro, nZon: nZon, zonGroMat: zonGroMat, zonGroMatTra: zonGroMatTra });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.OutdoorAirFlow.ASHRAE62_1.Validation.OutdoorAirFlow.outAirFlo

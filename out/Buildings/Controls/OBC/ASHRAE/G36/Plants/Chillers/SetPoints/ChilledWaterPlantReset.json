@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    "uChiWatPum",
+    "TChiWatSupResReq",
+    "chaPro"
+  ],
+  "outputs": [
+    "yChiWatPlaRes"
+  ]
+}

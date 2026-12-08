@@ -70,10 +70,10 @@ module.exports = (
   const actAirSetFn = activeairflow_743642d1({ VCooMax_flow: VCooMax_flow, VHeaMax_flow: VHeaMax_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.damDuaSen
   const damDuaSenFn = dampersdualsensors_6f7061b8({ controllerTypeDam: controllerTypeDam, dTHys: dTHys, iniDam: iniDam, kDam: kDam, looHys: looHys, samplePeriod: samplePeriod, TdDam: TdDam, TiDam: TiDam, VCooMax_flow: VCooMax_flow, VHeaMax_flow: VHeaMax_flow });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.setOve
-  const setOveFn = overrides_6b6288c6({ VCooMax_flow: VCooMax_flow, VHeaMax_flow: VHeaMax_flow, VMin_flow: VMin_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.damSinSen
   const damSinSenFn = damperssinglesensors_8adb6dac({ controllerTypeDam: controllerTypeDam, iniDam: iniDam, kDam: kDam, looHys: looHys, samplePeriod: samplePeriod, TdDam: TdDam, TiDam: TiDam, VCooMax_flow: VCooMax_flow, VHeaMax_flow: VHeaMax_flow });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.setOve
+  const setOveFn = overrides_6b6288c6({ VCooMax_flow: VCooMax_flow, VHeaMax_flow: VHeaMax_flow, VMin_flow: VMin_flow });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.timSupCoo
   const timSupCooFn = timesuppression_ee14a4af({ chaRat: chaRat, dTHys: dTHys, maxTim: maxSupTim, samplePeriod: samplePeriod });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Controller.timSupHea
@@ -89,13 +89,13 @@ module.exports = (
     const setPoi = setPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TDis, TZon: TZon, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
     const conLoo = conLooFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
-    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: minFlo.VOccZonMin_flow });
+    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: (venStd == 1) ? minFlo.VOccZonMin_flow : (venStd == 0) ? setPoi.VOccZonMin_flow : undefined });
     const damDuaSen = damDuaSenFn({ TColSup: TColSup, THotSup: THotSup, TZon: TZon, u1CooAHU: u1CooAHU, u1HeaAHU: u1HeaAHU, uCoo: conLoo.yCoo, uHea: conLoo.yHea, VActCooMax_flow: actAirSet.VActCooMax_flow, VActHeaMax_flow: actAirSet.VActHeaMax_flow, VActMin_flow: actAirSet.VActMin_flow, VColDucDis_flow: VColDucDis_flow, VHotDucDis_flow: VHotDucDis_flow });
-    const setOve = setOveFn({ oveCooDamPos: oveCooDamPos, oveFloSet: oveFloSet, oveHeaDamPos: oveHeaDamPos, uCooDam: damDuaSen.yCooDam, uHeaDam: damDuaSen.yHeaDam, VActSet_flow: damDuaSen.VDis_flow_Set });
     const damSinSen = damSinSenFn({ u1CooAHU: u1CooAHU, u1HeaAHU: u1HeaAHU, uCoo: conLoo.yCoo, uHea: conLoo.yHea, VActCooMax_flow: actAirSet.VActCooMax_flow, VActHeaMax_flow: actAirSet.VActHeaMax_flow, VActMin_flow: actAirSet.VActMin_flow, VDis_flow: VDis_flow });
+    const setOve = setOveFn({ oveCooDamPos: oveCooDamPos, oveFloSet: oveFloSet, oveHeaDamPos: oveHeaDamPos, uCooDam: (have_duaSen) ? damDuaSen.yCooDam : (! have_duaSen) ? damSinSen.yCooDam : undefined, uHeaDam: (have_duaSen) ? damDuaSen.yHeaDam : (! have_duaSen) ? damSinSen.yHeaDam : undefined, VActSet_flow: (have_duaSen) ? damDuaSen.VDis_flow_Set : (! have_duaSen) ? damSinSen.VDis_flow_Set : undefined });
     const timSupCoo = timSupCooFn({ TSet: TCooSet, TZon: TZon });
     const timSupHea = timSupHeaFn({ TSet: THeaSet, TZon: TZon });
-    const sysReq = sysReqFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon, u1CooDam: damSinSen.y1CooDam, u1HeaDam: damSinSen.y1HeaDam, uAftSupCoo: timSupCoo.yAftSup, uAftSupHea: timSupHea.yAftSup, uCoo: conLoo.yCoo, uCooDam: setOve.yCooDam, uHea: conLoo.yHea, uHeaDam: setOve.yHeaDam, VHotDuc_flow_Set: damDuaSen.VDis_flow_Set, VColDucDis_flow: VColDucDis_flow, VHotDucDis_flow: VDis_flow });
+    const sysReq = sysReqFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon, u1CooDam: damSinSen.y1CooDam, u1HeaDam: damSinSen.y1HeaDam, uAftSupCoo: timSupCoo.yAftSup, uAftSupHea: timSupHea.yAftSup, uCoo: conLoo.yCoo, uCooDam: setOve.yCooDam, uHea: conLoo.yHea, uHeaDam: setOve.yHeaDam, VColDuc_flow_Set: (have_duaSen) ? damDuaSen.VDis_flow_Set : (! have_duaSen) ? damSinSen.VDis_flow_Set : undefined, VColDucDis_flow: VColDucDis_flow, VHotDuc_flow_Set: (have_duaSen) ? damDuaSen.VDis_flow_Set : (! have_duaSen) ? damSinSen.VDis_flow_Set : undefined, VHotDucDis_flow: VDis_flow });
     const ala = alaFn({ u1CooFan: u1CooAHU, u1HeaFan: u1HeaAHU, uCooDam: setOve.yCooDam, uHeaDam: setOve.yHeaDam, uOpeMod: uOpeMod, VActSet_flow: setOve.VSet_flow, VColDucDis_flow: VColDucDis_flow, VDis_flow: VDis_flow, VHotDucDis_flow: VHotDucDis_flow });
 
     return { VAdjAreBreZon_flow: setPoi.VAdjAreBreZon_flow, VAdjPopBreZon_flow: setPoi.VAdjPopBreZon_flow, VMinOA_flow: setPoi.VMinOA_flow, VSet_flow: setOve.VSet_flow, VZonAbsMin_flow: minFlo.VZonAbsMin_flow, VZonDesMin_flow: minFlo.VZonDesMin_flow, yCO2: minFlo.yCO2, yColDucPreResReq: sysReq.yColDucPreResReq, yColFloSenAla: ala.yColFloSenAla, yColLeaDamAla: ala.yColLeaDamAla, yCooDam: setOve.yCooDam, yFloSenAla: ala.yFloSenAla, yHeaDam: setOve.yHeaDam, yHeaFanReq: sysReq.yHeaFanReq, yHotDucPreResReq: sysReq.yHotDucPreResReq, yHotFloSenAla: ala.yHotFloSenAla, yHotLeaDamAla: ala.yHotLeaDamAla, yLeaDamAla: ala.yLeaDamAla, yLowFloAla: ala.yLowFloAla, yZonCooTemResReq: sysReq.yZonCooTemResReq, yZonHeaTemResReq: sysReq.yZonHeaTemResReq };

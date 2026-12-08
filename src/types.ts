@@ -45,6 +45,8 @@ export type ExecutionNode = {
   inputs?: string[];
   outputs?: string[];
   parameters?: ExecutionParameter[];
+  /** Element count expression when the component is a vector of instances. */
+  arraySize?: string;
 };
 
 export type ExecutionEdgeBlock = {
@@ -62,4 +64,6 @@ export type ExecutionEdge = {
   from: ExecutionEdgeNode;
   to: ExecutionEdgeNode;
   label: string;
+  /** Modelica condition of the source block, when the source is a conditional component. */
+  condition?: string;
 };

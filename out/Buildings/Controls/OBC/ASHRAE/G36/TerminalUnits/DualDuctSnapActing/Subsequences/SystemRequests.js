@@ -60,6 +60,10 @@ module.exports = (
   const booToInt2Fn = booleantointeger_8f143d61({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt
   const mulIntFn = multiply_83d8c9a8({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.conOne
+  const conOneFn = constant_01efacbe({ k: 1 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt1
+  const mulInt1Fn = multiply_83d8c9a8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.lesThr
   const lesThrFn = lessthreshold_854034e4({ h: looHys, t: 0.01 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.greThr12
@@ -102,6 +106,10 @@ module.exports = (
   const booToInt3Fn = booleantointeger_8f143d61({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt2
   const mulInt2Fn = multiply_83d8c9a8({});
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.conOne1
+  const conOne1Fn = constant_01efacbe({ k: 1 });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt3
+  const mulInt3Fn = multiply_83d8c9a8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.thrCooResReq
   const thrCooResReqFn = constant_01efacbe({ k: 3 });
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.sub2
@@ -158,14 +166,6 @@ module.exports = (
   const intSwi5Fn = switch_71d6ebb8({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.intSwi4
   const intSwi4Fn = switch_71d6ebb8({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.conOne
-  const conOneFn = constant_01efacbe({ k: 1 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt1
-  const mulInt1Fn = multiply_83d8c9a8({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.conOne1
-  const conOne1Fn = constant_01efacbe({ k: 1 });
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.SystemRequests.mulInt3
-  const mulInt3Fn = multiply_83d8c9a8({});
 
   return (
     { uAftSupCoo, uAftSupHea, u1CooDam, u1HeaDam, VColDuc_flow_Set, VHotDuc_flow_Set, VColDucDis_flow, VHotDucDis_flow, uCoo, uHea, uCooDam, uHeaDam, THeaSet, TZon, TCooSet }
@@ -187,6 +187,8 @@ module.exports = (
     const swi4 = swi4Fn({ u1: thrPreResReq.y, u2: and3.y, u3: swi5.y });
     const booToInt2 = booToInt2Fn({ u: u1CooDam });
     const mulInt = mulIntFn({ u1: swi4.y, u2: booToInt2.y });
+    const conOne = conOneFn({});
+    const mulInt1 = mulInt1Fn({ u1: swi4.y, u2: conOne.y });
     const lesThr = lesThrFn({ u: uHea });
     const greThr12 = greThr12Fn({ u: uHea });
     const lat = latFn({ clr: lesThr.y, u: greThr12.y });
@@ -208,6 +210,8 @@ module.exports = (
     const swi1 = swi1Fn({ u1: thrPreResReq1.y, u2: and8.y, u3: swi2.y });
     const booToInt3 = booToInt3Fn({ u: u1HeaDam });
     const mulInt2 = mulInt2Fn({ u1: swi1.y, u2: booToInt3.y });
+    const conOne1 = conOne1Fn({});
+    const mulInt3 = mulInt3Fn({ u1: swi1.y, u2: conOne1.y });
     const thrCooResReq = thrCooResReqFn({});
     const sub2 = sub2Fn({ u1: TZon, u2: TCooSet });
     const greThr1 = greThr1Fn({ u: sub2.y });
@@ -236,11 +240,7 @@ module.exports = (
     const booToInt4 = booToInt4Fn({ u: greThr10.y });
     const intSwi5 = intSwi5Fn({ u1: twoCooResReq1.y, u2: and6.y, u3: booToInt4.y });
     const intSwi4 = intSwi4Fn({ u1: thrCooResReq1.y, u2: and7.y, u3: intSwi5.y });
-    const conOne = conOneFn({});
-    const mulInt1 = mulInt1Fn({ u1: swi4.y, u2: conOne.y });
-    const conOne1 = conOne1Fn({});
-    const mulInt3 = mulInt3Fn({ u1: swi1.y, u2: conOne1.y });
 
-    return { yColDucPreResReq: mulInt.y, yHeaFanReq: booToInt6.y, yHotDucPreResReq: mulInt2.y, yZonCooTemResReq: intSwi.y, yZonHeaTemResReq: intSwi4.y };
+    return { yColDucPreResReq: (! have_duaSen) ? mulInt.y : (have_duaSen) ? mulInt1.y : undefined, yHeaFanReq: booToInt6.y, yHotDucPreResReq: (! have_duaSen) ? mulInt2.y : (have_duaSen) ? mulInt3.y : undefined, yZonCooTemResReq: intSwi.y, yZonHeaTemResReq: intSwi4.y };
   }
 }

@@ -95,7 +95,7 @@ module.exports = (
     const setPoi = setPoiFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, TDis: TDis, TZon: TZon, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
     const conLoo = conLooFn({ TCooSet: TCooSet, THeaSet: THeaSet, TZon: TZon });
     const minFlo = minFloFn({ ppmCO2: ppmCO2, ppmCO2Set: ppmCO2Set, u1Occ: u1Occ, u1Win: u1Win, uOpeMod: uOpeMod });
-    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: minFlo.VOccZonMin_flow });
+    const actAirSet = actAirSetFn({ uOpeMod: uOpeMod, VOccMin_flow: (venStd == 1) ? minFlo.VOccZonMin_flow : (venStd == 0) ? setPoi.VOccZonMin_flow : undefined });
     const damVal = damValFn({ oveFloSet: oveFloSet, TDis: TDis, THeaSet: THeaSet, TSup: TSup, TSupSet: TSupSet, TZon: TZon, u1Fan: u1Fan, uCoo: conLoo.yCoo, uHea: conLoo.yHea, uOpeMod: uOpeMod, VActCooMax_flow: actAirSet.VActCooMax_flow, VActCooMin_flow: actAirSet.VActCooMin_flow, VActHeaMax_flow: actAirSet.VActHeaMax_flow, VActHeaMin_flow: actAirSet.VActHeaMin_flow, VActMin_flow: actAirSet.VActMin_flow, VDis_flow: VDis_flow });
     const setOve = setOveFn({ oveDamPos: oveDamPos, uDam: damVal.yDam, uHeaOff: uHeaOff, uVal: damVal.yVal });
     const ala = alaFn({ TDis: TDis, TDisSet: damVal.TDisSet, TSup: TSup, u1Fan: u1Fan, u1HotPla: u1HotPla, uDam: setOve.yDam, uOpeMod: uOpeMod, uVal: setOve.yVal, VActSet_flow: damVal.VSet_flow, VDis_flow: VDis_flow });

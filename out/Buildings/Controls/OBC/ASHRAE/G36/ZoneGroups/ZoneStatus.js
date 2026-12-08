@@ -12,13 +12,15 @@ const subtract_029d2d63 = require("../../../CDL/Reals/Subtract");
 module.exports = (
   {
 		bouLim = 1,
-		have_winSen,
+		have_winSen = false,
 		uHigh = 0.1,
 		uLow = -0.1,
     } = {}
 ) => {
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.con
   const conFn = constant_48cc1015({ k: false });
+  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.winOpe
+  const winOpeFn = not_6d646018({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.not1
   const not1Fn = not_6d646018({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.booToRea
@@ -63,13 +65,12 @@ module.exports = (
   const and3Fn = and_6d642f1c({});
   // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.pro1
   const pro1Fn = multiply_a462b873({});
-  // http://example.org#Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.ZoneStatus.winOpe
-  const winOpeFn = not_6d646018({});
 
   return (
     { cooDowTim, warUpTim, TOccHeaSet, TZon, TOccCooSet, TUnoHeaSet, TUnoCooSet, u1Win }
   ) => {
     const con = conFn({});
+    const winOpe = winOpeFn({ u: u1Win });
     const not1 = not1Fn({ u: con.y });
     const booToRea = booToReaFn({ u: not1.y });
     const pro = proFn({ u1: cooDowTim, u2: booToRea.y });
@@ -92,7 +93,6 @@ module.exports = (
     const hys2 = hys2Fn({ u: sub2.y });
     const and3 = and3Fn({ u1: hys2.y, u2: not1.y });
     const pro1 = pro1Fn({ u1: warUpTim, u2: booToRea.y });
-    const winOpe = winOpeFn({ u: u1Win });
 
     return { yCooTim: pro.y, yEndSetBac: or2.y, yEndSetUp: or1.y, yHigOccCoo: and1.y, yHigUnoCoo: and5.y, yOccHeaHig: and2.y, yUnoHeaHig: and3.y, yWarTim: pro1.y };
   }
