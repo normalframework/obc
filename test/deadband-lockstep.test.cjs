@@ -1,4 +1,7 @@
 // Timed deadband lockstep against a hand-derived trajectory (same cassette as pybog).
+// Loads committed out/ elementary Hysteresis.js and Add.js via test/lockstep.mjs.
+// It does not translate cassette CXF. Fresh CXF→JS for Add is in
+// test/cxf-add-fresh-translate.test.cjs.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
