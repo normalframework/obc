@@ -1,0 +1,31 @@
+{
+  "schema": "workbench-parity/1",
+  "id": "pybog-n4.15-2026-12-10",
+  "description": "Same Add and false-start hysteresis samples Ben qualified on Niagara 4.15 Workbench (pybog 0.2.1 repair drop). Node replay of out/ elementary JS is the OBC peer receipt; a live NF hook install remains optional/pending.",
+  "peer": {
+    "pybog_pypi": "0.2.1",
+    "niagara": "4.15",
+    "workbench_drop": "bogs-final/cxf-crosscheck-2026-12-10-repair"
+  },
+  "add": {
+    "samples": [
+      { "u1": 1.0, "u2": 2.0, "y": 3.0 },
+      { "u1": 1.0, "u2": 4.0, "y": 5.0 },
+      { "u1": -1.0, "u2": 4.0, "y": 3.0 }
+    ]
+  },
+  "hysteresis": {
+    "uLow": 1.0,
+    "uHigh": 2.0,
+    "pre_y_start": false,
+    "samples": [
+      { "u": 1.5, "y": false },
+      { "u": 2.0, "y": false },
+      { "u": 2.5, "y": true },
+      { "u": 1.5, "y": true },
+      { "u": 1.0, "y": true },
+      { "u": 0.5, "y": false }
+    ]
+  },
+  "nf_station_hook": "pending"
+}
